@@ -16,13 +16,14 @@ svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:ro
 .brand svg{width:26px;color:#986f0e}
 button,input,textarea,select{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-#toggle{background:white;border:1px solid #adc1b5;border-radius:9px;padding:8px;font-weight:bold}
+#toggle{appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle svg{display:block;width:26px;height:26px;stroke-width:2}
+#toggle:focus-visible svg{stroke-width:3;color:#896a0d}
 nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
 nav.show{display:grid;grid-template-columns:1fr 1fr}
 nav a,footer a,article a{display:block;padding:10px 0;text-decoration:none}
 nav a:hover,footer a:hover,article a:hover{text-decoration:underline}
 figure{margin:0}
-#hero{width:100%;display:block;max-height:58vh;object-fit:cover;object-position:center 38%}
 figcaption{font-size:12px;text-align:center;padding:6px;color:#516258}
 section,footer{padding-block:clamp(44px,6vw,84px)}
 .dark{background:var(--g);color:white}
@@ -93,7 +94,6 @@ header a[href^="tel"]:hover{text-decoration:underline}
  .brand svg{display:none}
  .brand{font-size:clamp(15px,4.25vw,22px)}
  header a[href^="tel"]{font-size:clamp(12px,3.5vw,15px)}
- #toggle{padding:10px 6px;font-size:13px}
 }
 @media(max-width:359px){
  header .wrap{display:grid;grid-template-columns:1fr auto;height:80px;align-content:center}
@@ -110,9 +110,8 @@ header a[href^="tel"]:hover{text-decoration:underline}
 .areas{font-size:15px;margin:20px 0 0}
 </style></head>
 <body id="home">
-<header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu"><a href="#home">Home</a><a href="#steps">How it works</a><a href="#cost">Cost</a><a href="#faq">FAQ</a><a href="about.html">About</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="#home">Home</a><a href="#steps">How it works</a><a href="#cost">Cost</a><a href="#faq">FAQ</a><a href="about.html">About</a></nav></div></header>
 <main>
-<figure><img id="hero" src="https://images.pexels.com/videos/7522219/pictures/preview-0.jpg" alt="Two caregivers helping an older man move to a chair"><figcaption>Stock photo from Pexels. Not a Champions client.</figcaption></figure>
 <section class="dark"><div class="wrap split"><div><b>Local Houston home care</b><h1>The care they need, in the home they love.</h1><p>From dressing to breakfast, we plan care around your family’s routines.</p></div>
 <div class="actions"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="#consultation">Book a free in-home consultation</a><a href="#consultation">Request a free in-home consultation</a></div></div></section>
 <section class="wrap center"><h2>A moment of care at home</h2><p>Sometimes care means listening to a favorite story.</p><figure><div id="gallery" role="img" aria-label="Scenes of care at home"><img src="fade-01.jpg" alt=""><img src="fade-02.jpg" alt=""><img src="fade-03.jpg" alt=""><img src="fade-04.jpg" alt=""><img src="fade-05.jpg" alt=""><img src="fade-06.jpg" alt=""><img src="fade-07.jpg" alt=""><img src="fade-08.jpg" alt=""><img src="fade-09.jpg" alt=""><img src="fade-10.jpg" alt=""><img src="fade-11.jpg" alt=""><img src="fade-12.jpg" alt=""></div><figcaption>Stock photographs. Not Champions clients.</figcaption></figure></section>
@@ -158,8 +157,8 @@ input.addEventListener('input',function(){
 <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="(?:[^0-9]*[0-9]){10,15}[^0-9]*" title="Enter a phone number with area code"></label>
 <label>Notes (optional)<textarea rows="3" maxlength="300" name="notes"></textarea></label>
-<p>Keep medical details private. Review and send your request in your texting app to finish.</p>
-<button class="btn">Book a free in-home consultation</button><p>No obligation. No long-term contract.</p><div hidden id="feedback" role="status">Send the message in your texting app to request a callback. If it didn’t open, call <a href="tel:+13462072323">(346) 207-2323</a>.</div></form></div>
+<p>Keep medical details private.</p>
+<button class="btn">Book a free in-home consultation</button><p>No obligation. No long-term contract.</p><div hidden id="consultError" role="alert">We couldn’t send your request. Please try again or call <a href="tel:+13462072323">(346) 207-2323</a>.</div></form><div hidden id="feedback" role="status" tabindex="-1">Thank you. Champions Home Care will call you back.<br>Your reference: <strong id="leadRef"></strong></div></div>
 <aside><article><h3>What happens next</h3><ol><li>We call to discuss your needs.</li><li>We schedule a free home visit.</li><li>You get a written quote.</li></ol></article><h2>Why Champions</h2><ul><li>Local Houston company</li><li>Free consultation and specific quote in writing</li><li>No long-term contracts</li><li>Care can start with a few hours a week</li><li>We work to keep the caregiver your loved one knows</li></ul></aside></section>
 <section id="faq" class="cream"><div class="wrap"><b>FAQ</b><h2>Frequently asked questions</h2><details open><summary>How much does home care cost?</summary><p>Your needs and schedule determine the cost. We provide a written quote after a free home visit.</p></details><details><summary>Do I have to sign a long-term contract?</summary><p>No. We don’t require a long-term contract.</p></details><details><summary>How quickly can care start?</summary><p>We’ll check local caregiver availability and confirm the earliest start date.</p></details><details><summary>What areas of Houston do you serve?</summary><p><a href="#houston">Check your ZIP code</a> for Houston and surrounding areas.</p></details><details><summary>What's the difference between home care and home health?</summary><p>Home care helps with daily routines like dressing and meals. Home health provides clinical care like nursing or physical therapy.</p></details><details><summary>Can I get help for just a few hours a week?</summary><p>Yes. Start with grocery day or an afternoon break for a family caregiver.</p></details></div></section>
 <section class="dark center"><div class="wrap"><h2>The next chapter can still feel like their own.</h2><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></section>
@@ -184,15 +183,44 @@ function play(){
  index=next;
  },6000)
 }
-function fallback(){photos[0].onerror=null;photos[0].src=document.querySelector('#hero').src}
-photos[0].onerror=fallback;
-if(photos[0].complete&&!photos[0].naturalWidth)fallback();
 motion.addEventListener('change',play);play();
-document.querySelector('#consultation form').onsubmit=e=>{
- e.preventDefault();
- const f=Object.fromEntries(new FormData(e.target));
- const body=['Please call me to arrange a free in-home consultation.',f.name,f.phone,'Care for: '+f.who,'Help: '+f.help,'Call: '+f.time,f.notes].join('\n');
- document.querySelector('#feedback').hidden=false;
- location.href='sms:+13462072323'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
-};
+</script><script>
+(function(){
+ const form=document.querySelector('#consultation form');
+ const button=form.querySelector('button');
+ const thanks=document.getElementById('feedback');
+ const error=document.getElementById('consultError');
+ const label=button.textContent;
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(button.disabled || form.hidden) return;
+  button.disabled=true;
+  button.textContent='Sending...';
+  error.hidden=true;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+   const fields=new FormData(form);
+   const payload={kind:'consultation', website:'', name:fields.get('name'), phone:fields.get('phone'), who:fields.get('who'), help:fields.get('help'), time:fields.get('time'), notes:fields.get('notes')};
+   const response=await fetch('https://efbmvfelhxqtiutaowpr.supabase.co/functions/v1/champions-lead',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal
+   });
+   if(!response.ok) throw new Error();
+   const data=await response.json();
+   if(data.ok!==true) throw new Error();
+   if(typeof data.ref!=='string'||!/^CHC-.+/.test(data.ref)) throw new Error();
+   document.getElementById('leadRef').textContent=data.ref;
+   form.hidden=true;
+   thanks.hidden=false;
+   thanks.focus();
+  }catch(e){
+   error.hidden=false;
+   error.scrollIntoView({block:'nearest'});
+  }finally{
+   clearTimeout(timeout);
+   button.disabled=false;
+   button.textContent=label;
+  }
+ });
+})();
 </script></body></html>

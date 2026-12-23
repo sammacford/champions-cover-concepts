@@ -1,50 +1,171 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Serving Houston — All of It | Champions Home Care — (346) 207-2323</title>
-<meta name="description" content="Champions Home Care serves Houston: River Oaks, The Heights, Memorial, Bellaire, West University, Montrose, Galleria, Medical Center, Meyerland, Spring Branch, Katy, Cypress, Sugar Land, Spring and Westchase. Check your neighborhood — no ZIP wall.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Home care across Houston | Champions Home Care · Houston</title>
 <style>
-*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:#fbf6ee;color:#1d2b25;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}img,input,select,textarea{max-width:100%}a{color:#1e4d3b}.wrap{max-width:680px;margin:0 auto;padding:0 20px;min-width:0}
-h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em;line-height:1.08}h1{font-size:clamp(34px,9vw,48px);color:#1e4d3b}h2{font-size:30px;margin:0 0 12px}
-header{position:sticky;top:0;z-index:30;background:rgba(251,246,238,.97);border-bottom:1px solid #e4dccb}.bar{max-width:680px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.logo{text-decoration:none;color:#1d2b25;font-size:21px;font-weight:800;line-height:1.1;font-family:Georgia,serif}.logo span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c07a2a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.phone{background:#1e4d3b;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:10px 14px;border-radius:999px;white-space:nowrap}.menu-btn{border:1.5px solid #1e4d3b;background:#fff;color:#1e4d3b;font:inherit;font-size:15px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer}
-nav.mainnav{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px 14px}nav.mainnav a{font-size:14px;font-weight:700;text-decoration:none;color:#1e4d3b}.navpanel{display:none;border-top:1px solid #e4dccb;padding:10px 20px 16px}.navpanel.open{display:block}.navpanel a{display:block;padding:12px 0;font-weight:700;text-decoration:none;border-bottom:1px solid #f0e9db}
-.hero{padding:44px 0 8px}.hero p{color:#5c6a62}.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:16px 20px;border-radius:16px;margin-top:12px}.btn-call{background:#1e4d3b;color:#fff}
-section{padding:56px 0 8px}.section-white{background:#fff}.card{background:#fff;border:1px solid #e4dccb;border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(20,54,39,.06)}.card p{color:#5c6a62}.area{border-top:1px solid #f0e9db;padding:14px 0}.area:first-child{border-top:0}.area b{display:block;font-size:19px}.area p{margin:4px 0 0;color:#5c6a62}
-.map{background:#eaf2ec;border:1px solid #e4dccb;border-radius:22px;padding:16px}.map svg{width:100%;height:auto;display:block}.map figcaption{font-size:14px;color:#5c6a62;margin-top:10px}
-label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}input{width:100%;font:inherit;font-size:17px;padding:14px;border:1.5px solid #e4dccb;border-radius:12px;background:#fff}button.go{width:100%;margin-top:14px;border:0;cursor:pointer;background:#1e4d3b;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:14px;border-radius:14px}.result{display:none;background:#f6e8d2;border-radius:14px;padding:16px;margin-top:14px}.result.show{display:block}
-.sticky{display:none}
-footer{background:#fff;border-top:1px solid #e4dccb;padding:36px 0 24px}.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}.footgrid h3{font-size:16px;margin:0 0 8px}.footgrid a{display:block;padding:5px 0;text-decoration:none;font-size:15px}footer .base{text-align:center;color:#5c6a62;font-size:14px;margin-top:24px}
-@media(max-width:720px){body{padding-bottom:138px}.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fbf6ee;border-top:1px solid #e4dccb;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.sticky a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;padding:13px;border-radius:14px}.sticky .s-call{background:#1e4d3b;color:#fff}.sticky .s-book{background:#e0651f;color:#fff}nav.mainnav{display:none}}
-@media(min-width:721px){.menu-btn,.navpanel{display:none}}
-</style>
-</head>
-<body>
-<header><div class="bar"><a class="logo" href="index.html">Champions<span>Home Care · Houston</span></a><a class="phone" href="tel:+13462072323">📞 (346) 207-2323</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navPanel">Menu ☰</button></div>
-<nav class="mainnav" aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="houston.html">Houston</a><a href="resources.html">Resources</a><a href="whats-next.html">Checklist</a><a href="caregiver-jobs.html">Caregiver jobs</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav>
-<div class="navpanel" id="navPanel"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="houston.html">Houston</a><a href="resources.html">Resources</a><a href="whats-next.html">Checklist</a><a href="caregiver-jobs.html">Caregiver jobs</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div></header>
-<main><div class="hero"><div class="wrap"><h1>Serving Houston — all of it.</h1><p>We are a local Houston company — <strong>not a national call center.</strong> No ZIP-code wall: if your loved one is in Houston, start with a conversation.</p><a class="btn btn-call" href="tel:+13462072323">📞 Call (346) 207-2323</a></div></div>
-<div class="wrap">
-<section><h2>Do you serve my part of Houston?</h2><div class="card"><p>Type your loved one’s neighborhood or area below. This is a check on this page — not a wall, and not a form that locks you out.</p><label for="hood">Neighborhood or area</label><input id="hood" type="text" placeholder="e.g. The Heights, Bellaire, Katy" autocomplete="off"><button class="go" id="checkBtn" type="button">Check my neighborhood →</button><div class="result" id="hoodResult"></div><p style="font-size:15px">Not on the list, or not sure how to spell it? Call <a href="tel:+13462072323">(346) 207-2323</a> and ask — we will tell you honestly whether we can help.</p></div></section>
-</div>
-<div class="section-white"><div class="wrap"><section><h2>The Houston we serve</h2>
-<figure class="map"><svg viewBox="0 0 400 260" role="img" aria-label="Schematic map of Houston with the Champions service area marked, covering the Inner Loop, West Houston, the North, the South, and Clear Lake–Bay Area."><rect x="0" y="0" width="400" height="260" rx="16" fill="#eaf2ec"/><circle cx="200" cy="130" r="95" fill="#1e4d3b" opacity="0.14"/><circle cx="200" cy="130" r="55" fill="#1e4d3b" opacity="0.18"/><circle cx="200" cy="130" r="6" fill="#1e4d3b"/><text x="200" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e4d3b">Houston</text><text x="200" y="150" text-anchor="middle" font-size="11" fill="#1e4d3b">Inner Loop</text><text x="70" y="60" text-anchor="middle" font-size="11" fill="#1e4d3b">North</text><text x="330" y="60" text-anchor="middle" font-size="11" fill="#1e4d3b">West</text><text x="70" y="220" text-anchor="middle" font-size="11" fill="#1e4d3b">South</text><text x="330" y="220" text-anchor="middle" font-size="11" fill="#1e4d3b">Clear Lake–Bay Area</text><text x="200" y="248" text-anchor="middle" font-size="10" fill="#5c6a62">Schematic — not to scale</text></svg><figcaption>Our service area, marked: Houston and the communities around it. This is a schematic map, not to scale — call us if you are unsure whether we serve your part of town.</figcaption></figure>
-<div class="card" style="margin-top:16px">
-<div class="area"><b>Inner Loop</b><p>River Oaks, The Heights, Montrose, Galleria, Medical Center — the heart of Houston, where many of our families live.</p></div>
-<div class="area"><b>West Houston</b><p>Memorial, Spring Branch, Westchase, Katy — west of the Loop, out to Katy.</p></div>
-<div class="area"><b>North</b><p>Spring, Cypress — north Houston and the communities up the freeway.</p></div>
-<div class="area"><b>South</b><p>Bellaire, West University, Meyerland, Sugar Land — south and southwest Houston.</p></div>
-<div class="area"><b>Clear Lake–Bay Area</b><p>Families in the Clear Lake–Bay Area — call us and we will tell you honestly whether we can help there.</p></div>
-</div></section></div></div>
-<div class="wrap">
-<section><h2>What “local” means here</h2><div class="card"><p>The person who answers your call is in Houston. The person who visits your loved one is in Houston. There is no national call center, no ZIP-code wall, and no office in another state to be routed through. That is the whole point of a local company — and it is why the phone number is on every screen: <a href="tel:+13462072323">(346) 207-2323</a>.</p><p><a href="index.html#consult">Book a free in-home consultation →</a> · <a href="about.html">About Champions →</a></p></div></section>
-</div></main>
-<div class="sticky"><a class="s-call" href="tel:+13462072323">📞 Call (346) 207-2323</a><a class="s-book" href="index.html#consult">Book a free in-home consultation</a></div>
-<footer><div class="wrap"><div class="footgrid"><div><h3>Services</h3><a href="companion-care.html">Companion Care</a><a href="personal-care.html">Personal Care</a><a href="alzheimers-dementia-care.html">Alzheimer’s &amp; Dementia Care</a><a href="respite-care.html">Respite Care</a><a href="24-hour-care.html">24-Hour Care</a><a href="transitional-care.html">Transitional Care</a><a href="end-of-life-support.html">End-of-Life Support</a><a href="veteran-care.html">Veteran Care</a></div><div><h3>Company</h3><a href="about.html">About Champions</a><a href="houston.html">Serving Houston</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="resources.html">Resources</a></div><div><h3>Help</h3><a href="how-it-works.html">How it works</a><a href="cost.html">How cost works</a><a href="whats-next.html">Checklist</a><a href="faq.html">FAQ</a><a href="index.html#consult">Book a free in-home consultation</a></div><div><h3>Talk to us</h3><p style="margin:0">Call <a href="tel:+13462072323">(346) 207-2323</a><br>Free in-home consultation<br>No long-term contracts</p></div></div><p class="base">Champions Home Care — a local Houston home care company.</p></div></footer>
-<script>
-var areas=['River Oaks','The Heights','Memorial','Bellaire','West University','Montrose','Galleria','Medical Center','Meyerland','Spring Branch','Katy','Cypress','Sugar Land','Spring','Westchase'];
-document.getElementById('checkBtn').addEventListener('click',function(){var q=document.getElementById('hood').value.trim().toLowerCase(),r=document.getElementById('hoodResult');if(!q){r.innerHTML='<b>Type a neighborhood above</b> — or just call us at (346) 207-2323.';r.classList.add('show');return;}var hit=areas.find(function(a){return a.toLowerCase().indexOf(q)>-1||q.indexOf(a.toLowerCase())>-1;});if(hit){r.innerHTML='<b>Yes — we serve '+hit+'.</b> Book a free in-home consultation, or call <a href="tel:+13462072323">(346) 207-2323</a> and talk to a real person in Houston.';}else{r.innerHTML='<b>We are not sure from that spelling — call us.</b> We serve Houston and the nearby communities around it. Call <a href="tel:+13462072323">(346) 207-2323</a> and tell us where your loved one lives — we will tell you honestly whether we can help.';}r.classList.add('show');});
-var b=document.getElementById('menuBtn'),p=document.getElementById('navPanel');b.addEventListener('click',function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});</script>
-</body>
-</html>
+*{box-sizing:border-box;min-width:0}
+:root{--g:#173f2c;--y:#c9a227;--c:#f7f1e5;scroll-padding:96px 0 136px}
+body{margin:0;color:var(--g);font:17px/1.6 Arial,sans-serif;padding-bottom:calc(119px + env(safe-area-inset-bottom))}
+a{color:inherit;text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+.wrap{width:min(90%,1100px);margin:auto}
+header{position:sticky;top:0;background:white;z-index:5;box-shadow:0 3px 16px #132b2014}
+header .wrap,.brand{display:flex;align-items:center;justify-content:space-between}
+header .wrap{height:74px;width:min(94%,1230px);font-size:14px}
+.brand{font:bold 22px/1.1 Georgia;text-decoration:none;gap:5px}
+
+svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.brand svg{width:26px;color:#986f0e}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+#toggle{background:white;border:1px solid #adc1b5;border-radius:9px;padding:8px;font-weight:bold}
+nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
+nav.show{display:grid;grid-template-columns:1fr 1fr}
+nav a,footer a,article a{display:block;padding:10px 0;text-decoration:none}
+nav a:hover,footer a:hover,article a:hover{text-decoration:underline}
+figure{margin:0}
+#hero{width:100%;display:block;max-height:58vh;object-fit:cover;object-position:center 38%}
+figcaption{font-size:12px;text-align:center;padding:6px;color:#516258}
+section,footer{padding-block:clamp(44px,6vw,84px)}
+.dark{background:var(--g);color:white}
+.cream{background:var(--c)}
+h1,h2,h3{font:normal clamp(33px,4vw,50px)/1.11 Georgia,serif;margin:0 0 22px;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,66px)}
+h3{font-size:26px}
+b{display:block;text-transform:uppercase;font:700 12px Arial;letter-spacing:2px;margin-bottom:16px;color:#796018}
+.dark b{color:#efd680}
+p{margin:0 0 22px}
+.split,.actions,.grid,footer,ul,ol{display:grid;gap:22px}
+.actions,.center,form p{text-align:center}
+.actions{gap:14px;font-size:15px}
+.btn{display:block;text-align:center;background:var(--y);color:#102e20;font:bold 16px/1.35 Arial;text-decoration:none;border:none;padding:16px 10px;border-radius:12px;width:100%}
+.btn:hover{filter:brightness(1.06)}
+.white{background:white;font-size:19px}
+.center .btn{max-width:340px;margin:auto}
+#gallery{position:relative;aspect-ratio:16/10;max-width:900px;margin:30px auto 6px;border-radius:24px;overflow:hidden;background:var(--c)}
+#gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s ease}
+#gallery img:first-child{opacity:1}
+article,form{padding:clamp(20px,3vw,36px);border-radius:22px;background:white;border:1px solid #e0e8df;box-shadow:0 10px 34px #12311f0e}
+article svg{margin-bottom:14px}
+article a,details{border-top:1px solid #173f2c33}
+article a:after{content:" →";color:#846510}
+ul,ol{padding:0;list-style:none;gap:16px;counter-reset:steps}
+li{position:relative;padding-left:34px}
+li:before{position:absolute;left:0;content:"✓";color:#896a0d;font-weight:bold}
+ol li{padding-left:46px;min-height:36px}
+ol li:before{counter-increment:steps;content:counter(steps);width:32px;text-align:center;background:var(--y);border-radius:50%;color:var(--g);line-height:32px}
+
+
+fieldset{padding:0;margin:0;border:none}
+label,legend,summary{display:block;font-weight:bold}
+fieldset label{font-weight:normal;padding:6px 0}
+input:not([type=radio]),select,textarea{display:block;background:white;width:100%;padding:11px 7px;border:1px solid #98aba0;border-radius:9px;margin-top:6px;font-size:16px;font-weight:400}
+input[type=radio]{accent-color:var(--g);width:18px;height:18px;vertical-align:middle}
+form>label,form p{margin:18px 0}
+form p{font-size:14px}
+aside article{margin-bottom:40px;background:var(--c)}
+summary{display:list-item;padding:20px 0;font-size:18px}
+footer{font-size:15px}
+footer p{grid-column:1/-1;border-top:1px solid #ddd;padding-top:22px}
+.dock{position:fixed;inset:auto 0 0;z-index:4;padding:8px 4% calc(8px + env(safe-area-inset-bottom));background:white;box-shadow:0 -5px 22px #0001;display:grid;gap:6px}
+.dock a{font-size:16px;padding:12px 4px}
+.dock .white{background:var(--g);color:white}
+@media(min-width:768px){
+.dock{display:none}body{padding:0}:root{scroll-padding-bottom:20px}
+.split,.grid,.cream>.wrap>ul{grid-template-columns:1fr 1fr}
+.split{gap:5vw;align-items:center}
+.dark .split{grid-template-columns:1.45fr 1fr}
+#consultation{align-items:start}
+#steps ol,footer{grid-template-columns:repeat(3,1fr)}
+#steps ol{margin:36px 0}
+#faq .wrap{max-width:850px}
+}
+@media(min-width:1050px){
+#toggle{display:none}nav,nav.show{display:flex;position:static;width:auto;gap:1.4vw;padding:0;box-shadow:none}
+header a[href^=tel]{order:2;font-size:16px}
+.brand{font-size:27px}.brand svg{width:38px}
+}
+@media(prefers-reduced-motion:reduce){#gallery img{transition:none}#gallery img:not(:first-child){display:none}}
+#gallery{isolation:isolate;background:#000}#gallery img{mix-blend-mode:plus-lighter}
+
+header .brand,header a[href^="tel"]{white-space:nowrap}
+header a[href^="tel"]{background:none;border:0;box-shadow:none;padding:0;text-decoration:none}
+header a[href^="tel"]:hover{text-decoration:underline}
+@media(min-width:360px) and (max-width:520px){
+ .brand svg{display:none}
+ .brand{font-size:clamp(15px,4.25vw,22px)}
+ header a[href^="tel"]{font-size:clamp(12px,3.5vw,15px)}
+ #toggle{padding:10px 6px;font-size:13px}
+}
+@media(max-width:359px){
+ header .wrap{display:grid;grid-template-columns:1fr auto;height:80px;align-content:center}
+ .brand{justify-content:start;font-size:clamp(19px,5.7vw,24px)}
+ header a[href^="tel"]{grid-row:2;justify-self:start;margin-left:31px;font-size:16px}
+ #toggle{grid-column:2;grid-row:1/3}
+}
+#zipCheck{padding:0;background:none;border:none;box-shadow:none;max-width:440px}
+.zipRow{display:flex;align-items:center;gap:14px;margin-top:8px}
+#zip{margin:0;flex:1;padding:12px}
+.zipRow button{width:auto;padding:14px 24px}
+#light{flex:none;width:16px;height:16px;border-radius:50%;background:#a6aba6;box-shadow:0 0 0 3px white}
+#result{display:block;min-height:1.6em;font-weight:bold;margin-top:8px}
+.areas{font-size:15px;margin:20px 0 0}
+
+main{overflow-wrap:anywhere}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:60ch}
+.hero h1{max-width:23ch}
+.pair{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.pair .btn{width:auto;max-width:100%;padding-inline:18px}
+.pair .white{font-size:16px;border:1px solid #a5b8ad}
+main h2{font-size:clamp(31px,3.6vw,42px)}
+main h3{line-height:1.2}
+.flow{align-items:start}
+main article p:last-child,main article ul:last-child{margin-bottom:0}
+main article a{display:inline}
+main article a:after{content:none}
+.note{border-left:3px solid var(--y);padding-left:18px;margin:22px 0 0}
+.invite{background:#f0f6f1}
+.invite .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.invite h2,.invite .pair{margin:0}
+#guides article{box-shadow:none}
+#checklist label{padding:14px 0;border-bottom:1px solid #d0dcd4;display:flex;gap:14px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--g)}
+#checklist .btn{max-width:260px;margin-top:24px}
+.printOnly{display:none}
+summary{line-height:1.4}
+@media(max-width:600px){.pair,.pair .btn{width:100%}.hero h1{font-size:clamp(35px,9.8vw,42px)}}
+@media(min-width:360px) and (max-width:520px){header .wrap{width:96%}.brand{font-size:4.15vw}header a[href^=tel]{font-size:3.45vw}}
+@media print{
+@page{size:letter;margin:.7in}
+body{padding:0;color:#173f2c;font-size:12pt}
+header,footer,.dock,.hasList main>section:not(#checklist),#checklist button{display:none!important}
+#checklist{width:100%;padding:0;break-inside:avoid}
+#checklist label{padding:12pt 0}
+.printOnly{display:block}
+}
+
+.factors{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.factors article{padding:22px 17px}
+.factors h3{font-size:23px;margin:0 0 10px}
+.factors p{font-size:16px}
+.factors svg{color:var(--g);display:block;margin:0 0 22px}
+dl{margin:0}
+dl div{border-top:1px solid #173f2c30;padding:17px 0;display:grid;gap:5px}
+dt{font-weight:bold}
+dd{margin:0}
+.rates dd{font:23px Georgia;color:var(--g)}
+.fund p{margin-bottom:16px}
+.fund strong{display:block}
+@media(min-width:768px){.areas div{grid-template-columns:30% 1fr}}
+@media(min-width:1024px){.factors{grid-template-columns:repeat(5,1fr)}}
+</style></head>
+<body id="home">
+<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
+<main><section class="hero cream"><div class="wrap"><b>Service area</b><h1>Home care across Houston</h1><p>Find your neighborhood below, then check the ZIP code for the home where care is needed.</p><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section>
+<section class="wrap areas"><h2>Neighborhoods by area</h2><dl><div><dt>Inner Loop</dt><dd>Downtown, Montrose, The Heights, River Oaks, West University</dd></div><div><dt>West Houston</dt><dd>Bellaire, Meyerland, Memorial, Energy Corridor, Katy</dd></div><div><dt>North</dt><dd>Cypress, Spring, The Woodlands</dd></div><div><dt>South</dt><dd>Sugar Land</dd></div><div><dt>Clear Lake–Bay Area</dt><dd>Clear Lake</dd></div></dl>
+<article><h3>Do we serve your address?</h3><p>Enter your address’s ZIP code under “Houston and surrounding areas” on the home page to confirm whether we serve that ZIP. Call us to check availability for your specific address and schedule.</p><a href="index.html#houston">Check your ZIP code →</a></article></section><section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer>
+<div class="dock"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="index.html#consultation">Book a free in-home consultation</a></div>
+<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
+function expand(open){menu.classList.toggle('show',open);toggle.setAttribute('aria-expanded',open)}
+toggle.onclick=()=>expand(!menu.classList.contains('show'));
+document.addEventListener('click',e=>{if(e.target!==toggle)expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('show')){expand(false);toggle.focus()}});
+</script></body></html>
