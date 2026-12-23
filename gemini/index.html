@@ -19,12 +19,13 @@
     font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* Header — phone always visible, full number at phone width */
   header{position:sticky;top:0;z-index:30;background:rgba(253,248,240,.94);
     backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;
     max-width:1080px;margin:0 auto;padding:12px 20px}
   .logo{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;
-    letter-spacing:-.02em;text-decoration:none;line-height:1.1}
+    letter-spacing:-.02em;text-decoration:none;line-height:1.1;flex-shrink:0}
   .logo small{display:block;font-family:inherit;font-size:11px;font-weight:700;
     letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
   .nav-links{display:flex;gap:18px;align-items:center;font-size:15px}
@@ -32,7 +33,7 @@
   .nav-links a:hover{color:var(--ink)}
   .phone-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);
     color:#fff;text-decoration:none;font-weight:800;font-size:16px;
-    padding:11px 18px;border-radius:999px;white-space:nowrap}
+    padding:11px 18px;border-radius:999px;white-space:nowrap;flex-shrink:0}
   .phone-btn:hover{background:var(--green-dark)}
   .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;
     font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;border:0;
@@ -41,6 +42,7 @@
   .btn.gold{background:var(--gold);color:#fff}
   .btn.gold:hover{background:#a96f1e}
   .fine{font-size:14px;color:var(--muted)}
+  /* Hero — Houston on the first screen */
   .hero{padding:52px 0 8px;text-align:center}
   .eyebrow{display:inline-block;background:var(--green-soft);color:var(--green-dark);
     font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
@@ -54,10 +56,16 @@
   .call-big{font-family:Georgia,serif;font-size:clamp(28px,7vw,40px);font-weight:700;
     color:var(--green);text-decoration:none;letter-spacing:-.01em;line-height:1.1}
   .call-big:hover{color:var(--green-dark);text-decoration:underline}
+  /* Hero video — picture and motion, text kept clear of faces */
+  .hero-video-wrap{margin:32px auto 0;max-width:860px}
+  .hero-video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);
+    display:block;box-shadow:var(--shadow);background:var(--green-dark)}
+  .video-note{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
   .promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;
     list-style:none;margin:26px auto 0;padding:0;max-width:720px;
     font-size:15px;font-weight:600;color:var(--ink)}
   .promise li::before{content:"✓ ";color:var(--gold);font-weight:800}
+  /* Houston strip — atmospheric, no people, no faces */
   .houston{margin:34px auto 0;max-width:860px;background:var(--green);color:#fff;
     border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);
     position:relative;overflow:hidden;text-align:left}
@@ -71,6 +79,7 @@
     position:relative;z-index:1}
   .places li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
     padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  /* Sections */
   section{padding:52px 0}
   h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,42px);
     line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;text-align:center}
@@ -81,17 +90,20 @@
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
   .step h3{margin:16px 0 6px;font-size:20px}
   .step p{margin:0;color:var(--muted)}
+  /* Services — scannable in seconds */
   .services{display:grid;gap:14px;grid-template-columns:1fr}
   .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .svc .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;
     text-transform:uppercase;color:var(--green);margin-bottom:8px}
   .svc h3{margin:0 0 6px;font-size:19px}
   .svc p{margin:0;color:var(--muted);font-size:16px}
+  /* Cost — how it works, no price figure */
   .cost{background:var(--green-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .cost-cards{display:grid;gap:14px;grid-template-columns:1fr}
   .cost-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .cost-card h3{margin:0 0 6px;font-size:19px}
   .cost-card p{margin:0;color:var(--muted)}
+  /* Consultation form */
   .consult{background:var(--paper);border:1px solid var(--line);border-radius:24px;
     padding:28px 22px;max-width:640px;margin:0 auto;box-shadow:var(--shadow)}
   .consult h2{font-size:30px}
@@ -105,11 +117,13 @@
     border-radius:14px;padding:18px;margin-top:16px}
   .done.show{display:block}
   .done b{color:var(--green-dark)}
+  /* FAQ */
   .faq{max-width:720px;margin:0 auto}
   .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:18px 20px;margin-bottom:10px}
   .faq summary{cursor:pointer;font-weight:700;font-size:17px}
   .faq p{margin:10px 0 0;color:var(--muted)}
+  /* Footer + sticky call bar */
   footer{background:var(--green-dark);color:#dcebe2;padding:40px 0 96px}
   footer a{color:#fff}
   .foot{display:grid;gap:20px}
@@ -120,6 +134,14 @@
     padding:13px 16px;text-decoration:none;font-weight:800;font-size:18px;
     box-shadow:0 -6px 20px rgba(0,0,0,.18)}
   .sticky-call small{font-weight:600;opacity:.85;font-size:14px}
+  @media (max-width:560px){
+    /* Header fix: full phone number must fit at 360–390px wide. */
+    .nav{flex-wrap:wrap;padding:10px 16px}
+    .nav-links{order:3;width:100%;justify-content:flex-start}
+    .nav-links a{display:none}
+    .phone-btn{font-size:15px;padding:10px 16px}
+    .logo{font-size:22px}
+  }
   @media (min-width:720px){
     .hero{padding:72px 0 8px}
     .steps{grid-template-columns:repeat(3,1fr)}
@@ -156,6 +178,16 @@
         <a class="btn gold" href="#consult">Book a free in-home consultation</a>
         <span class="fine">Free consultation · A specific quote, in writing · No long-term contracts</span>
       </div>
+
+      <div class="hero-video-wrap">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+          src="https://videos.pexels.com/video-files/7522219/7522219-hd_1920_1080_25fps.mp4"
+          aria-label="Video: two caregivers gently helping an older man move to a chair in a bright room at home.">
+          Your browser does not support the video tag.
+        </video>
+        <p class="video-note">Stock footage from Pexels (Kampus Production) — a caregiver helping at home. Not a Champions client.</p>
+      </div>
+
       <ul class="promise">
         <li>Free in-home consultation</li>
         <li>Start with just a few hours a week</li>
@@ -290,6 +322,13 @@
 <a class="sticky-call" href="tel:+13462072323">📞 Call (346) 207-2323 <small>· Free consultation</small></a>
 
 <script>
+  // Hero video: nudge autoplay on browsers that need a programmatic play() call.
+  var heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    var playPromise = heroVideo.play();
+    if (playPromise && playPromise.catch) { playPromise.catch(function () {}); }
+  }
+  // Consultation form: confirm on the page (no backend in this cover page).
   var form = document.getElementById('consult-form');
   var done = document.getElementById('consult-done');
   form.addEventListener('submit', function (e) {
@@ -307,6 +346,7 @@
     done.classList.add('show');
     done.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+  // FAQ: one open at a time, so the page stays calm on a phone.
   var items = Array.prototype.slice.call(document.querySelectorAll('.faq details'));
   items.forEach(function (item) {
     item.addEventListener('toggle', function () {

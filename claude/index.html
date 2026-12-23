@@ -47,6 +47,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(253,248,239,.95);backdro
 .call-big small{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
 .fine{font-size:13px;color:#bcd6c6;text-align:center}
 .fine b{color:#fff}
+/* HERO VIDEO — picture only, no text over any face: headline and call button sit above it, caption sits below it */
+.hero-video{margin:30px 0 0;border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 -8px 40px rgba(0,0,0,.25)}
+.hero-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#123528}
+.video-caption{font-size:12.5px;color:#bcd6c6;text-align:center;padding:12px 16px 20px}
+.video-caption a{color:#ffe9b8;text-decoration:underline}
 .hoods{margin:26px 0 0;padding:18px 0 22px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#dcebe2;text-align:center}
 .hoods b{color:#ffe9b8}
 .hoods span{display:block;margin-top:6px;line-height:1.7}
@@ -130,7 +135,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <div class="wrap">
 <span class="houston-tag">● A LOCAL HOUSTON HOME CARE COMPANY</span>
 <h1>Your mom stays home.<br>Her life stays <em>hers</em>.</h1>
-<p class="sub">Champions Home Care is a <b>local Houston company</b> — not a national call center. A trained, background-checked caregiver comes to your loved one's own home, on their schedule, for as little as a few hours a week.</p>
+<p class="sub">Champions Home Care is a <b>local Houston company</b> — not a national call center. A caregiver matched to your loved one comes to their own home, on their schedule, for as little as a few hours a week.</p>
 <div class="cta-row">
 <a class="call-big" href="tel:+13462072323"><span>📞</span><span>(346) 207-2323<small>Tap to call — a real person in Houston answers</small></span></a>
 </div>
@@ -139,6 +144,13 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <a class="btn ghost" href="#services" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">See our services</a>
 </div>
 <p class="fine">Free in-home consultation — it produces a <b>specific quote</b> for your family. <b>No long-term contracts.</b> Pay only for the help you need.</p>
+<div class="hero-video">
+<video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/7522219/pictures/preview-0.jpg" aria-label="A caregiver helping an older man move to a chair in a bright room at home">
+<source src="https://videos.pexels.com/video-files/7522219/7522219-hd_1920_1080_25fps.mp4" type="video/mp4">
+<source src="https://videos.pexels.com/video-files/7522219/7522219-hd_1280_720_25fps.mp4" type="video/mp4">
+</video>
+</div>
+<p class="video-caption">A caregiver helping at home — stock video (Pexels, Kampus Production), 18 seconds, looping. The people in the clip are not Champions clients or caregivers.</p>
 <div class="hoods">
 <b>Serving Houston families in:</b>
 <span>River Oaks · The Heights · Montrose · Meyerland · Bellaire · West University · Memorial · Spring Branch · Katy · Cypress · Sugar Land · The Woodlands · Clear Lake · The Medical Center — and across the greater Houston area.</span>
@@ -155,7 +167,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <section id="services"><div class="wrap center">
 <p class="eyebrow">What we do</p>
 <h2>Care for the life they want to keep living.</h2>
-<p class="sub">Eight kinds of care, one promise: the same caregiver, the same home, the same life — with the right help alongside it.</p>
+<p class="sub">Eight kinds of care, one promise: the same home, the same life — with the right help alongside it.</p>
 <div class="services">
 <div class="svc"><div class="ic">💬</div><h3>Companion Care</h3><p>Conversation, company, and a reason to get out of the house — a walk, a meal together, a ride to the store or to church. Sometimes the best care is someone being there.</p></div>
 <div class="svc"><div class="ic">🛁</div><h3>Personal Care</h3><p>Respectful help with bathing, dressing, grooming, and moving safely around the home — from a caregiver trained to protect dignity as carefully as safety.</p></div>
@@ -174,7 +186,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <div class="steps">
 <div class="step"><div class="n">1</div><h3>Call or book</h3><p>Call <b><a href="tel:+13462072323" style="color:var(--green)">(346) 207-2323</a></b> and talk to a real person in Houston — or book a free in-home consultation below. Tell us who needs care and what a good day looks like for them.</p></div>
 <div class="step"><div class="n">2</div><h3>We visit, at home, for free</h3><p>We meet your loved one in their own home, listen to what they need and what they don't, and build a care plan around them. That visit produces a <b>specific quote</b> for your family.</p></div>
-<div class="step"><div class="n">3</div><h3>Care starts — as small as a few hours a week</h3><p>A background-checked, trained caregiver is matched to your loved one, and care begins. No long-term contract. If needs change, the plan changes with them.</p></div>
+<div class="step"><div class="n">3</div><h3>Care starts — as small as a few hours a week</h3><p>Every caregiver we work with is background-checked and trained before a first visit, and matched to your loved one — and if a match isn't right, we change it. No long-term contract. If needs change, the plan changes with them.</p></div>
 </div>
 </div></section>
 <section id="cost" style="padding-top:0"><div class="wrap">
@@ -223,7 +235,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <input id="cphone" name="cphone" type="tel" required placeholder="(346) 555-5555" autocomplete="tel">
 <label for="carea">Where in Houston?</label>
 <input id="carea" name="carea" type="text" placeholder="e.g. The Heights, Meyerland, Katy">
-<label for="cmsg">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<label for="cnotes">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
 <textarea id="cnotes" name="cnotes" rows="3" placeholder="e.g. Dad lives alone in River Oaks and needs help in the mornings."></textarea>
 <div style="margin-top:20px"><button class="btn" type="submit" style="width:100%">Request my free consultation →</button></div>
 <p class="fine" style="color:var(--muted);text-align:center;margin-top:12px">Or call now: <b><a href="tel:+13462072323" style="color:var(--green)">(346) 207-2323</a></b> — a real person in Houston answers.</p>
@@ -232,7 +244,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <h3>Why families choose a local company.</h3>
 <ul>
 <li><b>We are Houston.</b> No national call center, no ZIP-code wall. The person who answers your call is in the city your loved one lives in.</li>
-<li><b>Caregivers are background-checked and trained</b> before they meet your family — and matched to your loved one's personality and needs, not just a schedule.</li>
+<li><b>How we work with caregivers:</b> every caregiver we work with is background-checked and trained before a first visit, and matched to your loved one's personality and needs — not just a schedule. If a match isn't right, we change it.</li>
 <li><b>The same caregiver, when it matters.</b> Familiar faces build trust. We work to keep the caregiver your loved one knows, instead of rotating strangers through their home.</li>
 <li><b>Care starts small.</b> A few hours a week is enough to start. You add hours when you need them — you never buy a plan you don't.</li>
 <li><b>You stay in charge.</b> The care plan is yours. If something isn't working, you tell us and we change it — no contract standing in the way.</li>
@@ -252,7 +264,7 @@ footer .flinks a{margin:0 8px;font-weight:700;color:var(--green)}
 <details open><summary>How much does home care cost?</summary><p>It depends on how much help your loved one needs and for how many hours — so we don't print a number that would be a guess. Care can start with just a few hours a week, you pay only for the help you need, and the free in-home consultation produces a specific quote for your family, before any care starts.</p></details>
 <details><summary>Are we locked into a contract?</summary><p>No. There are no long-term contracts. If needs change, the care plan — and the cost — changes with them.</p></details>
 <details><summary>How quickly can care start?</summary><p>After the free in-home consultation and the care plan, care can start with just a few hours a week. Call (346) 207-2323 and we'll tell you what the next few days look like for your family.</p></details>
-<details><summary>Who will be caring for my parent?</summary><p>A trained, background-checked caregiver, matched to your loved one's personality and needs — not just a schedule. We work to keep the same caregiver with your family, because familiar faces build trust.</p></details>
+<details><summary>Who will be caring for my parent?</summary><p>A caregiver matched to your loved one's personality and needs — not just a schedule. Every caregiver we work with is background-checked and trained before a first visit, and if a match isn't right, we change it. We work to keep the same caregiver with your family, because familiar faces build trust.</p></details>
 <details><summary>Do you serve our part of Houston?</summary><p>We serve the greater Houston area, including River Oaks, The Heights, Montrose, Meyerland, Bellaire, West University, Memorial, Spring Branch, Katy, Cypress, Sugar Land, The Woodlands, Clear Lake, and the Medical Center. If you're unsure, call (346) 207-2323 — we'll tell you straight away.</p></details>
 <details><summary>What if my loved one only needs a little help?</summary><p>That's exactly who home care is for. A few hours a week — company, a meal, a ride, help in the morning — is often all a family needs to keep a loved one safe and happy at home.</p></details>
 </div>

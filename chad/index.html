@@ -43,6 +43,13 @@
   .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
   .reassure{font-size:15px;color:var(--muted);margin:16px 0 0}
   .reassure strong{color:var(--ink)}
+  /* HERO VIDEO — picture only, no text over the video, no text over any face */
+  .hero-video{margin:32px 0 0;text-align:center}
+  .hero-video video{display:block;width:100%;height:auto;border-radius:24px;
+    background:var(--green-dark);box-shadow:0 18px 44px rgba(20,54,39,.22)}
+  .hero-video figcaption{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+  .video-toggle{margin-top:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer}
   .band{margin:32px 0 0;border-radius:24px;overflow:hidden;
     background:linear-gradient(135deg,#2a6b4f 0%,#1e4d3b 55%,#c07a2a 130%);
     padding:28px 24px;color:#fff;text-align:left}
@@ -112,6 +119,21 @@
       <a class="btn btn-ghost" href="#consult">Book a free in-home consultation ↓</a>
     </div>
     <p class="reassure"><strong>Free in-home consultation. A specific quote.</strong><br>No long-term contracts — pay only for the help you need.</p>
+
+    <!-- HERO VIDEO: one continuous 18-second warm home-care scene. No text is placed over the video, and no text sits over any person's face. -->
+    <figure class="hero-video">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata"
+        poster="https://images.pexels.com/videos/7522219/pictures/preview-0.jpg"
+        aria-label="Video: two caregivers gently helping an elderly man walk to a chair in a bright room at home.">
+        <source src="https://videos.pexels.com/video-files/7522219/7522219-hd_1920_1080_25fps.mp4" type="video/mp4">
+        <source src="https://videos.pexels.com/video-files/7522219/7522219-hd_1280_720_25fps.mp4" type="video/mp4">
+        <source src="https://videos.pexels.com/video-files/7522219/7522219-hd_960_540_25fps.mp4" type="video/mp4">
+        Your browser does not support video. Call us at (346) 207-2323 to talk about care at home.
+      </video>
+      <figcaption>Care at home, gently — two caregivers helping an older man to his chair.<br>Stock video by Kampus Production on Pexels (18 seconds, free license) — shown as an example of home care, not a Champions client.</figcaption>
+      <button class="video-toggle" id="videoToggle" type="button" aria-controls="heroVideo">⏸ Pause video</button>
+    </figure>
+
     <div class="band" aria-label="Houston neighborhoods served">
       <h2>We care for families across Houston.</h2>
       <p>No ZIP-code wall. If your parent is in Houston, start with a conversation — we will tell you honestly whether we can help.</p>
@@ -195,11 +217,23 @@
   <div class="wrap">
     <p><b>Champions Home Care</b> — a local Houston home care company.<br>
     (346) 207-2323 · Companion care · Personal care · Alzheimer’s &amp; dementia care · Respite care · 24-hour care · Transitional / post-hospital care · End-of-life support · Veteran care<br>
-    Free in-home consultation · A specific quote · No long-term contracts · Pay only for the help you need.</p>
+    Free in-home consultation · A specific quote · No long-term contracts · Pay only for the help you need.<br>
+    Hero video: Kampus Production on Pexels, free license — stock video, not a Champions client.</p>
   </div>
 </footer>
 <script>
 (function(){
+  // Hero video: keep it muted + playing on phones (autoplay needs muted + playsinline).
+  var video=document.getElementById('heroVideo'),
+      toggle=document.getElementById('videoToggle');
+  function tryPlay(){ video.muted=true; var p=video.play(); if(p&&p.catch){p.catch(function(){});} }
+  video.addEventListener('loadedmetadata',tryPlay);
+  tryPlay();
+  toggle.addEventListener('click',function(){
+    if(video.paused){ video.play(); toggle.textContent='⏸ Pause video'; }
+    else{ video.pause(); toggle.textContent='▶ Play video'; }
+  });
+  // Consultation form: front-end only — shows a confirmation, no data leaves the page.
   var form=document.getElementById('consultForm'),
       thanks=document.getElementById('thanks');
   form.addEventListener('submit',function(e){
