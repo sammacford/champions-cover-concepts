@@ -3,13 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Champions Care Manager — Office Dashboard</title>
+<title>Champions Care Manager</title>
 <style>
 :root{--green:#14532d;--green2:#1d4d3b;--cream:#faf7f0;--card:#fff;--ink:#1c2b21;--muted:#5f6f63;--line:#e6e1d3;--gold:#c9a227;--goldbg:#fdf6dd;--red:#b42318;--redbg:#fdeceb;--amber:#92400e;--amberbg:#fef3c7;--blue:#1d4ed8;--bluebg:#e8eefc;--okbg:#e9f7ee;--ok:#137333}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
 a{color:var(--green2)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+.doors{max-width:520px;margin:0 auto;padding:48px 18px 30px;text-align:center}
+.brand-big{font-family:Georgia,serif;font-size:34px;font-weight:700;line-height:1.15;color:var(--green2)}
+.brand-big small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin-top:8px}
+.door{display:block;width:100%;border:0;border-radius:18px;padding:22px 18px;margin-top:16px;cursor:pointer;text-align:left;color:#fff}
+.door .door-t{display:block;font-family:Georgia,serif;font-size:28px;font-weight:700}
+.door .door-d{display:block;font-size:14px;opacity:.92;margin-top:4px}
+.door.patient{background:var(--green2)}
+.door.caregiver{background:var(--green)}
+.door.office{background:#7a5b00}
+.doors .fine{font-size:13px;color:var(--muted);margin-top:18px}
 header.top{background:var(--green);color:#fff}
 .top-in{max-width:1180px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.1}
@@ -27,6 +37,7 @@ header.top{background:var(--green);color:#fff}
 .switch button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;font-size:14px;font-weight:700;color:var(--green2);cursor:pointer}
 .switch button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .switch button small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.switch .doorback{flex:0 0 auto;padding:11px 12px}
 .banner{background:var(--goldbg);border-bottom:1px solid #e8d98a;color:#5c4a08;font-size:13px;padding:9px 14px;text-align:center}
 .office{display:flex;gap:14px;align-items:flex-start;padding-top:14px}
 .side{flex:0 0 200px;position:sticky;top:78px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
@@ -35,7 +46,7 @@ header.top{background:var(--green);color:#fff}
 .side a.on{background:var(--green);color:#fff}
 .side a:hover{background:#f1efe7}
 .main{flex:1;min-width:0}
-@media(max-width:899px){.office{flex-direction:column}.side{position:static;flex:1 1 auto;width:100%;display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:none}.side .st{display:none}.side a{white-space:nowrap;flex:0 0 auto;background:#f1efe7}.side a.on{background:var(--green);color:#fff}}
+@media(max-width:899px){.office{flex-direction:column}.side{position:static;flex:1 1 auto;width:100%;display:flex;gap:6px;flex-wrap:wrap;padding:8px}.side .st{display:none}.side a{white-space:nowrap;flex:0 0 auto;background:#f1efe7}.side a.on{background:var(--green);color:#fff}}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -91,6 +102,13 @@ header.top{background:var(--green);color:#fff}
 .app .row{margin-top:7px}
 .callout{background:#f6f3ea;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;margin-top:10px}
 .callout b{color:var(--green2)}
+.staff-form label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 3px}
+.staff-form .txtin{width:100%}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hours .hb{background:#f6f3ea;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.hours .hb .n{font-size:26px;font-weight:800}
+.hours .hb .l{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.hours .hb .s{font-size:12px;color:var(--muted)}
 .phone{max-width:520px;margin:14px auto}
 .shift-head{background:var(--green);color:#fff;border-radius:14px 14px 0 0;padding:14px}
 .shift-head .t1{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
@@ -146,6 +164,16 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
 </style>
 </head>
 <body>
+<div id="entryView">
+  <div class="doors">
+    <div class="brand-big">Champions Care Manager<small>PRIVATE OFFICE SYSTEM &middot; HOUSTON</small></div>
+    <button class="door patient" id="doorPatient" type="button"><span class="door-t">Patient</span><span class="door-d">Family members &mdash; your person&rsquo;s daily notes &amp; weekly pay</span></button>
+    <button class="door caregiver" id="doorCaregiver" type="button"><span class="door-t">Caregiver</span><span class="door-d">Staff sign in &mdash; clock in/out, notes, your hours</span></button>
+    <button class="door office" id="doorOffice" type="button"><span class="door-t">Office</span><span class="door-d">The office &mdash; everything, staff, and family notes</span></button>
+    <p class="fine">Houston &middot; (346) 207-2323</p>
+  </div>
+</div>
+<div id="appChrome" class="hidden">
 <header class="top">
   <div class="top-in">
     <div class="brand">Champions Care Manager<small>PRIVATE OFFICE SYSTEM &middot; HOUSTON</small></div>
@@ -160,11 +188,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
 </header>
 <div class="banner"><b>EXAMPLE DATA</b> &mdash; Every client, caregiver, note and applicant on this screen is an example, marked <span class="ex">EXAMPLE</span>. Replace with real records when it goes live.</div>
 <div class="switch" role="tablist" aria-label="Views">
+  <button id="backDoors" class="doorback" type="button">&larr; Doors</button>
   <button id="viewOffice" class="on" type="button">Office dashboard<small>The owner home screen</small></button>
   <button id="viewShift" type="button">My shift &mdash; caregiver<small>On her phone, during a visit</small></button>
   <button id="viewFamily" type="button">Family view<small>Family &amp; payer login</small></button>
 </div>
-<div id="officeView">
+</div>
+<div id="officeView" class="hidden">
 <div class="wrap"><div class="office">
 <nav class="side" aria-label="Office sections">
   <div class="st">Office</div>
@@ -178,6 +208,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
   <a href="#hiring">Hiring</a>
   <a href="#checks">Background checks</a>
   <a href="#docs">Documents</a>
+  <a href="#buildstaff">Build staff</a>
+  <a href="#famnotes">Family notes</a>
 </nav>
 <main class="main" id="dash">
   <section class="kpis" aria-label="Today at a glance">
@@ -301,51 +333,85 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
     <div class="rec"><div class="r1"><b>David O. &middot; RN</b> <span class="tag ok">OK</span></div><div class="rows">Government ID: on file &middot; exp 2027<br>RN license: exp Mar 2027<br>CPR card: exp May 2027</div></div>
     <div class="rec"><div class="r1"><b>Maria G. &middot; CNA</b> <span class="tag warn">Expiring soon</span></div><div class="rows">Government ID: on file &middot; exp 2028<br>CNA certificate: <b>exp Jan 15, 2027 (23 days) &#9888;</b><br>CPR card: exp Sep 2027</div></div>
   </section>
+  <section class="card" id="buildstaff">
+    <div class="card-head"><h2>Build staff &mdash; create a staff record</h2><span class="ex">EXAMPLE</span><span class="sub">Set up a new caregiver</span></div>
+    <p style="font-size:14px;margin-bottom:4px">Create the staff record first. The record starts with a background check and document collection &mdash; no one works until the checks clear and the documents are on file.</p>
+    <div class="staff-form">
+      <label for="stName">Full name</label><input class="txtin" id="stName" placeholder="e.g. J. Rivera">
+      <label for="stRole">Role</label><select class="txtin" id="stRole"><option>CNA</option><option>LVN</option><option>RN</option></select>
+      <label for="stPhone">Phone</label><input class="txtin" id="stPhone" placeholder="(346) 555-0100">
+      <label for="stEmail">Email</label><input class="txtin" id="stEmail" placeholder="name@example.com">
+      <div style="margin-top:12px"><button class="btn btn-green" id="stCreate" type="button">Create staff record</button></div>
+      <div id="stMsg" style="margin-top:8px;font-size:13px;color:var(--ok);font-weight:700"></div>
+    </div>
+    <h3 style="font-family:Georgia,serif;color:var(--green2);font-size:18px;margin:14px 0 8px">Staff on file</h3>
+    <div id="staffList">
+      <div class="rec"><div class="r1"><b>Angela M. &middot; CNA</b> <span class="tag ok">Active</span></div><div class="rows">Background: <b>Cleared &#10003;</b> &middot; Documents: <b>on file</b></div></div>
+      <div class="rec"><div class="r1"><b>Priya S. &middot; LVN</b> <span class="tag ok">Active</span></div><div class="rows">Background: <b>Cleared &#10003;</b> &middot; Documents: <b>on file &middot; CPR in 12 days &#9888;</b></div></div>
+      <div class="rec"><div class="r1"><b>David O. &middot; RN</b> <span class="tag ok">Active</span></div><div class="rows">Background: <b>Cleared &#10003;</b> &middot; Documents: <b>on file</b></div></div>
+      <div class="rec"><div class="r1"><b>Maria G. &middot; CNA</b> <span class="tag ok">Active</span></div><div class="rows">Background: <b>Cleared &#10003;</b> &middot; Documents: <b>on file &middot; CNA cert in 23 days &#9888;</b></div></div>
+    </div>
+  </section>
+  <section class="card" id="famnotes">
+    <div class="card-head"><h2>Notes from patients&rsquo; families</h2><span class="tag info" id="famNoteCt">1 note</span><span class="sub">Families write these from the Patient door</span></div>
+    <p style="font-size:14px;margin-bottom:10px">Families write notes to the office from the Patient door &mdash; a change, a request, a question. Read them here and act on them.</p>
+    <div id="offFamNoteList"></div>
+  </section>
 </main>
 </div></div>
 </div>
 <div id="shiftView" class="hidden">
   <div class="phone">
+    <div class="card" id="cgGate" style="margin-top:14px">
+      <div class="card-head"><h2>Caregiver sign in</h2></div>
+      <p style="font-size:14px;margin-bottom:10px">Sign in to see your shift, clock in and out, take notes during the visit, and see your hours.</p>
+      <label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em" for="cgWho">Who are you?</label>
+      <select class="txtin" id="cgWho" style="width:100%;margin:4px 0 10px">
+        <option value="angela">Angela M. &mdash; CNA</option>
+        <option value="priya">Priya S. &mdash; LVN</option>
+        <option value="david">David O. &mdash; RN</option>
+        <option value="maria">Maria G. &mdash; CNA</option>
+      </select>
+      <button class="btn btn-green" id="cgSignIn" type="button">Sign in to My shift</button>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px">Demo sign-in &mdash; no password in this concept.</p>
+    </div>
+    <div id="cgDash" class="hidden">
     <div class="shift-head">
       <div class="t1">My shift &middot; Caregiver</div>
-      <h2>Angela M. &mdash; CNA</h2>
-      <div class="t2">Margaret H. &middot; The Heights<br>Wed, Dec 23 &middot; 9:00a&ndash;12:00p &middot; <span id="clockState">Clocked in 8:58a &mdash; location verified &#10003;</span></div>
-      <div style="font-size:13px;opacity:.9;margin-top:6px">Scheduled end 12:00p &middot; Auto cut-off on</div>
+      <h2 id="cgName">Angela M. &mdash; CNA</h2>
+      <div class="t2" id="cgSub">Margaret H. &middot; The Heights<br>Wed, Dec 23 &middot; 9:00a&ndash;12:00p &middot; <span id="clockState">Clocked in 8:58a &mdash; location verified &#10003;</span></div>
+      <div style="font-size:13px;opacity:.9;margin-top:6px" id="cgEnd">Scheduled end 12:00p &middot; Auto cut-off on</div>
     </div>
     <div class="shift-body">
-      <div class="conn"><span>Connection:</span><span class="pill on" id="connPill">Online &#10003;</span><button class="btn btn-ghost btn-sm" id="connBtn" type="button">Go offline (demo)</button><span id="queueLbl" style="color:var(--muted)">Offline queue: 0</span></div>
+      <h3>My hours <span class="ex">EXAMPLE</span></h3>
+      <p class="hint">Your verified hours &mdash; clock-in/out is location-verified (EVV) and time stops at the scheduled end.</p>
+      <div class="hours">
+        <div class="hb"><div class="n" id="cgWeekH">18 hrs</div><div class="l">This week</div><div class="s" id="cgWeekPay">$306</div></div>
+        <div class="hb"><div class="n" id="cgYtdH">412 hrs</div><div class="l">Year to date</div><div class="s" id="cgYtdPay">$7,004</div></div>
+      </div>
+      <div class="conn" style="margin-top:12px"><span>Connection:</span><span class="pill on" id="connPill">Online &#10003;</span><button class="btn btn-ghost btn-sm" id="connBtn" type="button">Go offline (demo)</button><span id="queueLbl" style="color:var(--muted)">Offline queue: 0</span></div>
       <div class="offbar hidden" id="offbar"><b>You&rsquo;re offline.</b> Notes and check-offs are saved on this phone and will sync when you&rsquo;re back online. Nothing is lost.</div>
       <h3>Clock-in record (EVV) <span class="ex">EXAMPLE</span></h3>
       <p class="hint">Clock-in only works when your phone&rsquo;s GPS shows you are at the client&rsquo;s home. This is EVV &mdash; Electronic Visit Verification. The same check applies at clock-out.</p>
-      <div class="loc ok"><div class="loc-line">&#10003; Clocked in 8:58a &mdash; location verified</div><div class="loc-sub">You were at the client&rsquo;s home when you clocked in. Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft of the client&rsquo;s address &middot; GPS accuracy 12 ft.</div></div>
+      <div class="loc ok"><div class="loc-line" id="cgClockIn">&#10003; Clocked in 8:58a &mdash; location verified</div><div class="loc-sub" id="cgClockInSub">You were at the client&rsquo;s home when you clocked in. Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft of the client&rsquo;s address &middot; GPS accuracy 12 ft.</div></div>
       <h3>Today&rsquo;s tasks <span class="ex">EXAMPLE</span></h3>
       <p class="hint">Check a task off the moment it is done. Every check-off is timestamped and added to the visit log below &mdash; even offline.</p>
-      <div id="taskList">
-        <label class="task done"><input type="checkbox" checked data-task="Help with morning routine and dressing"><span class="tt"><b>Help with morning routine and dressing</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when">9:12a &#10003;</span></label>
-        <label class="task done"><input type="checkbox" checked data-task="Prepare breakfast"><span class="tt"><b>Prepare breakfast</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when">9:40a &#10003;</span></label>
-        <label class="task"><input type="checkbox" data-task="Medication reminder &mdash; 10:00a"><span class="tt"><b>Medication reminder &mdash; 10:00a</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
-        <label class="task"><input type="checkbox" data-task="Walk to the mailbox"><span class="tt"><b>Walk to the mailbox</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
-        <label class="task"><input type="checkbox" data-task="Light housekeeping &mdash; kitchen and bathroom"><span class="tt"><b>Light housekeeping &mdash; kitchen and bathroom</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
-        <label class="task"><input type="checkbox" data-task="Prepare lunch"><span class="tt"><b>Prepare lunch</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
-      </div>
+      <div id="taskList"></div>
       <h3 style="margin-top:14px">Add a note</h3>
-      <p class="hint">Add a note the moment something happens. It is timestamped and tied to Margaret H. and this shift &mdash; and it saves even when you&rsquo;re offline.</p>
+      <p class="hint">Add a note the moment something happens. It is timestamped and tied to your client and this shift &mdash; and it saves even when you&rsquo;re offline.</p>
       <textarea class="notebox" id="noteText" placeholder="Type a note &mdash; what happened, what changed, what the family should know&hellip;"></textarea>
       <div style="margin-top:8px"><button class="btn btn-green" id="addNote" type="button">Add note to the visit log</button></div>
       <h3 style="margin-top:16px">Running visit log <span class="ex">EXAMPLE</span></h3>
-      <p class="hint">Every entry is timestamped and tied to Margaret H. &middot; Shift 9:00a&ndash;12:00p &middot; Wed, Dec 23. This log becomes the note the office sees, the note the family sees in the family view, and the Friday family update is built from it.</p>
-      <ul class="log" id="visitLog">
-        <li><span class="tm">8:58a</span><span class="tx"><b>Clocked in</b> &mdash; location verified &#10003; (at the client&rsquo;s home, GPS 12 ft).<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span> <span class="sync ok">Synced &#10003;</span></span></li>
-        <li><span class="tm">9:12a</span><span class="tx"><b>Task done:</b> Help with morning routine and dressing.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span> <span class="sync ok">Synced &#10003;</span></span></li>
-        <li><span class="tm">9:40a</span><span class="tx"><b>Task done:</b> Prepare breakfast.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span> <span class="sync ok">Synced &#10003;</span></span></li>
-        <li><span class="tm">9:42a</span><span class="tx"><b>Note:</b> Margaret ate a full breakfast and asked for tea at 10.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span> <span class="sync ok">Synced &#10003;</span></span></li>
-      </ul>
+      <p class="hint">Every entry is timestamped and tied to your client and this shift. This log becomes the note the office sees, the note the family sees in the family view, and the Friday family update is built from it.</p>
+      <ul class="log" id="visitLog"></ul>
       <h3 style="margin-top:16px">Clock out &mdash; location check <span class="ex">EXAMPLE</span></h3>
       <p class="hint">Clock-out uses the same location check as clock-in. You must be at the client&rsquo;s home to clock out.</p>
-      <div class="loc ok" id="outLocBox"><div class="loc-line" id="outLocMsg">&#10003; You are at the client&rsquo;s home &mdash; clock out</div><div class="loc-sub">Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft &middot; GPS accuracy 12 ft.</div></div>
+      <div class="loc ok" id="outLocBox"><div class="loc-line" id="outLocMsg">&#10003; You are at the client&rsquo;s home &mdash; clock out</div><div class="loc-sub" id="outLocSub">Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft &middot; GPS accuracy 12 ft.</div></div>
       <div class="demo-row"><span>Demo the location check:</span><button class="btn btn-ghost btn-sm on" id="locHere" type="button">At the client&rsquo;s home</button><button class="btn btn-ghost btn-sm" id="locAway" type="button">Not at the location yet</button></div>
       <button class="btn btn-gold" id="clockOutBtn" type="button">Clock out</button>
-      <p class="hint" style="margin-top:8px">Scheduled end: 12:00p. If you forget to clock out, your time stops automatically at 12:00p &mdash; hours never run past the schedule &mdash; and the office gets a cut-off exception to review. (Demo: clocking out here ends the shift at the log&rsquo;s current time.)</p>
+      <p class="hint" style="margin-top:8px" id="cgCutNote">Scheduled end: 12:00p. If you forget to clock out, your time stops automatically at 12:00p &mdash; hours never run past the schedule &mdash; and the office gets a cut-off exception to review. (Demo: clocking out here ends the shift at the log&rsquo;s current time.)</p>
+      <div style="margin-top:12px"><button class="btn btn-ghost" id="cgSignOut" type="button">Sign out</button></div>
+    </div>
     </div>
   </div>
 </div>
@@ -369,6 +435,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
       <ul class="log" id="famLog"></ul>
       <p style="font-size:13px;color:var(--muted);margin-top:8px" id="famWeek">This week: 3 visits &middot; 14 hrs.</p>
     </div>
+    <div class="card"><div class="card-head"><h2>Write a note to the office</h2></div>
+      <p style="font-size:14px;margin-bottom:10px">Tell the office anything &mdash; a change, a request, a question. The office reads it in the office view under &ldquo;Notes from patients&rsquo; families.&rdquo;</p>
+      <textarea class="notebox" id="famNoteText" placeholder="Write a note to the office&hellip;"></textarea>
+      <div style="margin-top:8px"><button class="btn btn-green" id="famNoteSend" type="button">Send note to the office</button></div>
+      <div id="famNoteSent" style="margin-top:8px;font-size:13px;color:var(--ok);font-weight:700"></div>
+      <div id="myFamNoteList" style="margin-top:8px"></div>
+    </div>
     <div class="card"><div class="card-head"><h2>Weekly payment</h2><span class="ex">EXAMPLE</span></div>
       <div class="paybox"><div style="font-size:13px;color:var(--muted)">Amount due this week &middot; per your written quote</div><div class="amt" id="famDue">$392.00</div><div style="font-size:13px;color:var(--muted)" id="famDueNote">Week of Dec 22 &middot; 14 verified hours</div><div style="margin-top:10px"><button class="btn btn-gold" id="payBtn" type="button">Pay $392.00 with Stripe</button></div><div id="payDone" class="hidden" style="margin-top:8px;font-weight:700;color:var(--ok)"></div></div>
       <div class="stripe hidden" id="stripeBox">
@@ -386,41 +459,185 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30p
     </div>
   </div>
 </div></div>
-<footer>Champions Care Manager &mdash; private office system. Houston &middot; (346) 207-2323 &middot; Office hours 10 AM&ndash;6 PM.<br>Example data &mdash; replace with real records. Concept for Sam&rsquo;s review; the winner builds the full system.<br><br>Modeled on AxisCare&rsquo;s dashboard (left nav, KPI/count cards, alerts-first, open visits, missed clock-ins, EVV, compliance expirations, tasks) with CareSmartz360 breadth (multi-payer view, payroll-ready hours).</footer>
+<footer id="appFoot" class="hidden">Champions Care Manager &mdash; private office system. Houston &middot; (346) 207-2323 &middot; Office hours 10 AM&ndash;6 PM.<br>Example data &mdash; replace with real records. Concept for Sam&rsquo;s review; the winner builds the full system.<br><br>Modeled on AxisCare&rsquo;s dashboard (left nav, KPI/count cards, alerts-first, open visits, missed clock-ins, EVV, compliance expirations, tasks) with CareSmartz360 breadth (multi-payer view, payroll-ready hours).</footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 var toastEl=document.getElementById('toast'),toastT;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
 document.querySelectorAll('[data-concept]').forEach(function(b){b.addEventListener('click',function(){toast('This is a concept preview \u2014 adding records is wired at deployment.')})});
 document.getElementById('logout').addEventListener('click',function(){toast('This is a concept preview \u2014 sign-out is wired at deployment.')});
+var entry=document.getElementById('entryView'),chrome=document.getElementById('appChrome'),foot=document.getElementById('appFoot'),ov=document.getElementById('officeView'),sv=document.getElementById('shiftView'),fv=document.getElementById('familyView'),vo=document.getElementById('viewOffice'),vs=document.getElementById('viewShift'),vf=document.getElementById('viewFamily');
+function enter(which){entry.classList.add('hidden');chrome.classList.remove('hidden');foot.classList.remove('hidden');ov.classList.toggle('hidden',which!=='o');sv.classList.toggle('hidden',which!=='s');fv.classList.toggle('hidden',which!=='f');vo.classList.toggle('on',which==='o');vs.classList.toggle('on',which==='s');vf.classList.toggle('on',which==='f');window.scrollTo({top:0})}
+function goDoors(){entry.classList.remove('hidden');chrome.classList.add('hidden');foot.classList.add('hidden');ov.classList.add('hidden');sv.classList.add('hidden');fv.classList.add('hidden');window.scrollTo({top:0})}
+document.getElementById('doorPatient').addEventListener('click',function(){enter('f')});
+document.getElementById('doorCaregiver').addEventListener('click',function(){enter('s')});
+document.getElementById('doorOffice').addEventListener('click',function(){enter('o')});
+document.getElementById('backDoors').addEventListener('click',function(){goDoors()});
+vo.addEventListener('click',function(){enter('o')});vs.addEventListener('click',function(){enter('s')});vf.addEventListener('click',function(){enter('f')});
 var q=document.getElementById('q');
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();document.querySelectorAll('#clientList .rec').forEach(function(r){r.style.display=(!v||r.textContent.toLowerCase().indexOf(v)>-1)?'':'none'})});
 document.getElementById('sendAll').addEventListener('click',function(){var tags=document.querySelectorAll('.upd-tag'),n=0;tags.forEach(function(t){if(t.textContent.trim()==='Ready'){t.textContent='Sent';t.className='tag ok upd-tag';n++}});if(n){document.getElementById('sendMsg').textContent=n+' family update'+(n>1?'s':'')+' sent.';toast(n+' family update'+(n>1?'s':'')+' sent.')}else{document.getElementById('sendMsg').textContent='No updates due.';toast('No updates due.')}});
 document.getElementById('startCheck').addEventListener('click',function(){this.disabled=true;this.textContent='Check started';document.getElementById('nguyenStage').textContent='Background check in progress';var r=document.getElementById('rowNguyen');r.querySelector('.chk1').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chk2').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chk3').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chkOverall').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chkOverall').className='tag info chkOverall';toast('Background check started for L. Nguyen \u2014 three Texas checks in progress.')});
 document.getElementById('reviewCut').addEventListener('click',function(){var a=document.getElementById('alertCut');a.classList.remove('red');a.classList.add('info');a.innerHTML='<b>Cut-off exception &mdash; reviewed.</b><br>Angela M. &middot; Margaret H. &middot; 9:00a&ndash;12:00p. Time stopped automatically at 12:00p. Hours confirmed; exception closed by Sam.';var k=document.getElementById('kpiCut');k.textContent='0';toast('Cut-off exception reviewed and closed.')});
-var ov=document.getElementById('officeView'),sv=document.getElementById('shiftView'),fv=document.getElementById('familyView'),vo=document.getElementById('viewOffice'),vs=document.getElementById('viewShift'),vf=document.getElementById('viewFamily');
-function show(which){ov.classList.toggle('hidden',which!=='o');sv.classList.toggle('hidden',which!=='s');fv.classList.toggle('hidden',which!=='f');vo.classList.toggle('on',which==='o');vs.classList.toggle('on',which==='s');vf.classList.toggle('on',which==='f');window.scrollTo({top:0})}
-vo.addEventListener('click',function(){show('o')});vs.addEventListener('click',function(){show('s')});vf.addEventListener('click',function(){show('f')});
-var shiftMin=9*60+42, offline=false, offQueue=0;
-function fmt(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'p':'a',hh=h%12;if(hh===0)hh=12;return hh+':'+String(m).padStart(2,'0')+ap}
-function syncTag(){return offline?'<span class="sync off">Saved offline \u2014 will sync</span>':'<span class="sync ok">Synced \u2713</span>'}
-function updQueue(){document.getElementById('queueLbl').textContent='Offline queue: '+offQueue}
-function addLog(time,html){var li=document.createElement('li');li.innerHTML='<span class="tm">'+time+'</span><span class="tx">'+html+'<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span> '+syncTag()+'</span>';if(offline){li.setAttribute('data-off','1');offQueue++;updQueue()}document.getElementById('visitLog').appendChild(li)}
-document.getElementById('connBtn').addEventListener('click',function(){offline=!offline;var pill=document.getElementById('connPill'),bar=document.getElementById('offbar');if(offline){pill.textContent='Offline';pill.className='pill off';this.textContent='Back online (demo)';bar.classList.remove('hidden');toast('You are offline \u2014 notes save on this phone and will sync later.')}else{pill.textContent='Online \u2713';pill.className='pill on';this.textContent='Go offline (demo)';bar.classList.add('hidden');var n=0;document.querySelectorAll('#visitLog li[data-off]').forEach(function(li){li.removeAttribute('data-off');var s=li.querySelector('.sync');if(s){s.className='sync ok';s.textContent='Synced \u2713'}n++});offQueue=0;updQueue();if(n){toast('Back online \u2014 '+n+' entr'+(n>1?'ies':'y')+' synced.')}else{toast('Back online.')}}});
-document.querySelectorAll('#taskList .task input').forEach(function(cb){cb.addEventListener('change',function(){var label=cb.closest('.task'),when=label.querySelector('.when'),name=cb.getAttribute('data-task');if(cb.checked){shiftMin+=8;var t=fmt(shiftMin);label.classList.add('done');when.textContent=t+' \u2713';if(offline){when.classList.add('off')}addLog(t,'<b>Task done:</b> '+name+'.');toast(offline?'Task done at '+t+' \u2014 saved offline, will sync.':'Task done at '+t+' \u2014 added to the visit log.')}else{label.classList.remove('done');when.textContent='';when.classList.remove('off');document.querySelectorAll('#visitLog li').forEach(function(li){if(li.textContent.indexOf('Task done: '+name+'.')>-1){if(li.getAttribute('data-off')){offQueue--;updQueue()}li.remove()}});toast('Task unchecked \u2014 removed from the visit log.')}})});
-document.getElementById('addNote').addEventListener('click',function(){var ta=document.getElementById('noteText'),v=ta.value.trim();if(!v){toast('Type a note first.');ta.focus();return}shiftMin+=8;var t=fmt(shiftMin);var esc=v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');addLog(t,'<b>Note:</b> '+esc);ta.value='';toast(offline?'Note saved offline at '+t+' \u2014 will sync when you are back online.':'Note added to the visit log at '+t+'.')});
-var locOk=true;
+var famNotes=[{from:'Karen H.',person:'Margaret H.',text:'Margaret would like tea at 10 \u2014 please make sure it is on her visit plan.',when:'Tue, Dec 22'}];
+function renderFamNotes(){var el=document.getElementById('offFamNoteList');el.innerHTML='';famNotes.forEach(function(n){var d=document.createElement('div');d.className='note';d.innerHTML='<p>\u201c'+n.text+'\u201d</p><div class="meta">'+n.from+' \u00b7 for '+n.person+' \u00b7 '+n.when+'</div>';el.appendChild(d)});var ct=document.getElementById('famNoteCt');ct.textContent=famNotes.length+' note'+(famNotes.length>1?'s':'')}
+renderFamNotes();
+document.getElementById('stCreate').addEventListener('click',function(){var name=document.getElementById('stName').value.trim(),role=document.getElementById('stRole').value,phone=document.getElementById('stPhone').value.trim(),email=document.getElementById('stEmail').value.trim();if(!name){toast('Enter the new staff member\u2019s name first.');document.getElementById('stName').focus();return}var d=document.createElement('div');d.className='rec';d.innerHTML='<div class="r1"><b>'+name.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' &middot; '+role+'</b> <span class="tag info">New</span></div><div class="rows">Phone: <b>'+(phone||'\u2014')+'</b> &middot; Email: <b>'+(email||'\u2014')+'</b><br>Background: <b class="st-bg">Not started</b> &middot; Documents: <b>None on file yet \u2014 collect at onboarding</b><br><button class="btn btn-green btn-sm st-check" type="button" style="margin-top:6px">Start background check</button></div>';document.getElementById('staffList').appendChild(d);d.querySelector('.st-check').addEventListener('click',function(){this.disabled=true;this.textContent='Check started';d.querySelector('.st-bg').textContent='In progress';toast('Background check started for '+name+' \u2014 three Texas checks in progress.')});document.getElementById('stMsg').textContent='Staff record created for '+name+' ('+role+').';document.getElementById('stName').value='';document.getElementById('stPhone').value='';document.getElementById('stEmail').value='';toast('Staff record created for '+name+'.')});
+/* --- Sign-in gates (Sam's rule): email + password behind every door --- */
+var authed={o:false,s:false,f:false},authWhich=null;
+var authBox=document.createElement('div');
+authBox.id='authBox';authBox.className='hidden';
+authBox.innerHTML='<div class="wrap"><div class="phone"><div class="card" style="margin-top:14px"><div class="card-head"><h2 id="authTitle">Sign in</h2></div><p style="font-size:14px;margin-bottom:10px" id="authSub"></p><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em" for="authEmail">Email</label><input class="txtin" id="authEmail" type="email" placeholder="you@example.com" style="width:100%;margin:4px 0 10px"><label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em" for="authPass">Password</label><input class="txtin" id="authPass" type="password" placeholder="Enter your password" style="width:100%;margin:4px 0 10px"><div style="margin-top:10px"><button class="btn btn-green" id="authGo" type="button">Sign in</button> <button class="btn btn-ghost" id="authCancel" type="button">Back to doors</button></div><div id="authErr" style="margin-top:8px;font-size:13px;color:var(--red);font-weight:700"></div><p style="font-size:13px;color:var(--muted);margin-top:8px" id="authDemo"></p></div></div></div>';
+document.body.appendChild(authBox);
+var authCreds={
+ f:{title:'Patient sign in',sub:'Sign in to see your person\u2019s daily notes and this week\u2019s payment. Each family sees only their own person.',demo:'Demo: karen@example.com / family123 (Margaret H.\u2019s daughter) \u00b7 michael@example.com / family123 (Robert T.\u2019s son)',users:{'karen@example.com':{pass:'family123',key:'karen'},'michael@example.com':{pass:'family123',key:'michael'}}},
+ s:{title:'Caregiver sign in',sub:'Sign in to see your shift, clock in and out, take notes, and see your hours.',demo:'Demo: angela@example.com / care123 (CNA) \u00b7 priya@example.com / care123 (LVN) \u00b7 david@example.com / care123 (RN) \u00b7 maria@example.com / care123 (CNA)',users:{'angela@example.com':{pass:'care123',key:'angela'},'priya@example.com':{pass:'care123',key:'priya'},'david@example.com':{pass:'care123',key:'david'},'maria@example.com':{pass:'care123',key:'maria'}}},
+ o:{title:'Office sign in',sub:'Sign in to the office. The office sees everything.',demo:'Demo: sam@example.com / office123',users:{'sam@example.com':{pass:'office123',key:'sam'}}}
+};
+function openAuth(which){authWhich=which;var c=authCreds[which];document.getElementById('authTitle').textContent=c.title;document.getElementById('authSub').textContent=c.sub;document.getElementById('authDemo').textContent=c.demo;document.getElementById('authErr').textContent='';document.getElementById('authEmail').value='';document.getElementById('authPass').value='';entry.classList.add('hidden');chrome.classList.add('hidden');foot.classList.add('hidden');ov.classList.add('hidden');sv.classList.add('hidden');fv.classList.add('hidden');authBox.classList.remove('hidden');window.scrollTo({top:0});document.getElementById('authEmail').focus()}
+function enter(which){if(!authed[which]){openAuth(which);return}authBox.classList.add('hidden');entry.classList.add('hidden');chrome.classList.remove('hidden');foot.classList.remove('hidden');ov.classList.toggle('hidden',which!=='o');sv.classList.toggle('hidden',which!=='s');fv.classList.toggle('hidden',which!=='f');vo.classList.toggle('on',which==='o');vs.classList.toggle('on',which==='s');vf.classList.toggle('on',which==='f');window.scrollTo({top:0})}
+document.getElementById('authCancel').addEventListener('click',function(){authBox.classList.add('hidden');goDoors()});
+document.getElementById('authGo').addEventListener('click',function(){
+ var em=document.getElementById('authEmail').value.trim().toLowerCase(),pw=document.getElementById('authPass').value;
+ var c=authCreds[authWhich],u=c.users[em];
+ if(!em||!pw){document.getElementById('authErr').textContent='Enter both your email and your password.';return}
+ if(!u||u.pass!==pw){document.getElementById('authErr').textContent='Email or password not recognized. Use the demo credentials shown below.';return}
+ authed[authWhich]=true;
+ var key=u.key;
+ if(authWhich==='f'){showFam(key)}
+ if(authWhich==='s'){showCg(key)}
+ enter(authWhich);
+ toast(authWhich==='o'?'Signed in as Sam \u2014 office.':authWhich==='f'?'Signed in \u2014 you see only your person\u2019s notes.':'Signed in \u2014 your shift and hours are ready.');
+});
+/* --- Caregiver shift view (per signed-in caregiver) --- */
+var cgData={
+ angela:{name:'Angela M.',role:'CNA',rate:17,person:'Margaret H.',place:'The Heights',addr:'1234 Harvard St, Houston, TX 77008',shift:'9:00a\u201312:00p',end:'12:00p',clockIn:'8:58a',weekH:18,weekPay:306,ytdH:412,ytdPay:7004,lastMin:582,tasks:[['Help with morning routine and dressing',1,'9:12a'],['Prepare breakfast',1,'9:40a'],['Medication reminder \u2014 10:00a',0,''],['Walk to the mailbox',0,''],['Light housekeeping \u2014 kitchen and bathroom',0,''],['Prepare lunch',0,'']],log:[['8:58a','Clocked in \u2014 location verified \u2713 (GPS 12 ft, inside the geofence at the client\u2019s home)'],['9:12a','Help with morning routine and dressing \u2014 done \u2713'],['9:40a','Prepare breakfast \u2014 done \u2713'],['9:42a','Margaret ate a full breakfast and walked to the mailbox with Angela. She asked for tea at 10.']]},
+ priya:{name:'Priya S.',role:'LVN',rate:30,person:'Robert T.',place:'River Oaks',addr:'2418 River Oaks Blvd, Houston, TX 77019',shift:'8:00a\u20134:00p',end:'4:00p',clockIn:'7:58a',weekH:38,weekPay:1140,ytdH:486,ytdPay:14580,lastMin:515,tasks:[['Morning personal care',1,'8:20a'],['Medication reminder \u2014 8:30a',1,'8:35a'],['Blood pressure check',1,'8:30a'],['Prepare lunch',0,''],['Afternoon walk',0,''],['Light housekeeping',0,'']],log:[['7:58a','Clocked in \u2014 location verified \u2713'],['8:30a','Robert\u2019s blood pressure was 128/82 at 8:30.'],['8:35a','Robert took his morning pills without a reminder.']]},
+ david:{name:'David O.',role:'RN',rate:48,person:'James W.',place:'Memorial',addr:'1520 Memorial Dr, Houston, TX 77007',shift:'11:00a\u20133:00p',end:'3:00p',clockIn:'10:58a',weekH:22,weekPay:1056,ytdH:398,ytdPay:19104,lastMin:665,tasks:[['Post-hospital check-in',1,'11:15a'],['Wound check',1,'11:30a'],['Medication review',0,''],['Walk \u2014 morning',0,''],['Prepare lunch',0,'']],log:[['10:58a','Clocked in \u2014 location verified \u2713'],['11:05a','James wants his walk moved to the morning while it\u2019s cool. Noted for tomorrow.']]},
+ maria:{name:'Maria G.',role:'CNA',rate:17,person:'Elena R.',place:'Bellaire',addr:'4812 Bellaire Blvd, Houston, TX 77401',shift:'1:00p\u20139:00p',end:'9:00p',clockIn:'12:58p',weekH:34,weekPay:578,ytdH:445,ytdPay:7565,lastMin:850,tasks:[['Afternoon routine',1,'1:20p'],['Prepare lunch',0,''],['Walk',0,''],['Medication reminder',0,''],['Evening routine',0,''],['Prepare dinner',0,'']],log:[['12:58p','Clocked in \u2014 location verified \u2713'],['2:10p','Elena asked for her blue sweater and the radio on. She napped from 1 to 2.']]}
+};
+var cgCur=null,shiftMin=0,offline=false,offQueue=0,locOk=true;
+function fmtT(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'p':'a',hh=h%12||12;return hh+':'+String(mm).padStart(2,'0')+ap}
+function addLogNote(text){shiftMin+=8;if(offline){offQueue++;updQueue()}var li=document.createElement('li');li.innerHTML='<span class="tm">'+fmtT(shiftMin)+'</span><span class="tx">'+text+'<span class="c">'+cgCur.person+' \u00b7 '+cgCur.shift+' shift</span> '+(offline?'<span class="sync off">Saved offline \u2014 will sync</span>':'<span class="sync ok">Synced \u2713</span>')+'</span>';document.getElementById('visitLog').appendChild(li)}
+function updQueue(){document.getElementById('queueLbl').textContent=offQueue?(offQueue+' item'+(offQueue>1?'s':'')+' waiting to sync'):'Offline queue: 0 items'}
+function setLoc(ok){locOk=ok;var box=document.getElementById('outLocBox'),msg=document.getElementById('outLocMsg'),sub=document.getElementById('outLocSub'),btn=document.getElementById('clockOutBtn');if(ok){box.classList.remove('bad');msg.innerHTML='\u2713 You are at the client\u2019s home \u2014 clock out';sub.textContent=cgCur.person+' \u00b7 '+cgCur.addr+' \u00b7 Geofence: within 50 ft \u00b7 GPS accuracy 12 ft.';btn.disabled=false;btn.textContent='Clock out'}else{box.classList.add('bad');msg.innerHTML='\u2717 You are not at the location yet \u2014 clock-out is locked until your phone shows you at the client\u2019s home';sub.textContent=cgCur.person+' \u00b7 '+cgCur.addr+' \u00b7 Move inside the geofence to clock out.';btn.disabled=true;btn.textContent='Clock out (locked)'}}
+function showCg(key){
+ cgCur=cgData[key];
+ document.getElementById('cgGate').classList.add('hidden');
+ document.getElementById('cgDash').classList.remove('hidden');
+ document.getElementById('cgName').textContent=cgCur.name+' \u2014 '+cgCur.role;
+ document.getElementById('cgSub').innerHTML=cgCur.person+' \u00b7 '+cgCur.place+'<br>Wed, Dec 23 \u00b7 '+cgCur.shift+' \u00b7 <span id="clockState">Clocked in '+cgCur.clockIn+' \u2014 location verified \u2713</span>';
+ document.getElementById('cgEnd').textContent='Scheduled end '+cgCur.end+' \u00b7 Auto cut-off on';
+ document.getElementById('cgWeekH').textContent=cgCur.weekH+' hrs';
+ document.getElementById('cgWeekPay').textContent='$'+cgCur.weekPay.toLocaleString();
+ document.getElementById('cgYtdH').textContent=cgCur.ytdH+' hrs';
+ document.getElementById('cgYtdPay').textContent='$'+cgCur.ytdPay.toLocaleString();
+ document.getElementById('cgClockIn').innerHTML='\u2713 Clocked in '+cgCur.clockIn+' \u2014 location verified';
+ document.getElementById('cgClockInSub').textContent='You were at the client\u2019s home when you clocked in. '+cgCur.person+' \u00b7 '+cgCur.addr+' \u00b7 Geofence: within 50 ft of the client\u2019s address \u00b7 GPS accuracy 12 ft.';
+ document.getElementById('cgCutNote').textContent='Scheduled end: '+cgCur.end+'. If you forget to clock out, your time stops automatically at '+cgCur.end+' \u2014 hours never run past the schedule \u2014 and the office gets a cut-off exception to review. (Demo: clocking out here ends the shift at the log\u2019s current time.)';
+ var tl=document.getElementById('taskList');tl.innerHTML='';
+ cgCur.tasks.forEach(function(t){
+  var lab=document.createElement('label');lab.className='task'+(t[1]?' done':'');
+  lab.innerHTML='<input type="checkbox"'+(t[1]?' checked':'')+'><span class="tt"><b>'+t[0]+'</b><span class="d">'+cgCur.person+' \u00b7 '+cgCur.shift+' shift</span></span><span class="when">'+(t[1]?t[2]+' \u2713':'')+'</span>';
+  tl.appendChild(lab);
+ });
+ var ul=document.getElementById('visitLog');ul.innerHTML='';
+ cgCur.log.forEach(function(e){
+  var li=document.createElement('li');
+  li.innerHTML='<span class="tm">'+e[0]+'</span><span class="tx">'+e[1]+'<span class="c">'+cgCur.person+' \u00b7 '+cgCur.shift+' shift</span> <span class="sync ok">Synced \u2713</span></span>';
+  ul.appendChild(li);
+ });
+ shiftMin=cgCur.lastMin;offline=false;offQueue=0;
+ document.getElementById('connPill').textContent='Online \u2713';document.getElementById('connPill').className='pill on';
+ document.getElementById('connBtn').textContent='Go offline (demo)';
+ document.getElementById('offbar').classList.add('hidden');updQueue();setLoc(true);
+ var cb=document.getElementById('clockOutBtn');cb.disabled=false;cb.textContent='Clock out';
+ document.getElementById('noteText').value='';
+ bindTasks();
+}
+function bindTasks(){
+ document.querySelectorAll('#taskList .task input[type=checkbox]').forEach(function(cb){
+  cb.addEventListener('change',function(){
+   var lab=cb.closest('.task'),name=lab.querySelector('.tt b').textContent,when=lab.querySelector('.when');
+   if(cb.checked){lab.classList.add('done');addLogNote(name+' \u2014 done \u2713');when.textContent=fmtT(shiftMin)+' \u2713'}
+   else{lab.classList.remove('done');when.textContent=''}
+  });
+ });
+}
+document.getElementById('addNote').addEventListener('click',function(){
+ var t=document.getElementById('noteText').value.trim();if(!t){toast('Write a note first.');return}
+ addLogNote(t);document.getElementById('noteText').value='';toast(offline?'Note saved offline \u2014 will sync when you are back online.':'Note added to the visit log.');
+});
+document.getElementById('connBtn').addEventListener('click',function(){
+ offline=!offline;
+ document.getElementById('connPill').textContent=offline?'Offline \u2014 notes save on this phone':'Online \u2713';
+ document.getElementById('connPill').className=offline?'pill warn':'pill on';
+ document.getElementById('connBtn').textContent=offline?'Go back online (demo)':'Go offline (demo)';
+ document.getElementById('offbar').classList.toggle('hidden',!offline);
+ if(!offline&&offQueue>0){offQueue=0;updQueue();toast('Back online \u2014 queued notes synced \u2713')}
+});
 document.getElementById('locHere').addEventListener('click',function(){setLoc(true)});
 document.getElementById('locAway').addEventListener('click',function(){setLoc(false)});
-function setLoc(ok){locOk=ok;document.getElementById('locHere').classList.toggle('on',ok);document.getElementById('locAway').classList.toggle('on',!ok);var box=document.getElementById('outLocBox'),msg=document.getElementById('outLocMsg'),btn=document.getElementById('clockOutBtn');if(ok){box.className='loc ok';msg.innerHTML='\u2713 You are at the client\u2019s home \u2014 clock out';btn.disabled=false}else{box.className='loc no';msg.innerHTML='You are not at the location yet \u2014 clock-out is locked until your phone shows you at the client\u2019s home.';btn.disabled=true}}
-document.getElementById('clockOutBtn').addEventListener('click',function(){if(this.disabled||!locOk)return;shiftMin+=8;var t=fmt(shiftMin);document.getElementById('clockState').textContent='Clocked out '+t+' \u2014 location verified \u2713';this.disabled=true;this.textContent='Clocked out';addLog(t,'<b>Clocked out</b> \u2014 location verified \u2713 (at the client\u2019s home).');toast('Clocked out at '+t+'. In a real shift the system would stop your time at 12:00p if you forgot.')});
-var famData={karen:{name:'Karen H.',person:'Margaret H.',place:'The Heights',week:'This week: 3 visits \u00b7 14 hrs.',due:'$392.00',dueNote:'Week of Dec 22 \u00b7 14 verified hours',paid:false,log:[['8:58a','<b>Clocked in</b> \u2014 location verified \u2713 (at the client\u2019s home).'],['9:12a','<b>Task done:</b> Help with morning routine and dressing.'],['9:40a','<b>Task done:</b> Prepare breakfast.'],['9:42a','<b>Note:</b> Margaret ate a full breakfast and asked for tea at 10.']]},michael:{name:'Michael T.',person:'Robert T.',place:'River Oaks',week:'This week: 5 visits \u00b7 22 hrs.',due:'$638.00',dueNote:'Week of Dec 22 \u00b7 22 verified hours',paid:true,paidNote:'Paid Tue \u2713 by Stripe',log:[['7:58a','<b>Clocked in</b> \u2014 location verified \u2713 (at the client\u2019s home).'],['8:30a','<b>Note:</b> Robert\u2019s blood pressure was 128/82 at 8:30.'],['8:35a','<b>Note:</b> Robert took his morning pills without a reminder.'] ]}};
+document.getElementById('clockOutBtn').addEventListener('click',function(){
+ if(!locOk){return}
+ addLogNote('Clocked out \u2014 location verified \u2713. Shift ended at '+fmtT(shiftMin)+' (scheduled end '+cgCur.end+').');
+ this.disabled=true;this.textContent='Clocked out \u2713';
+ var cs=document.getElementById('clockState');if(cs){cs.textContent='Clocked out \u2713'}
+ toast('Clocked out \u2014 location verified \u2713');
+});
+document.getElementById('cgSignOut').addEventListener('click',function(){authed.s=false;document.getElementById('cgDash').classList.add('hidden');document.getElementById('cgGate').classList.remove('hidden');goDoors()});
+/* --- Family view (per signed-in family) --- */
+var famData={
+ karen:{who:'Karen H.',person:'Margaret H.',place:'The Heights',week:'This week: 3 visits \u00b7 14 hrs.',due:392,dueNote:'Week of Dec 22 \u00b7 14 verified hours',paid:false,log:[['8:58a','Clocked in \u2014 location verified \u2713 (GPS 12 ft, inside the geofence at the client\u2019s home)'],['9:12a','Help with morning routine and dressing \u2014 done \u2713'],['9:40a','Prepare breakfast \u2014 done \u2713'],['9:42a','Margaret ate a full breakfast and walked to the mailbox with Angela. She asked for tea at 10.']]},
+ michael:{who:'Michael T.',person:'Robert T.',place:'River Oaks',week:'This week: 5 visits \u00b7 22 hrs.',due:638,dueNote:'Week of Dec 22 \u00b7 22 verified hours',paid:true,paidNote:'Paid Tue \u2713 by Stripe',log:[['7:58a','Clocked in \u2014 location verified \u2713'],['8:30a','Robert\u2019s blood pressure was 128/82 at 8:30.'],['8:35a','Robert took his morning pills without a reminder.']]}
+};
 var famCur=null;
-document.getElementById('famSignIn').addEventListener('click',function(){var key=document.getElementById('famWho').value;famCur=famData[key];document.getElementById('famGate').classList.add('hidden');document.getElementById('famDash').classList.remove('hidden');document.getElementById('famHello').textContent='Welcome, '+famCur.name+'.';document.getElementById('famPerson').textContent=famCur.person+' \u00b7 '+famCur.place+' \u00b7 You see only '+famCur.person+'\u2019s notes.';document.getElementById('famPersonName').textContent=famCur.person;var ul=document.getElementById('famLog');ul.innerHTML='';famCur.log.forEach(function(e){var li=document.createElement('li');li.innerHTML='<span class="tm">'+e[0]+'</span><span class="tx">'+e[1]+'<span class="c">'+famCur.person+' \u00b7 Today</span></span>';ul.appendChild(li)});document.getElementById('famWeek').textContent=famCur.week;document.getElementById('famDue').textContent=famCur.due;document.getElementById('famDueNote').textContent=famCur.dueNote;var pb=document.getElementById('payBtn'),pd=document.getElementById('payDone');if(famCur.paid){pb.classList.add('hidden');pd.classList.remove('hidden');pd.textContent=famCur.paidNote+' \u2014 thank you.'}else{pb.classList.remove('hidden');pd.classList.add('hidden');pb.textContent='Pay '+famCur.due+' with Stripe'}document.getElementById('stripeBox').classList.add('hidden');toast('Signed in as '+famCur.name+' \u2014 you see only '+famCur.person+'\u2019s notes.')});
-document.getElementById('famSignOut').addEventListener('click',function(){document.getElementById('famDash').classList.add('hidden');document.getElementById('famGate').classList.remove('hidden');famCur=null;toast('Signed out of the family view.')});
-document.getElementById('payBtn').addEventListener('click',function(){document.getElementById('stripeBox').classList.remove('hidden');document.getElementById('cardNum').focus()});
+function showFam(key){
+ famCur=famData[key];
+ document.getElementById('famGate').classList.add('hidden');
+ document.getElementById('famDash').classList.remove('hidden');
+ document.getElementById('famHello').textContent='Hello, '+famCur.who;
+ document.getElementById('famPerson').textContent='Your person: '+famCur.person+' \u00b7 '+famCur.place;
+ document.getElementById('famPersonName').textContent=famCur.person+' \u2014 today, Wed, Dec 23';
+ var ul=document.getElementById('famLog');ul.innerHTML='';
+ famCur.log.forEach(function(e){var li=document.createElement('li');li.innerHTML='<span class="tm">'+e[0]+'</span><span class="tx">'+e[1]+'<span class="c">'+famCur.person+' \u00b7 Today \u00b7 caregiver visit</span></span>';ul.appendChild(li)});
+ document.getElementById('famWeek').textContent=famCur.week;
+ document.getElementById('famDue').textContent='$'+famCur.due.toFixed(2);
+ document.getElementById('famDueNote').textContent=famCur.dueNote+' \u00b7 Agreed rate from the written quote \u00b7 Pay by Fri, Dec 26';
+ var pb=document.getElementById('payBtn');
+ if(famCur.paid){pb.disabled=true;pb.textContent='Paid \u2713';document.getElementById('payDone').textContent=famCur.paidNote||'Paid \u2713'}
+ else{pb.disabled=false;pb.textContent='Pay $'+famCur.due.toFixed(2)+' with Stripe';document.getElementById('payDone').textContent=''}
+ document.getElementById('stripeBox').classList.add('hidden');
+ document.getElementById('famUpdate').innerHTML='<b>Weekly update by email:</b> Next update goes out Friday, Dec 26 \u2014 a summary of the week\u2019s visits, hours and notes for '+famCur.person+'.';
+ document.getElementById('myFamNoteList').innerHTML='';
+ document.getElementById('famNoteSent').textContent='';
+ document.getElementById('famNoteText').value='';
+}
+document.getElementById('payBtn').addEventListener('click',function(){if(famCur.paid){return}document.getElementById('stripeBox').classList.remove('hidden')});
 document.getElementById('payCancel').addEventListener('click',function(){document.getElementById('stripeBox').classList.add('hidden')});
-document.getElementById('payNow').addEventListener('click',function(){if(!famCur)return;var num=document.getElementById('cardNum').value.replace(/\s/g,'');if(num.length<12){toast('Enter a card number to pay (demo \u2014 use 4242 4242 4242 4242).');document.getElementById('cardNum').focus();return}document.getElementById('stripeBox').classList.add('hidden');famCur.paid=true;var pb=document.getElementById('payBtn'),pd=document.getElementById('payDone');pb.classList.add('hidden');pd.classList.remove('hidden');pd.textContent='Payment of '+famCur.due+' recorded \u2014 thank you. (Demo \u2014 Stripe is wired at deployment.)';toast('Payment of '+famCur.due+' recorded.')});
+document.getElementById('payNow').addEventListener('click',function(){
+ var n=document.getElementById('cardNum').value.replace(/\D/g,'');
+ if(n.length<12){toast('Enter a card number (demo: 4242 4242 4242 4242).');return}
+ document.getElementById('stripeBox').classList.add('hidden');
+ document.getElementById('payDone').textContent='Paid $'+famCur.due.toFixed(2)+' \u2713 by Stripe \u2014 receipt sent to your email.';
+ var pb=document.getElementById('payBtn');pb.disabled=true;pb.textContent='Paid \u2713';
+ famCur.paid=true;
+ toast('Payment complete \u2014 thank you.');
+});
+document.getElementById('famNoteSend').addEventListener('click',function(){
+ var t=document.getElementById('famNoteText').value.trim();if(!t){toast('Write a note first.');return}
+ famNotes.push({who:famCur.who,for:famCur.person,when:'Wed, Dec 23',text:t});
+ renderFamNotes();
+ var li=document.createElement('li');li.innerHTML='<span class="tm">Wed, Dec 23</span><span class="tx">'+t+'<span class="c">To the office \u00b7 for '+famCur.person+'</span></span>';
+ document.getElementById('myFamNoteList').appendChild(li);
+ document.getElementById('famNoteText').value='';
+ document.getElementById('famNoteSent').textContent='Sent to the office \u2713 \u2014 the office can read it in Notes from patients\u2019 families.';
+ toast('Note sent to the office.');
+});
+document.getElementById('famSignOut').addEventListener('click',function(){authed.f=false;document.getElementById('famDash').classList.add('hidden');document.getElementById('famGate').classList.remove('hidden');goDoors()});
+/* Header Log out now really signs out of every door. */
+var lg=document.getElementById('logout'),lg2=lg.cloneNode(true);lg.parentNode.replaceChild(lg2,lg);
+lg2.addEventListener('click',function(){authed.o=false;authed.s=false;authed.f=false;goDoors();toast('Signed out.')});
 </script>
 </body>
 </html>
