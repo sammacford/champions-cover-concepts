@@ -99,8 +99,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-co
 details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
 summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 details p{color:var(--muted);margin-top:10px;font-size:15px}
-.sticky-call{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:10px}
-.sticky-call a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+/* FIXED STICKY BAR — both buttons fit fully on a 360–390px phone: equal flex, no minimum width, smaller padding/font, full number kept */
+.sticky-call{position:fixed;left:8px;right:8px;bottom:8px;z-index:40;display:flex;gap:8px}
+.sticky-call a{flex:1 1 0;min-width:0;text-align:center;padding:13px 6px;border-radius:999px;font-weight:900;font-size:14.5px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .sticky-call .call{background:var(--green);color:#fff}
 .sticky-call .book{background:var(--coral);color:#fff}
 footer{border-top:1px solid var(--line);padding:36px 0 110px;text-align:center;color:var(--muted);font-size:14px}

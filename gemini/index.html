@@ -135,11 +135,13 @@
     box-shadow:0 -6px 20px rgba(0,0,0,.18)}
   .sticky-call small{font-weight:600;opacity:.85;font-size:14px}
   @media (max-width:560px){
-    /* Header fix: full phone number must fit at 360–390px wide. */
+    /* Header fix: at phone width the header shows the logo AND the full
+       tappable number. Only the Services/Cost text links are hidden —
+       the phone button is explicitly kept visible. */
     .nav{flex-wrap:wrap;padding:10px 16px}
     .nav-links{order:3;width:100%;justify-content:flex-start}
-    .nav-links a{display:none}
-    .phone-btn{font-size:15px;padding:10px 16px}
+    .nav-links a:not(.phone-btn){display:none}
+    .phone-btn{display:inline-flex;font-size:15px;padding:10px 16px}
     .logo{font-size:22px}
   }
   @media (min-width:720px){
