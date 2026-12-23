@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Champions Care Manager — Office Dashboard</title>
+<style>
+:root{--green:#14532d;--green2:#1d4d3b;--cream:#faf7f0;--card:#fff;--ink:#1c2b21;--muted:#5f6f63;--line:#e6e1d3;--gold:#c9a227;--goldbg:#fdf6dd;--red:#b42318;--redbg:#fdeceb;--amber:#92400e;--amberbg:#fef3c7;--blue:#1d4ed8;--bluebg:#e8eefc;--okbg:#e9f7ee;--ok:#137333}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
+a{color:var(--green2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+header.top{background:var(--green);color:#fff}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.1}
+.brand small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:10px;letter-spacing:.18em;color:#cfe3d4;font-weight:700}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.top-right .phone{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.top-right .who{opacity:.85;white-space:nowrap}
+.btn{display:inline-block;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn-gold{background:var(--gold);color:#1c2b21}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:#fff;color:var(--green2);border:1px solid var(--line)}
+.btn-sm{padding:6px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.switch{display:flex;gap:8px;padding:10px 14px;max-width:1080px;margin:0 auto;position:sticky;top:0;z-index:10;background:var(--cream)}
+.switch button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 10px;font-size:15px;font-weight:700;color:var(--green2);cursor:pointer}
+.switch button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.switch button small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.banner{background:var(--goldbg);border-bottom:1px solid #e8d98a;color:#5c4a08;font-size:13px;padding:9px 14px;text-align:center}
+nav.mod{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav-in a{white-space:nowrap;text-decoration:none;color:var(--green2);font-weight:700;font-size:13px;padding:7px 11px;border-radius:999px;background:#f1efe7}
+.nav-in a.on{background:var(--green);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.kpis{grid-template-columns:repeat(6,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .n{font-size:26px;font-weight:800;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kpi.warn{border-color:#f0b4b4;background:var(--redbg)}
+.kpi.warn .n{color:var(--red)}
+.kpi .s{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-family:Georgia,serif;font-size:20px;color:var(--green2)}
+.card-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.card-head .sub{font-size:13px;color:var(--muted)}
+.ex{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#7a5b00;background:var(--goldbg);border:1px solid #e3cf7a;border-radius:999px;padding:2px 7px;vertical-align:middle}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.warn{background:var(--amberbg);color:var(--amber)}
+.tag.bad{background:var(--redbg);color:var(--red)}
+.tag.info{background:var(--bluebg);color:var(--blue)}
+.tag.grey{background:#f1efe7;color:var(--muted)}
+.twrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+@media(max-width:640px){table.rsp thead{display:none}table.rsp,table.rsp tbody,table.rsp tr,table.rsp td{display:block;width:100%}table.rsp tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 10px}table.rsp td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px}table.rsp td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;flex:0 0 auto}table.rsp td .cell{text-align:right}}
+.search{display:flex;gap:8px;margin:8px 0 4px}
+.search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;background:#fff}
+.note{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.note p{font-size:15px}
+.note .meta{font-size:12px;color:var(--muted);margin-top:6px}
+.upd{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.upd .who{flex:1}
+.upd .who b{font-size:15px}
+.upd .who .d{font-size:13px;color:var(--muted)}
+.preview{background:#f6f3ea;border:1px dashed #cfc8ae;border-radius:12px;padding:12px;margin-top:4px;font-size:14px}
+.preview b{color:var(--green2)}
+#sendMsg{font-size:13px;color:var(--ok);font-weight:700;margin-top:6px}
+.pipe{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.pipe{grid-template-columns:repeat(5,1fr)}}
+.stage{background:#f6f3ea;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stage h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--green2);display:flex;justify-content:space-between}
+.stage h3 .ct{background:var(--green);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.app{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:8px;font-size:14px}
+.app b{display:block}
+.app .d{font-size:12px;color:var(--muted)}
+.app .row{margin-top:7px}
+.callout{background:#f6f3ea;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;margin-top:10px}
+.callout b{color:var(--green2)}
+.phone{max-width:520px;margin:14px auto}
+.shift-head{background:var(--green);color:#fff;border-radius:14px 14px 0 0;padding:14px}
+.shift-head .t1{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.shift-head h2{font-family:Georgia,serif;font-size:24px;margin:2px 0}
+.shift-head .t2{font-size:14px;opacity:.92}
+.shift-body{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:14px}
+.shift-body h3{font-family:Georgia,serif;color:var(--green2);font-size:19px;margin-bottom:8px}
+.shift-body .hint{font-size:13px;color:var(--muted);margin-bottom:10px}
+.loc{border-radius:12px;padding:11px 12px;margin-bottom:10px;font-size:14px}
+.loc.ok{background:var(--okbg);border:1px solid #bfe3c8}
+.loc.no{background:var(--redbg);border:1px solid #f0b4b4}
+.loc .loc-line{font-weight:700}
+.loc .loc-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.demo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
+.demo-row .on{background:var(--green);color:#fff;border-color:var(--green)}
+.task{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:0 0 auto}
+.task .tt{flex:1}
+.task .tt b{font-size:15px}
+.task .tt .d{font-size:12px;color:var(--muted)}
+.task.done{background:var(--okbg);border-color:#bfe3c8}
+.task.done .tt b{text-decoration:line-through;color:var(--muted)}
+.task .when{font-size:12px;font-weight:700;color:var(--ok);white-space:nowrap}
+.notebox{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;min-height:64px;resize:vertical}
+.log{list-style:none}
+.log li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log li:last-child{border-bottom:0}
+.log .tm{flex:0 0 62px;font-weight:800;color:var(--green2);font-size:13px}
+.log .tx{flex:1}
+.log .tx .c{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:18px;background:#1c2b21;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92%;text-align:center;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:18px 14px 30px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Champions Care Manager<small>PRIVATE OFFICE SYSTEM &middot; HOUSTON</small></div>
+    <div class="top-right">
+      <span>Wed, Dec 23, 2026</span>
+      <a class="phone" href="tel:+13462072323">(346) 207-2323</a>
+      <span class="who">Signed in as Sam</span>
+      <button class="btn btn-gold btn-sm" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="banner"><b>EXAMPLE DATA</b> &mdash; Every client, caregiver, note and applicant on this screen is an example, marked <span class="ex">EXAMPLE</span>, so you can see how the system works. Replace with real records when it goes live.</div>
+<div class="switch" role="tablist" aria-label="Views">
+  <button id="viewOffice" class="on" type="button">Office dashboard<small>The owner home screen</small></button>
+  <button id="viewShift" type="button">My shift &mdash; caregiver<small>On her phone, during a visit</small></button>
+</div>
+<div id="officeView">
+<nav class="mod"><div class="nav-in">
+  <a href="#clients" class="on">Dashboard</a>
+  <a href="#clients">Clients</a>
+  <a href="#today">Today</a>
+  <a href="#notes">Care notes</a>
+  <a href="#family">Family updates</a>
+  <a href="#hiring">Hiring</a>
+  <a href="#checks">Background checks</a>
+  <a href="#docs">Documents</a>
+</div></nav>
+<main class="wrap">
+  <section class="kpis" aria-label="Today at a glance">
+    <div class="kpi"><div class="n">5</div><div class="l">Visits today</div><div class="s">4 caregivers scheduled</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">Caregivers on duty now</div><div class="s">1 LVN &middot; 1 RN &middot; 1 CNA</div></div>
+    <div class="kpi"><div class="n">23</div><div class="l">Hours today</div><div class="s">Labor $619 (example)</div></div>
+    <div class="kpi"><div class="n">4</div><div class="l">Notes today</div><div class="s">Latest 2:10p</div></div>
+    <div class="kpi"><div class="n" id="kpiUpd">3</div><div class="l">Family updates to send</div><div class="s">Due Friday</div></div>
+    <div class="kpi warn"><div class="n">2</div><div class="l">Documents expiring &le;30 days</div><div class="s">CPR + CNA cert &mdash; act now</div></div>
+  </section>
+  <section class="card" id="clients">
+    <div class="card-head"><h2>Clients</h2><span class="ex">EXAMPLE</span><span class="sub">6 active &middot; Houston and surrounding areas</span><span style="margin-left:auto"><button class="btn btn-green btn-sm" type="button" data-concept>Add client</button></span></div>
+    <div class="search"><input id="q" type="search" placeholder="Search clients by name or neighborhood&hellip;" aria-label="Search clients"></div>
+    <div class="twrap"><table class="rsp"><thead><tr><th>Client</th><th>Service</th><th>Caregiver</th><th>Next visit</th><th>Status</th></tr></thead>
+    <tbody id="clientRows">
+      <tr><td data-label="Client"><span class="cell"><b>Margaret H.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">The Heights</span></span></td><td data-label="Service"><span class="cell">Companion care</span></td><td data-label="Caregiver"><span class="cell">Angela M. (CNA)</span></td><td data-label="Next visit"><span class="cell">Today 9:00a</span></td><td data-label="Status"><span class="cell"><span class="tag ok">Active</span></span></td></tr>
+      <tr><td data-label="Client"><span class="cell"><b>Robert T.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">River Oaks</span></span></td><td data-label="Service"><span class="cell">Personal care</span></td><td data-label="Caregiver"><span class="cell">Priya S. (LVN)</span></td><td data-label="Next visit"><span class="cell">Today 8:00a</span></td><td data-label="Status"><span class="cell"><span class="tag ok">Active</span></span></td></tr>
+      <tr><td data-label="Client"><span class="cell"><b>Elena R.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">Bellaire</span></span></td><td data-label="Service"><span class="cell">Alzheimer&rsquo;s &amp; dementia care</span></td><td data-label="Caregiver"><span class="cell">Maria G. (CNA)</span></td><td data-label="Next visit"><span class="cell">Today 1:00p</span></td><td data-label="Status"><span class="cell"><span class="tag ok">Active</span></span></td></tr>
+      <tr><td data-label="Client"><span class="cell"><b>James W.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">Memorial</span></span></td><td data-label="Service"><span class="cell">Transitional / post-hospital care</span></td><td data-label="Caregiver"><span class="cell">David O. (RN)</span></td><td data-label="Next visit"><span class="cell">Today 11:00a</span></td><td data-label="Status"><span class="cell"><span class="tag ok">Active</span></span></td></tr>
+      <tr><td data-label="Client"><span class="cell"><b>Susan K.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">Meyerland</span></span></td><td data-label="Service"><span class="cell">Respite care</span></td><td data-label="Caregiver"><span class="cell">Angela M. (CNA)</span></td><td data-label="Next visit"><span class="cell">Fri 10:00a</span></td><td data-label="Status"><span class="cell"><span class="tag info">New</span></span></td></tr>
+      <tr><td data-label="Client"><span class="cell"><b>Tom B.</b> <span class="ex">EXAMPLE</span><br><span style="color:var(--muted);font-size:13px">Katy</span></span></td><td data-label="Service"><span class="cell">Personal care</span></td><td data-label="Caregiver"><span class="cell">Maria G. (CNA)</span></td><td data-label="Next visit"><span class="cell">Today 6:00p</span></td><td data-label="Status"><span class="cell"><span class="tag ok">Active</span></span></td></tr>
+    </tbody></table></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">Example clients. A real record holds the full file &mdash; contact, address, service plan, family contacts and the running note log for that client.</p>
+  </section>
+  <section class="card" id="today">
+    <div class="card-head"><h2>Today&rsquo;s caregivers &amp; hours</h2><span class="ex">EXAMPLE</span><span class="sub">Pay rates: CNA $17 &middot; LVN $30 &middot; RN $48 per hour</span></div>
+    <div class="twrap"><table class="rsp"><thead><tr><th>Caregiver</th><th>Shift</th><th>Clock-in (EVV)</th><th>Hours &middot; labor</th><th>Background</th><th>Documents</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Caregiver"><span class="cell"><b>Angela M.</b><br><span style="color:var(--muted);font-size:13px">CNA &middot; $17/hr</span></span></td><td data-label="Shift"><span class="cell">9:00a&ndash;12:00p<br><span style="color:var(--muted);font-size:13px">Margaret H.</span></span></td><td data-label="Clock-in (EVV)"><span class="cell"><span class="tag ok">In 8:58a &middot; at home &#10003;</span><br><span class="tag ok">Out 12:00p &middot; at home &#10003;</span></span></td><td data-label="Hours &middot; labor"><span class="cell">3 hrs &middot; $51</span></td><td data-label="Background"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Documents"><span class="cell"><span class="tag ok">OK</span></span></td></tr>
+      <tr><td data-label="Caregiver"><span class="cell"><b>Priya S.</b><br><span style="color:var(--muted);font-size:13px">LVN &middot; $30/hr</span></span></td><td data-label="Shift"><span class="cell">8:00a&ndash;4:00p<br><span style="color:var(--muted);font-size:13px">Robert T.</span></span></td><td data-label="Clock-in (EVV)"><span class="cell"><span class="tag ok">In 7:58a &middot; at home &#10003;</span></span></td><td data-label="Hours &middot; labor"><span class="cell">8 hrs &middot; $240</span></td><td data-label="Background"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Documents"><span class="cell"><span class="tag warn">CPR in 12 days &#9888;</span></span></td></tr>
+      <tr><td data-label="Caregiver"><span class="cell"><b>David O.</b><br><span style="color:var(--muted);font-size:13px">RN &middot; $48/hr</span></span></td><td data-label="Shift"><span class="cell">11:00a&ndash;3:00p<br><span style="color:var(--muted);font-size:13px">James W.</span></span></td><td data-label="Clock-in (EVV)"><span class="cell"><span class="tag ok">In 10:58a &middot; at home &#10003;</span></span></td><td data-label="Hours &middot; labor"><span class="cell">4 hrs &middot; $192</span></td><td data-label="Background"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Documents"><span class="cell"><span class="tag ok">OK</span></span></td></tr>
+      <tr><td data-label="Caregiver"><span class="cell"><b>Maria G.</b><br><span style="color:var(--muted);font-size:13px">CNA &middot; $17/hr</span></span></td><td data-label="Shift"><span class="cell">1:00p&ndash;9:00p<br><span style="color:var(--muted);font-size:13px">Elena R. 1:00p &middot; Tom B. 6:00p</span></span></td><td data-label="Clock-in (EVV)"><span class="cell"><span class="tag ok">In 12:58p &middot; at home &#10003;</span></span></td><td data-label="Hours &middot; labor"><span class="cell">8 hrs &middot; $136</span></td><td data-label="Background"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Documents"><span class="cell"><span class="tag warn">CNA cert in 23 days &#9888;</span></span></td></tr>
+    </tbody></table></div>
+    <p style="font-size:15px;margin-top:8px"><b>Labor total today (example): 23 hours &middot; $619.</b></p>
+    <div class="callout"><b>Location-verified clock-in (EVV) &amp; automatic cut-off.</b> Every clock-in and clock-out is verified by the phone&rsquo;s GPS &mdash; it only works inside the geofence at the client&rsquo;s address. Hours stop automatically at the scheduled end time, so no shift ever runs past schedule. Yesterday, 1 shift ended by auto cut-off at 6:00p (the caregiver forgot to clock out) &mdash; 0 hours ran past schedule.</div>
+  </section>
+  <section class="card" id="notes">
+    <div class="card-head"><h2>Latest staff notes</h2><span class="ex">EXAMPLE</span><span class="sub">Written by caregivers during their shifts</span><span style="margin-left:auto"><button class="btn btn-green btn-sm" type="button" data-concept>Add note</button></span></div>
+    <div class="note"><p>&ldquo;Margaret ate a full breakfast and walked to the mailbox with Angela. She asked for tea at 10.&rdquo;</p><div class="meta">Margaret H. &middot; Angela M. (CNA) &middot; 9:42a &middot; Shift 9:00a&ndash;12:00p</div></div>
+    <div class="note"><p>&ldquo;Robert&rsquo;s blood pressure was 128/82 at 8:30. He took his morning pills without a reminder.&rdquo;</p><div class="meta">Robert T. &middot; Priya S. (LVN) &middot; 8:35a &middot; Shift 8:00a&ndash;4:00p</div></div>
+    <div class="note"><p>&ldquo;Elena asked for her blue sweater and the radio on. She napped from 1 to 2.&rdquo;</p><div class="meta">Elena R. &middot; Maria G. (CNA) &middot; 2:10p &middot; Shift 1:00p&ndash;9:00p</div></div>
+    <div class="note"><p>&ldquo;James wants his walk moved to the morning while it&rsquo;s cool. Noted for tomorrow.&rdquo;</p><div class="meta">James W. &middot; David O. (RN) &middot; 11:05a &middot; Shift 11:00a&ndash;3:00p</div></div>
+    <p style="font-size:13px;color:var(--muted)">Notes are written by the caregiver on her phone, the moment a task is done &mdash; see the caregiver&rsquo;s &ldquo;My shift&rdquo; view. Every entry is timestamped and tied to the client and the shift.</p>
+  </section>
+  <section class="card" id="family">
+    <div class="card-head"><h2>Weekly family updates</h2><span class="ex">EXAMPLE</span><span class="sub">Sent to the family contact on file for each client, every Friday</span><span style="margin-left:auto"><button class="btn btn-gold btn-sm" id="sendAll" type="button">Send all due updates</button></span></div>
+    <div id="sendMsg" aria-live="polite"></div>
+    <div class="upd"><div class="who"><b>Margaret H.</b> <span class="ex">EXAMPLE</span><div class="d">To: Daughter Karen H. &middot; 3 visits &middot; 14 hrs this week</div></div><span class="tag warn upd-tag">Ready</span></div>
+    <div class="upd"><div class="who"><b>Robert T.</b> <span class="ex">EXAMPLE</span><div class="d">To: Son Michael T. &middot; 5 visits &middot; 22 hrs this week</div></div><span class="tag warn upd-tag">Ready</span></div>
+    <div class="upd"><div class="who"><b>Elena R.</b> <span class="ex">EXAMPLE</span><div class="d">To: Daughter Susan R. &middot; 4 visits &middot; 18 hrs this week</div></div><span class="tag warn upd-tag">Ready</span></div>
+    <div class="upd"><div class="who"><b>James W.</b> <span class="ex">EXAMPLE</span><div class="d">To: Wife Laura W. &middot; 2 visits &middot; 8 hrs this week</div></div><span class="tag ok upd-tag">Sent Tue</span></div>
+    <p style="font-size:14px;font-weight:700;margin-top:4px">What a family sees:</p>
+    <div class="preview"><b>Week of Dec 22 &mdash; Margaret H.</b><br>Margaret had 3 visits (14 hours) with Angela. She ate well, walked to the mailbox, and asked for tea at 10. No concerns.<br><br>Questions? Call Champions at (346) 207-2323.</div>
+  </section>
+  <section class="card" id="hiring">
+    <div class="card-head"><h2>Hiring &mdash; applicant pipeline</h2><span class="ex">EXAMPLE</span><span class="sub">Applied &rarr; Interview &rarr; Background check &rarr; Documents &rarr; Hired</span></div>
+    <div class="pipe">
+      <div class="stage"><h3>Applied <span class="ct">2</span></h3>
+        <div class="app"><b>T. Johnson</b><span class="d">CNA &middot; Applied Dec 20</span></div>
+        <div class="app"><b>R. Patel</b><span class="d">CNA &middot; Applied Dec 21</span></div></div>
+      <div class="stage"><h3>Interview <span class="ct">1</span></h3>
+        <div class="app"><b>D. Carter</b><span class="d">LVN &middot; Interviewed Dec 22</span></div></div>
+      <div class="stage"><h3>Background check <span class="ct">1</span></h3>
+        <div class="app" id="appNguyen"><b>L. Nguyen</b><span class="d">CNA &middot; <span id="nguyenStage">Ready for background check</span></span><span class="row"><button class="btn btn-green btn-sm" id="startCheck" type="button">Start check</button></span></div></div>
+      <div class="stage"><h3>Documents <span class="ct">1</span></h3>
+        <div class="app"><b>K. Brooks</b><span class="d">CNA &middot; Collecting documents</span></div></div>
+      <div class="stage"><h3>Hired <span class="ct">1</span></h3>
+        <div class="app"><b>J. Adams</b><span class="d">CNA &middot; Hired Dec 18 &middot; Starts Jan 5</span></div></div>
+    </div>
+  </section>
+  <section class="card" id="checks">
+    <div class="card-head"><h2>Background checks</h2><span class="ex">EXAMPLE</span><span class="sub">Texas requires three checks before hire: criminal history, Employee Misconduct Registry, Nurse Aide Registry</span></div>
+    <div class="twrap"><table class="rsp"><thead><tr><th>Person</th><th>Criminal history</th><th>Employee Misconduct Registry</th><th>Nurse Aide Registry</th><th>Overall</th></tr></thead>
+    <tbody>
+      <tr id="rowNguyen"><td data-label="Person"><span class="cell"><b>L. Nguyen</b> &middot; CNA, applicant</span></td><td data-label="Criminal history"><span class="cell chk1"><span class="tag grey">Not started</span></span></td><td data-label="Employee Misconduct Registry"><span class="cell chk2"><span class="tag grey">Not started</span></span></td><td data-label="Nurse Aide Registry"><span class="cell chk3"><span class="tag grey">Not started</span></span></td><td data-label="Overall"><span class="cell chkOverall"><span class="tag grey">Not started</span></span></td></tr>
+      <tr><td data-label="Person"><span class="cell"><b>K. Brooks</b> &middot; CNA, applicant</span></td><td data-label="Criminal history"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Employee Misconduct Registry"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Nurse Aide Registry"><span class="cell"><span class="tag info">In progress</span></span></td><td data-label="Overall"><span class="cell"><span class="tag info">In progress</span></span></td></tr>
+      <tr><td data-label="Person"><span class="cell"><b>J. Adams</b> &middot; CNA, hired Dec 18</span></td><td data-label="Criminal history"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Employee Misconduct Registry"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Nurse Aide Registry"><span class="cell"><span class="tag ok">Cleared &#10003;</span></span></td><td data-label="Overall"><span class="cell"><span class="tag ok">Cleared &middot; stored Dec 18</span></span></td></tr>
+    </tbody></table></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">No one starts work until all three checks are cleared and the result is stored on the staff file.</p>
+  </section>
+  <section class="card" id="docs">
+    <div class="card-head"><h2>Documents &amp; licenses</h2><span class="ex">EXAMPLE</span><span class="sub">Government ID, CNA certificate / LVN / RN license, CPR card &mdash; with expiration dates</span></div>
+    <div class="callout" style="margin:0 0 10px"><b>Expiring soon:</b> Priya S. &mdash; CPR card expires Jan 4, 2027 (12 days). Maria G. &mdash; CNA certificate expires Jan 15, 2027 (23 days).</div>
+    <div class="twrap"><table class="rsp"><thead><tr><th>Staff</th><th>Government ID</th><th>Certificate / license</th><th>CPR card</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Staff"><span class="cell"><b>Angela M.</b> &middot; CNA</span></td><td data-label="Government ID"><span class="cell">On file &middot; exp 2028</span></td><td data-label="Certificate / license"><span class="cell">CNA cert &middot; exp Jun 2027</span></td><td data-label="CPR card"><span class="cell">exp Aug 2027</span></td><td data-label="Status"><span class="cell"><span class="tag ok">OK</span></span></td></tr>
+      <tr><td data-label="Staff"><span class="cell"><b>Priya S.</b> &middot; LVN</span></td><td data-label="Government ID"><span class="cell">On file &middot; exp 2029</span></td><td data-label="Certificate / license"><span class="cell">LVN license &middot; exp Feb 2027</span></td><td data-label="CPR card"><span class="cell"><span class="tag warn">exp Jan 4, 2027 (12 days) &#9888;</span></span></td><td data-label="Status"><span class="cell"><span class="tag warn">Expiring soon</span></span></td></tr>
+      <tr><td data-label="Staff"><span class="cell"><b>David O.</b> &middot; RN</span></td><td data-label="Government ID"><span class="cell">On file &middot; exp 2027</span></td><td data-label="Certificate / license"><span class="cell">RN license &middot; exp Mar 2027</span></td><td data-label="CPR card"><span class="cell">exp May 2027</span></td><td data-label="Status"><span class="cell"><span class="tag ok">OK</span></span></td></tr>
+      <tr><td data-label="Staff"><span class="cell"><b>Maria G.</b> &middot; CNA</span></td><td data-label="Government ID"><span class="cell">On file &middot; exp 2028</span></td><td data-label="Certificate / license"><span class="cell"><span class="tag warn">CNA cert &middot; exp Jan 15, 2027 (23 days) &#9888;</span></span></td><td data-label="CPR card"><span class="cell">exp Sep 2027</span></td><td data-label="Status"><span class="cell"><span class="tag warn">Expiring soon</span></span></td></tr>
+    </tbody></table></div>
+  </section>
+</main>
+</div>
+<div id="shiftView" class="hidden">
+  <div class="phone">
+    <div class="shift-head">
+      <div class="t1">My shift &middot; Caregiver</div>
+      <h2>Angela M. &mdash; CNA</h2>
+      <div class="t2">Margaret H. &middot; The Heights<br>Wed, Dec 23 &middot; 9:00a&ndash;12:00p &middot; <span id="clockState">Clocked in 8:58a &mdash; location verified &#10003;</span></div>
+      <div style="font-size:13px;opacity:.9;margin-top:6px">Scheduled end 12:00p &middot; Auto cut-off on</div>
+    </div>
+    <div class="shift-body">
+      <h3>Clock-in record (EVV) <span class="ex">EXAMPLE</span></h3>
+      <p class="hint">Clock-in only works when your phone&rsquo;s GPS shows you are at the client&rsquo;s home. This is EVV &mdash; Electronic Visit Verification. The same check applies at clock-out.</p>
+      <div class="loc ok"><div class="loc-line">&#10003; Clocked in 8:58a &mdash; location verified</div><div class="loc-sub">You were at the client&rsquo;s home when you clocked in. Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft of the client&rsquo;s address &middot; GPS accuracy 12 ft.</div></div>
+      <h3>Today&rsquo;s tasks <span class="ex">EXAMPLE</span></h3>
+      <p class="hint">Check a task off the moment it is done. Every check-off is timestamped and added to the visit log below.</p>
+      <div id="taskList">
+        <label class="task done"><input type="checkbox" checked data-task="Help with morning routine and dressing"><span class="tt"><b>Help with morning routine and dressing</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when">9:12a &#10003;</span></label>
+        <label class="task done"><input type="checkbox" checked data-task="Prepare breakfast"><span class="tt"><b>Prepare breakfast</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when">9:40a &#10003;</span></label>
+        <label class="task"><input type="checkbox" data-task="Medication reminder &mdash; 10:00a"><span class="tt"><b>Medication reminder &mdash; 10:00a</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
+        <label class="task"><input type="checkbox" data-task="Walk to the mailbox"><span class="tt"><b>Walk to the mailbox</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
+        <label class="task"><input type="checkbox" data-task="Light housekeeping &mdash; kitchen and bathroom"><span class="tt"><b>Light housekeeping &mdash; kitchen and bathroom</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
+        <label class="task"><input type="checkbox" data-task="Prepare lunch"><span class="tt"><b>Prepare lunch</b><span class="d">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span><span class="when"></span></label>
+      </div>
+      <h3 style="margin-top:14px">Add a note</h3>
+      <p class="hint">Add a note the moment something happens. It is timestamped and tied to Margaret H. and this shift.</p>
+      <textarea class="notebox" id="noteText" placeholder="Type a note &mdash; what happened, what changed, what the family should know&hellip;"></textarea>
+      <div style="margin-top:8px"><button class="btn btn-green" id="addNote" type="button">Add note to the visit log</button></div>
+      <h3 style="margin-top:16px">Running visit log <span class="ex">EXAMPLE</span></h3>
+      <p class="hint">Every entry is timestamped and tied to Margaret H. &middot; Shift 9:00a&ndash;12:00p &middot; Wed, Dec 23. This log becomes the note the office sees &mdash; and the Friday family update is built from it.</p>
+      <ul class="log" id="visitLog">
+        <li><span class="tm">8:58a</span><span class="tx"><b>Clocked in</b> &mdash; location verified &#10003; (at the client&rsquo;s home, GPS 12 ft).<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span></li>
+        <li><span class="tm">9:12a</span><span class="tx"><b>Task done:</b> Help with morning routine and dressing.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span></li>
+        <li><span class="tm">9:40a</span><span class="tx"><b>Task done:</b> Prepare breakfast.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span></li>
+        <li><span class="tm">9:42a</span><span class="tx"><b>Note:</b> Margaret ate a full breakfast and asked for tea at 10.<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span></li>
+      </ul>
+      <h3 style="margin-top:16px">Clock out &mdash; location check <span class="ex">EXAMPLE</span></h3>
+      <p class="hint">Clock-out uses the same location check as clock-in. You must be at the client&rsquo;s home to clock out.</p>
+      <div class="loc ok" id="outLocBox"><div class="loc-line" id="outLocMsg">&#10003; You are at the client&rsquo;s home &mdash; clock out</div><div class="loc-sub">Margaret H. &middot; 1234 Harvard St, Houston, TX 77008 &middot; Geofence: within 50 ft &middot; GPS accuracy 12 ft.</div></div>
+      <div class="demo-row"><span>Demo the location check:</span><button class="btn btn-ghost btn-sm on" id="locHere" type="button">At the client&rsquo;s home</button><button class="btn btn-ghost btn-sm" id="locAway" type="button">Not at the location yet</button></div>
+      <button class="btn btn-gold" id="clockOutBtn" type="button">Clock out</button>
+      <p class="hint" style="margin-top:8px">Scheduled end: 12:00p. If you forget to clock out, your time stops automatically at 12:00p &mdash; hours never run past the schedule. (Demo: clocking out here ends the shift at the log&rsquo;s current time.)</p>
+    </div>
+  </div>
+</div>
+<footer>Champions Care Manager &mdash; private office system. Houston &middot; (346) 207-2323.<br>Example data &mdash; replace with real records. Concept for Sam&rsquo;s review; the winner builds the full system.<br><br>Studied first-hand: AxisCare, WellSky Personal Care, AlayaCare, CareSmartz360, Generations Homecare System.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var toastEl=document.getElementById('toast'),toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
+document.querySelectorAll('[data-concept]').forEach(function(b){b.addEventListener('click',function(){toast('This is a concept preview \u2014 adding records is wired at deployment.')})});
+document.getElementById('logout').addEventListener('click',function(){toast('This is a concept preview \u2014 sign-out is wired at deployment.')});
+var q=document.getElementById('q');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();document.querySelectorAll('#clientRows tr').forEach(function(r){r.style.display=(!v||r.textContent.toLowerCase().indexOf(v)>-1)?'':'none'})});
+document.getElementById('sendAll').addEventListener('click',function(){var tags=document.querySelectorAll('.upd-tag'),n=0;tags.forEach(function(t){if(t.textContent.trim()==='Ready'){t.textContent='Sent';t.className='tag ok upd-tag';n++}});if(n){document.getElementById('kpiUpd').textContent='0';document.getElementById('sendMsg').textContent=n+' family update'+(n>1?'s':'')+' sent.';toast(n+' family update'+(n>1?'s':'')+' sent.')}else{document.getElementById('sendMsg').textContent='No updates due.';toast('No updates due.')}});
+document.getElementById('startCheck').addEventListener('click',function(){this.disabled=true;this.textContent='Check started';document.getElementById('nguyenStage').textContent='Background check in progress';var r=document.getElementById('rowNguyen');r.querySelector('.chk1').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chk2').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chk3').innerHTML='<span class="tag info">In progress</span>';r.querySelector('.chkOverall').innerHTML='<span class="tag info">In progress</span>';toast('Background check started for L. Nguyen \u2014 three Texas checks in progress.')});
+var ov=document.getElementById('officeView'),sv=document.getElementById('shiftView'),vo=document.getElementById('viewOffice'),vs=document.getElementById('viewShift');
+vo.addEventListener('click',function(){ov.classList.remove('hidden');sv.classList.add('hidden');vo.classList.add('on');vs.classList.remove('on');window.scrollTo({top:0})});
+vs.addEventListener('click',function(){sv.classList.remove('hidden');ov.classList.add('hidden');vs.classList.add('on');vo.classList.remove('on');window.scrollTo({top:0})});
+var shiftMin=9*60+42;
+function fmt(min){var h=Math.floor(min/60),m=min%60,ap=h>=12?'p':'a',hh=h%12;if(hh===0)hh=12;return hh+':'+String(m).padStart(2,'0')+ap}
+function addLog(time,html){var li=document.createElement('li');li.innerHTML='<span class="tm">'+time+'</span><span class="tx">'+html+'<span class="c">Margaret H. &middot; 9:00a&ndash;12:00p shift</span></span>';document.getElementById('visitLog').appendChild(li)}
+document.querySelectorAll('#taskList .task input').forEach(function(cb){cb.addEventListener('change',function(){var label=cb.closest('.task'),when=label.querySelector('.when'),name=cb.getAttribute('data-task');if(cb.checked){shiftMin+=8;var t=fmt(shiftMin);label.classList.add('done');when.textContent=t+' \u2713';addLog(t,'<b>Task done:</b> '+name+'.');toast('Task done at '+t+' \u2014 added to the visit log.')}else{label.classList.remove('done');when.textContent='';document.querySelectorAll('#visitLog li').forEach(function(li){if(li.textContent.indexOf('Task done: '+name+'.')>-1)li.remove()});toast('Task unchecked \u2014 removed from the visit log.')}})});
+document.getElementById('addNote').addEventListener('click',function(){var ta=document.getElementById('noteText'),v=ta.value.trim();if(!v){toast('Type a note first.');ta.focus();return}shiftMin+=8;var t=fmt(shiftMin);var esc=v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');addLog(t,'<b>Note:</b> '+esc);ta.value='';toast('Note added to the visit log at '+t+'.')});
+var locOk=true;
+document.getElementById('locHere').addEventListener('click',function(){setLoc(true)});
+document.getElementById('locAway').addEventListener('click',function(){setLoc(false)});
+function setLoc(ok){locOk=ok;document.getElementById('locHere').classList.toggle('on',ok);document.getElementById('locAway').classList.toggle('on',!ok);var box=document.getElementById('outLocBox'),msg=document.getElementById('outLocMsg'),btn=document.getElementById('clockOutBtn');if(ok){box.className='loc ok';msg.innerHTML='\u2713 You are at the client\u2019s home \u2014 clock out';btn.disabled=false}else{box.className='loc no';msg.innerHTML='You are not at the location yet \u2014 clock-out is locked until your phone shows you at the client\u2019s home.';btn.disabled=true}}
+document.getElementById('clockOutBtn').addEventListener('click',function(){if(this.disabled||!locOk)return;shiftMin+=8;var t=fmt(shiftMin);document.getElementById('clockState').textContent='Clocked out '+t+' \u2014 location verified \u2713';this.disabled=true;this.textContent='Clocked out';addLog(t,'<b>Clocked out</b> \u2014 location verified \u2713 (at the client\u2019s home).');toast('Clocked out at '+t+'. In a real shift the system would stop your time at 12:00p if you forgot.')});
+</script>
+</body>
+</html>
