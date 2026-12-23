@@ -16,7 +16,10 @@ svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:ro
 .brand svg{width:26px;color:#986f0e}
 button,input,textarea,select{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-#toggle{background:white;border:1px solid #adc1b5;border-radius:9px;padding:8px;font-weight:bold}
+#toggle{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle svg,#toggle svg *{pointer-events:none}
+#toggle svg{display:block;width:26px;height:26px;stroke-width:2}
+#toggle:focus-visible svg{stroke-width:3;color:#896a0d}
 nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
 nav.show{display:grid;grid-template-columns:1fr 1fr}
 nav a,footer a,article a{display:block;padding:10px 0;text-decoration:none}
@@ -93,7 +96,6 @@ header a[href^="tel"]:hover{text-decoration:underline}
  .brand svg{display:none}
  .brand{font-size:clamp(15px,4.25vw,22px)}
  header a[href^="tel"]{font-size:clamp(12px,3.5vw,15px)}
- #toggle{padding:10px 6px;font-size:13px}
 }
 @media(max-width:359px){
  header .wrap{display:grid;grid-template-columns:1fr auto;height:80px;align-content:center}
@@ -156,24 +158,58 @@ dd{margin:0}
 .fund strong{display:block}
 @media(min-width:768px){.areas div{grid-template-columns:30% 1fr}}
 @media(min-width:1024px){.factors{grid-template-columns:repeat(5,1fr)}}
+.page-view{display:contents}
+@media screen and (max-width:767.98px){
+ :root{--dock-height:calc(119px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock-height) + 16px)}
+ body{height:100vh;height:100dvh;overflow:hidden;padding-bottom:var(--dock-height)}
+ .page-view{display:block;height:100%;overflow-y:auto;scroll-padding:96px 0 16px}
+ nav.show{max-height:calc(100dvh - var(--dock-height) - 84px)}
+ main>section,footer{scroll-margin-bottom:16px}
+}
 </style></head>
 <body id="home">
-<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
+<div class="page-view"><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button type="button" id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
 <main><section class="hero cream"><div class="wrap"><b>Planning your budget</b><h1>What does home care cost?</h1><p>Your quote depends on the care and schedule you choose. We’ll visit your home for free and give you a specific quote in writing.</p><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section>
 
 <section class="wrap"><h2>Five things that shape your quote</h2><div class="factors"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg><h3>Hours</h3><p>How much time do you need during each visit?</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg><h3>Kind of help</h3><p>Which tasks involve hands-on help, like bathing or dressing?</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11ZM18 2v6m-3-3h6"/></svg><h3>Day and time</h3><p>Will visits fall on weekdays, weekends or overnight?</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3ZM3 10h18M7 3v4m10-4v4M7 14h2m5 0h2m-9 3h2"/></svg><h3>How often</h3><p>Do you need an occasional break or a regular weekly schedule?</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12ZM12 7a3 3 0 1 0 .01 0"/></svg><h3>Location</h3><p>Where in the Houston area will visits take place?</p></article></div></section>
-<section class="cream"><div class="wrap split flow"><div><b>National benchmarks</b><h2>CareScout 2025 national medians</h2><p>These are U.S. benchmarks, not Champions Home Care rates or Houston quotes.</p><p>In-home care is listed by the hour. The other figures cover a month in a residential setting. Compare the hours and services included before weighing your options.</p><a href="https://www.carescout.com/cost-of-care">Source: CareScout 2025 Cost of Care Survey</a></div><article class="rates"><dl><div><dt>In-home care</dt><dd>$35 per hour</dd></div><div><dt>Assisted living</dt><dd>$6,200 per month</dd></div><div><dt>Nursing home · semi-private room</dt><dd>$9,581 per month</dd></div><div><dt>Nursing home · private room</dt><dd>$10,798 per month</dd></div></dl></article></div></section>
+<section class="cream"><div class="wrap split flow"><div><b>National benchmarks</b><h2>CareScout 2025 national medians</h2><p>These are U.S. benchmarks, not Champions Home Care rates or Houston quotes.</p><p>In-home care is listed by the hour. The other figures cover a month in a residential setting. Compare the hours and services included before weighing your options.</p><a target="_blank" rel="noopener" href="https://www.carescout.com/cost-of-care">Source: CareScout 2025 Cost of Care Survey</a></div><article class="rates"><dl><div><dt>In-home care</dt><dd>$35 per hour</dd></div><div><dt>Assisted living</dt><dd>$6,200 per month</dd></div><div><dt>Nursing home · semi-private room</dt><dd>$9,581 per month</dd></div><div><dt>Nursing home · private room</dt><dd>$10,798 per month</dd></div></dl></article></div></section>
 <section class="wrap split flow"><div class="fund"><h2>Ways to pay for care</h2>
 <p><strong>Private pay</strong>You or your family pay directly. Ask for a weekly total based on the hours you’re considering.</p>
-<p><strong><a href="https://acl.gov/ltc/costs-and-who-pays/what-is-long-term-care-insurance">Long-term care insurance</a></strong>Ask your insurer which home care tasks qualify, when payments begin and what limits apply.</p>
-<p><strong><a href="https://www.va.gov/GERIATRICS/Guide/LongTermCare/Homemaker_and_Home_Health_Aide_Care.asp">VA benefits</a></strong>Ask your VA social worker whether you qualify for help at home and which local providers are approved.</p>
-<p><strong><a href="https://fhb.hhs.texas.gov/handbooks/starplus-handbook/6100-home-community-based-services">Texas Medicaid</a></strong>Some programs offer personal assistance at home. Ask your plan or service coordinator about eligibility, approved hours and providers.</p>
-<p><strong><a href="https://www.medicare.gov/publications/10050-medicare-and-you.pdf">Medicare Advantage</a></strong>Extra benefits vary by plan. Check whether yours includes nonmedical help at home and ask about limits on hours, visits and providers.</p>
-<p class="note">Before scheduling, confirm whether your plan covers Champions and what you’ll owe. Coverage isn’t guaranteed.</p></div><article id="checklist"><h3>Questions to ask any provider — including us</h3><ul><li>What does the quote include?</li><li>Do weekends or holidays cost extra?</li><li>Is there a minimum visit length?</li><li>How do you match caregivers with families?</li><li>Who covers caregiver absences?</li><li>How can we change or cancel visits?</li></ul></article></section><section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer>
+<p><strong><a target="_blank" rel="noopener" href="https://acl.gov/ltc/costs-and-who-pays/what-is-long-term-care-insurance">Long-term care insurance</a></strong>Ask your insurer which home care tasks qualify, when payments begin and what limits apply.</p>
+<p><strong><a target="_blank" rel="noopener" href="https://www.va.gov/GERIATRICS/Guide/LongTermCare/Homemaker_and_Home_Health_Aide_Care.asp">VA benefits</a></strong>Ask your VA social worker whether you qualify for help at home and which local providers are approved.</p>
+<p><strong><a target="_blank" rel="noopener" href="https://fhb.hhs.texas.gov/handbooks/starplus-handbook/6100-home-community-based-services">Texas Medicaid</a></strong>Some programs offer personal assistance at home. Ask your plan or service coordinator about eligibility, approved hours and providers.</p>
+<p><strong><a target="_blank" rel="noopener" href="https://www.medicare.gov/publications/10050-medicare-and-you.pdf">Medicare Advantage</a></strong>Extra benefits vary by plan. Check whether yours includes nonmedical help at home and ask about limits on hours, visits and providers.</p>
+<p class="note">Before scheduling, confirm whether your plan covers Champions and what you’ll owe. Coverage isn’t guaranteed.</p></div><article id="checklist"><h3>Questions to ask any provider — including us</h3><ul><li>What does the quote include?</li><li>Do weekends or holidays cost extra?</li><li>Is there a minimum visit length?</li><li>How do you match caregivers with families?</li><li>Who covers caregiver absences?</li><li>How can we change or cancel visits?</li></ul></article></section><section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer></div>
 <div class="dock"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="index.html#consultation">Book a free in-home consultation</a></div>
-<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
-function expand(open){menu.classList.toggle('show',open);toggle.setAttribute('aria-expanded',open)}
-toggle.onclick=()=>expand(!menu.classList.contains('show'));
-document.addEventListener('click',e=>{if(e.target!==toggle)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('show')){expand(false);toggle.focus()}});
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const toggle=document.getElementById('toggle');
+ const menu=document.getElementById(toggle.getAttribute('aria-controls'));
+ function expand(open){
+  menu.classList.toggle('show',open);
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.addEventListener('click',function(){
+  expand(!menu.classList.contains('show'));
+ });
+ document.addEventListener('click',function(event){
+  if(!toggle.contains(event.target)) expand(false);
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape' && menu.classList.contains('show')){
+   expand(false);
+   toggle.focus();
+  }
+ });
+},{once:true});
+</script><script>
+(function(){
+ const dock=document.querySelector('.dock');
+ function reserveDock(){
+  const height=Math.ceil(dock.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--dock-height',height+'px');
+ }
+ reserveDock();
+ if(window.ResizeObserver) new ResizeObserver(reserveDock).observe(dock,{box:'border-box'});
+ window.addEventListener('resize',reserveDock);
+})();
 </script></body></html>

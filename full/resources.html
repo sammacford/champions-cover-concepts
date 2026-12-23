@@ -16,7 +16,10 @@ svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:ro
 .brand svg{width:26px;color:#986f0e}
 button,input,textarea,select{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-#toggle{background:white;border:1px solid #adc1b5;border-radius:9px;padding:8px;font-weight:bold}
+#toggle{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle svg,#toggle svg *{pointer-events:none}
+#toggle svg{display:block;width:26px;height:26px;stroke-width:2}
+#toggle:focus-visible svg{stroke-width:3;color:#896a0d}
 nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
 nav.show{display:grid;grid-template-columns:1fr 1fr}
 nav a,footer a,article a{display:block;padding:10px 0;text-decoration:none}
@@ -93,7 +96,6 @@ header a[href^="tel"]:hover{text-decoration:underline}
  .brand svg{display:none}
  .brand{font-size:clamp(15px,4.25vw,22px)}
  header a[href^="tel"]{font-size:clamp(12px,3.5vw,15px)}
- #toggle{padding:10px 6px;font-size:13px}
 }
 @media(max-width:359px){
  header .wrap{display:grid;grid-template-columns:1fr auto;height:80px;align-content:center}
@@ -156,22 +158,49 @@ dd{margin:0}
 .fund strong{display:block}
 @media(min-width:768px){.areas div{grid-template-columns:30% 1fr}}
 @media(min-width:1024px){.factors{grid-template-columns:repeat(5,1fr)}}
+.page-view{display:contents}
+@media screen and (max-width:767.98px){
+ :root{--dock-height:calc(119px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock-height) + 16px)}
+ body{height:100vh;height:100dvh;overflow:hidden;padding-bottom:var(--dock-height)}
+ .page-view{display:block;height:100%;overflow-y:auto;scroll-padding:96px 0 16px}
+ nav.show{max-height:calc(100dvh - var(--dock-height) - 84px)}
+ main>section,footer{scroll-margin-bottom:16px}
+}
 </style></head>
 <body id="home">
-<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
+<div class="page-view"><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button type="button" id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
 <main><section class="hero cream"><div class="wrap"><b>Family resources</b><h1>Planning care at home</h1><p>Four short guides to help you talk with your family, plan a return home and choose a caregiver.</p><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section>
-<section id="guides"><div class="wrap"><h2>Guides</h2><div class="grid">
-<article><h3>Starting the conversation</h3><p>Pick a quiet moment and ask, “Which part of your day would you like a little help with?” Give them time to answer.</p>
-<p>If they’re unsure, offer a small choice. Would company on grocery day help, or would they prefer a hand with dinner?</p><p>Agree on what to try and when to talk again. Leave room for them to change their mind.</p></article>
-<article><h3>First week home after the hospital</h3><p>Before leaving, ask the discharge team to explain the written plan. Write down who to call with questions and when follow-up visits are due.</p><p>Make a simple schedule for the first week. Put names beside meals, rides, errands and help getting ready.</p><p>Share gaps with your home care provider. Bring medical questions back to the clinical team.</p></article>
-<article><h3>Paying for care in Texas</h3><p>Start with a written quote for the tasks and hours you want. Ask how schedule changes, weekends and holidays affect the total.</p><p>If you have long-term care insurance, contact your insurer. For Texas Medicaid or veterans benefits, ask your program contact whether your plan covers the services and provider you’re considering.</p><p>Ask what needs approval before care starts and what you would pay yourself. Wait for confirmation before counting on coverage.</p></article>
-<article><h3>What to look for in a caregiver</h3><p>Describe a real routine. Ask how the caregiver would help someone get dressed while letting them do as much as they want independently.</p><p>Notice whether they speak directly to your loved one, listen and ask before helping. Ask your loved one how the conversation felt.</p><p>Ask the provider how they handle schedule changes, absences and requests for a different match.</p></article>
-</div></div></section>
-<section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer>
+<section id="guides"><div class="wrap"><h2>Guides</h2><div class="grid"><article><h3>Starting the conversation</h3><p>Ask which part of the day feels hardest and leave room for your loved one to choose.</p><a href="faq.html#conversation" aria-label="Read the guide: Starting the conversation">Read the guide →</a></article><article><h3>First week home after the hospital</h3><p>Plan meals, rides and help at home around the discharge instructions.</p><a href="faq.html#first-week" aria-label="Read the guide: First week home after the hospital">Read the guide →</a></article><article><h3>Paying for care in Texas</h3><p>Compare a written quote with the coverage your plan confirms.</p><a href="faq.html#paying" aria-label="Read the guide: Paying for care in Texas">Read the guide →</a></article><article><h3>What to look for in a caregiver</h3><p>Ask about a familiar task and notice how the caregiver listens.</p><a href="faq.html#caregiver" aria-label="Read the guide: What to look for in a caregiver">Read the guide →</a></article></div></div></section><section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer></div>
 <div class="dock"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="index.html#consultation">Book a free in-home consultation</a></div>
-<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
-function expand(open){menu.classList.toggle('show',open);toggle.setAttribute('aria-expanded',open)}
-toggle.onclick=()=>expand(!menu.classList.contains('show'));
-document.addEventListener('click',e=>{if(e.target!==toggle)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('show')){expand(false);toggle.focus()}});
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const toggle=document.getElementById('toggle');
+ const menu=document.getElementById(toggle.getAttribute('aria-controls'));
+ function expand(open){
+  menu.classList.toggle('show',open);
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.addEventListener('click',function(){
+  expand(!menu.classList.contains('show'));
+ });
+ document.addEventListener('click',function(event){
+  if(!toggle.contains(event.target)) expand(false);
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape' && menu.classList.contains('show')){
+   expand(false);
+   toggle.focus();
+  }
+ });
+},{once:true});
+</script><script>
+(function(){
+ const dock=document.querySelector('.dock');
+ function reserveDock(){
+  const height=Math.ceil(dock.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--dock-height',height+'px');
+ }
+ reserveDock();
+ if(window.ResizeObserver) new ResizeObserver(reserveDock).observe(dock,{box:'border-box'});
+ window.addEventListener('resize',reserveDock);
+})();
 </script></body></html>

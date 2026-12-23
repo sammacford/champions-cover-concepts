@@ -16,7 +16,8 @@ svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:ro
 .brand svg{width:26px;color:#986f0e}
 button,input,textarea,select{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-#toggle{appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle svg,#toggle svg *{pointer-events:none}
 #toggle svg{display:block;width:26px;height:26px;stroke-width:2}
 #toggle:focus-visible svg{stroke-width:3;color:#896a0d}
 nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
@@ -108,15 +109,29 @@ header a[href^="tel"]:hover{text-decoration:underline}
 #light{flex:none;width:16px;height:16px;border-radius:50%;background:#a6aba6;box-shadow:0 0 0 3px white}
 #result{display:block;min-height:1.6em;font-weight:bold;margin-top:8px}
 .areas{font-size:15px;margin:20px 0 0}
+.page-view{display:contents}
+@media screen and (max-width:767.98px){
+ :root{--dock-height:calc(119px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock-height) + 16px)}
+ body{height:100vh;height:100dvh;overflow:hidden;padding-bottom:var(--dock-height)}
+ .page-view{display:block;height:100%;overflow-y:auto;scroll-padding:96px 0 16px}
+ nav.show{max-height:calc(100dvh - var(--dock-height) - 84px)}
+ main>section,footer{scroll-margin-bottom:16px}
+}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.picks strong{flex-basis:100%}
+.picks a{border-radius:50px;border:1px solid #f7f1e5;display:grid;place-items:center;text-decoration:none;padding:11px 16px;min-height:50px;font-size:16px}
+.picks a:hover,.picks a:focus-visible{background:var(--c);color:var(--g)}
+@media(max-width:600px){.picks a{flex:1 1 45%;padding-inline:5px}}
+.service-note{font-size:16px;line-height:1.45;margin:0 0 16px}
 </style></head>
-<body id="home">
-<header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="#home">Home</a><a href="#steps">How it works</a><a href="#cost">Cost</a><a href="#faq">FAQ</a><a href="about.html">About</a></nav></div></header>
-<main>
-<section class="dark"><div class="wrap split"><div><b>Local Houston home care</b><h1>The care they need, in the home they love.</h1><p>From dressing to breakfast, we plan care around your family’s routines.</p></div>
-<div class="actions"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="#consultation">Book a free in-home consultation</a><a href="#consultation">Request a free in-home consultation</a></div></div></section>
-<section class="wrap center"><h2>A moment of care at home</h2><p>Sometimes care means listening to a favorite story.</p><figure><div id="gallery" role="img" aria-label="Scenes of care at home"><img src="fade-01.jpg" alt=""><img src="fade-02.jpg" alt=""><img src="fade-03.jpg" alt=""><img src="fade-04.jpg" alt=""><img src="fade-05.jpg" alt=""><img src="fade-06.jpg" alt=""><img src="fade-07.jpg" alt=""><img src="fade-08.jpg" alt=""><img src="fade-09.jpg" alt=""><img src="fade-10.jpg" alt=""><img src="fade-11.jpg" alt=""><img src="fade-12.jpg" alt=""></div><figcaption>Stock photographs. Not Champions clients.</figcaption></figure></section>
+<body>
+<div class="page-view"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button type="button" id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="#home">Home</a><a href="#steps">How it works</a><a href="#cost">Cost</a><a href="#faq">FAQ</a><a href="about.html">About</a></nav></div></header>
+<main id="home">
+<section class="dark"><div class="wrap split"><div><b>Local Houston home care</b><h1>The care they need, in the home they love.</h1><p>From dressing to breakfast, we plan care around your family’s routines.</p><div class="picks" role="group" aria-label="Who needs care?"><strong>Who needs care?</strong><a href="#consultation" data-who="Myself">Myself</a><a href="#consultation" data-who="My spouse">My spouse</a><a href="#consultation" data-who="My parent">My parent</a><a href="#consultation" data-who="Someone else">Someone else</a></div></div>
+<div class="actions"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="#consultation">Book a free in-home consultation</a></div></div></section>
+<section class="wrap center"><h2>A moment of care at home</h2><figure><div id="gallery" role="img" aria-label="Scenes of care at home"><img src="fade-02.jpg" alt=""><img src="fade-03.jpg" alt=""><img src="fade-04.jpg" alt=""><img src="fade-05.jpg" alt=""><img src="fade-06.jpg" alt=""><img src="fade-07.jpg" alt=""><img src="fade-08.jpg" alt=""><img src="fade-09.jpg" alt=""><img src="fade-10.jpg" alt=""><img src="fade-11.jpg" alt=""><img src="fade-12.jpg" alt=""></div><figcaption>Stock photographs. Not Champions clients.</figcaption></figure></section>
 <section class="cream"><div class="wrap"><h2>Our Promise</h2><ul><li>Free in-home consultation</li><li>A specific quote, in writing</li><li>No long-term contracts</li><li>Care can start with a few hours a week</li></ul></div></section>
-<section class="wrap"><b>Our services</b><h2>Care that fits the person — not the other way around.</h2><div class="grid"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg><h3>Daily living</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z M5 12h4l2-4 2 8 2-4h4"/></svg><h3>Health &amp; memory</h3><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg><h3>When life changes</h3><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6Z M8 12l3 3 5-6"/></svg><h3>Specialized support</h3><a href="veteran-care.html">Veteran care</a></article></div></section>
+<section class="wrap"><b>Our services</b><h2>Care that fits the person — not the other way around.</h2><div class="grid"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg><h3>Daily living</h3><a href="companion-care.html">Companion care</a><p class="service-note">Company for meals, walks, conversations and errands.</p><a href="personal-care.html">Personal care</a><p class="service-note">Hands-on help with bathing, dressing and grooming.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z M5 12h4l2-4 2 8 2-4h4"/></svg><h3>Health &amp; memory</h3><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><p class="service-note">Familiar routines and patient prompts for memory changes.</p><a href="24-hour-care.html">24-hour care</a><p class="service-note">Daytime help, overnight support and planned shift changes.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg><h3>When life changes</h3><a href="transitional-care.html">Transitional / post-hospital care</a><p class="service-note">Practical help settling in after a hospital stay.</p><a href="respite-care.html">Respite care</a><p class="service-note">Time away for a family caregiver while daily routines continue.</p><a href="end-of-life-support.html">End-of-life support</a><p class="service-note">Comfort and practical help alongside hospice or palliative care.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6Z M8 12l3 3 5-6"/></svg><h3>Specialized support</h3><a href="veteran-care.html">Veteran care</a><p class="service-note">Daily help at home and guidance on benefit questions.</p></article></div></section>
 <section id="steps" class="dark"><div class="wrap"><b>How it works</b><h2>Three steps. No ZIP-code wall.</h2><ol><li>Call or book a visit</li><li>We visit, at home, free</li><li>You get a specific quote, in writing</li></ol><a href="how-it-works.html">See how it works →</a></div></section>
 <section id="cost" class="wrap split"><div><b>Cost</b><h2>We don't print a price. We give you a quote.</h2><p>Tell us what help you need and when. We’ll give you a specific quote in writing.</p><a href="cost.html">Learn about care costs →</a></div>
 <article id="checklist"><h3>Questions to ask any provider — including us</h3><ul><li>What does the quote include?</li><li>Do weekends or holidays cost extra?</li><li>Is there a minimum visit length?</li><li>How do you match caregivers with families?</li><li>Who covers caregiver absences?</li><li>How can we change or cancel visits?</li></ul></article></section>
@@ -150,7 +165,7 @@ input.addEventListener('input',function(){
 });
 })();
 </script><p class="areas">Downtown, Montrose, The Heights, River Oaks, West University, Bellaire, Meyerland, Memorial, Energy Corridor, Katy, Cypress, Spring, The Woodlands, Clear Lake, Sugar Land</p></div></section>
-<section id="consultation" class="wrap split"><div><b>Free home visit</b><h2>Book a free in-home consultation</h2><p>Step 1 of 1 — we'll call you back from Houston</p>
+<section id="consultation" class="wrap split"><div><b>Free home visit</b><h2>Book a free in-home consultation</h2><p>We'll call you back from Houston</p>
 <form><fieldset><legend>Who needs care?</legend><label><input type="radio" name="who" value="Myself" required> Myself</label><label><input type="radio" name="who" value="My spouse" required> My spouse</label><label><input type="radio" name="who" value="My parent" required> My parent</label><label><input type="radio" name="who" value="Someone else" required> Someone else</label></fieldset>
 <label>What kind of help is needed most?<select required name="help"><option value="">Choose...</option><option>Companionship</option><option>Personal care</option><option>Memory care</option><option>24-hour care</option><option>Help after a hospital stay</option><option>Respite care</option><option>End-of-life support</option><option>Veteran care</option><option>Not sure yet — help us work it out</option></select></label>
 <label>Best time to call<select required name="time"><option value="">Choose...</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label>
@@ -161,14 +176,29 @@ input.addEventListener('input',function(){
 <button class="btn">Book a free in-home consultation</button><p>No obligation. No long-term contract.</p><div hidden id="consultError" role="alert">We couldn’t send your request. Please try again or call <a href="tel:+13462072323">(346) 207-2323</a>.</div></form><div hidden id="feedback" role="status" tabindex="-1">Thank you. Champions Home Care will call you back.<br>Your reference: <strong id="leadRef"></strong></div></div>
 <aside><article><h3>What happens next</h3><ol><li>We call to discuss your needs.</li><li>We schedule a free home visit.</li><li>You get a written quote.</li></ol></article><h2>Why Champions</h2><ul><li>Local Houston company</li><li>Free consultation and specific quote in writing</li><li>No long-term contracts</li><li>Care can start with a few hours a week</li><li>We work to keep the caregiver your loved one knows</li></ul></aside></section>
 <section id="faq" class="cream"><div class="wrap"><b>FAQ</b><h2>Frequently asked questions</h2><details open><summary>How much does home care cost?</summary><p>Your needs and schedule determine the cost. We provide a written quote after a free home visit.</p></details><details><summary>Do I have to sign a long-term contract?</summary><p>No. We don’t require a long-term contract.</p></details><details><summary>How quickly can care start?</summary><p>We’ll check local caregiver availability and confirm the earliest start date.</p></details><details><summary>What areas of Houston do you serve?</summary><p><a href="#houston">Check your ZIP code</a> for Houston and surrounding areas.</p></details><details><summary>What's the difference between home care and home health?</summary><p>Home care helps with daily routines like dressing and meals. Home health provides clinical care like nursing or physical therapy.</p></details><details><summary>Can I get help for just a few hours a week?</summary><p>Yes. Start with grocery day or an afternoon break for a family caregiver.</p></details></div></section>
-<section class="dark center"><div class="wrap"><h2>The next chapter can still feel like their own.</h2><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></section>
-</main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="resources.html">Resources</a><a href="#checklist">Checklist</a><a href="#faq">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer>
+<section class="dark center"><div class="wrap"><h2>Houston care, from Houston people, in the home they love.</h2><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></section>
+</main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="resources.html">Resources</a><a href="#checklist">Checklist</a><a href="#faq">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer></div>
 <div class="dock"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="#consultation">Book a free in-home consultation</a></div>
-<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
-function expand(open){menu.classList.toggle('show',open);toggle.setAttribute('aria-expanded',open)}
-toggle.onclick=()=>expand(!menu.classList.contains('show'));
-document.addEventListener('click',e=>{if(e.target!==toggle)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('show')){expand(false);toggle.focus()}});
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const toggle=document.getElementById('toggle');
+ const menu=document.getElementById(toggle.getAttribute('aria-controls'));
+ function expand(open){
+  menu.classList.toggle('show',open);
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.addEventListener('click',function(){
+  expand(!menu.classList.contains('show'));
+ });
+ document.addEventListener('click',function(event){
+  if(!toggle.contains(event.target)) expand(false);
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape' && menu.classList.contains('show')){
+   expand(false);
+   toggle.focus();
+  }
+ });
+},{once:true});
 const photos=[...document.querySelectorAll('#gallery img')],motion=matchMedia('(prefers-reduced-motion: reduce)');
 let timer,index=0;
 function play(){
@@ -176,7 +206,7 @@ function play(){
  index=0;
  photos.forEach((img,i)=>img.style.opacity=i?0:1);
  if(!motion.matches)timer=setInterval(()=>{
- let next=(index+1)%12;
+ let next=(index+1)%photos.length;
  if(!photos[next].naturalWidth)return;
  photos[next].style.opacity=1;
  photos[index].style.opacity=0;
@@ -223,4 +253,22 @@ motion.addEventListener('change',play);play();
   }
  });
 })();
+</script><script>
+(function(){
+ const dock=document.querySelector('.dock');
+ function reserveDock(){
+  const height=Math.ceil(dock.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--dock-height',height+'px');
+ }
+ reserveDock();
+ if(window.ResizeObserver) new ResizeObserver(reserveDock).observe(dock,{box:'border-box'});
+ window.addEventListener('resize',reserveDock);
+})();
+</script><script>
+document.querySelectorAll('[data-who]').forEach(function(pill){
+ pill.addEventListener('click',function(){
+  const radio=Array.from(document.querySelectorAll('#consultation input[name="who"]')).find(input=>input.value===pill.dataset.who);
+  if(radio) radio.checked=true;
+ });
+});
 </script></body></html>

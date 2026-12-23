@@ -16,7 +16,10 @@ svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:ro
 .brand svg{width:26px;color:#986f0e}
 button,input,textarea,select{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-#toggle{background:white;border:1px solid #adc1b5;border-radius:9px;padding:8px;font-weight:bold}
+#toggle{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;appearance:none;background:none;border:0;outline:none;box-shadow:none;border-radius:0;width:44px;height:44px;padding:9px;color:var(--g)}
+#toggle svg,#toggle svg *{pointer-events:none}
+#toggle svg{display:block;width:26px;height:26px;stroke-width:2}
+#toggle:focus-visible svg{stroke-width:3;color:#896a0d}
 nav{display:none;background:white;position:absolute;top:100%;left:0;width:100%;padding:12px 5%;max-height:calc(100dvh - 200px);overflow:auto;box-shadow:0 10px 16px #0001}
 nav.show{display:grid;grid-template-columns:1fr 1fr}
 nav a,footer a,article a{display:block;padding:10px 0;text-decoration:none}
@@ -93,7 +96,6 @@ header a[href^="tel"]:hover{text-decoration:underline}
  .brand svg{display:none}
  .brand{font-size:clamp(15px,4.25vw,22px)}
  header a[href^="tel"]{font-size:clamp(12px,3.5vw,15px)}
- #toggle{padding:10px 6px;font-size:13px}
 }
 @media(max-width:359px){
  header .wrap{display:grid;grid-template-columns:1fr auto;height:80px;align-content:center}
@@ -141,17 +143,52 @@ header,footer,.dock,.hasList main>section:not(#checklist),#checklist button{disp
 #checklist label{padding:12pt 0}
 .printOnly{display:block}
 }
+.page-view{display:contents}
+@media screen and (max-width:767.98px){
+ :root{--dock-height:calc(119px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(var(--dock-height) + 16px)}
+ body{height:100vh;height:100dvh;overflow:hidden;padding-bottom:var(--dock-height)}
+ .page-view{display:block;height:100%;overflow-y:auto;scroll-padding:96px 0 16px}
+ nav.show{max-height:calc(100dvh - var(--dock-height) - 84px)}
+ main>section,footer{scroll-margin-bottom:16px}
+}
 </style></head>
 <body id="home">
-<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
+<div class="page-view"><header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M2 15 16 3l14 12M5 13v19h22V13M16 26l-6-6c-3-5 3-8 6-4 3-4 9-1 6 4Z"/></svg><span>Champions Home Care</span></a><a href="tel:+13462072323">(346) 207-2323</a><button type="button" id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button><nav id="menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="cost.html">Cost</a><a href="faq.html">FAQ</a><a href="about.html">About</a></nav></div></header>
 <main><section class="hero cream"><div class="wrap"><b>Home care services</b><h1>Personal care</h1><p>Respectful, hands-on help with daily routines, at your pace and with your privacy in mind.</p><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section>
-<section class="wrap split flow"><article><h2>What it includes</h2><ul><li>Help with bathing and drying off</li><li>Choosing clothes and getting dressed</li><li>Grooming, brushing hair and oral care</li><li>Help moving around the home and getting ready for bed</li></ul></article>
+<section class="wrap split flow"><article><h2>What it includes</h2><ul><li>Help with bathing and drying off</li><li>Choosing clothes and getting dressed</li><li>Grooming, brushing hair and oral care</li><li>Help moving around the home and getting ready for bed</li><li>Setting out towels and toiletries before bathing</li><li>Helping with shoes and fasteners that are difficult to manage</li><li>Help with toileting and changing clothes in private</li><li>Putting frequently used items within comfortable reach</li></ul></article>
 <div><h2>When families choose it</h2><p>Getting ready may take more energy than it used to. Some people want help with just one task, such as getting into the shower, and prefer to handle the rest themselves.</p><p class="note"><strong>At the free visit</strong><br>Walk us through a usual morning. We’ll ask where you want a hand, where you want privacy and what mobility support you use.</p><p>We’ll lay out the hours and give you a specific quote in writing. No long-term contract.</p><a href="how-it-works.html">How to get started →</a></div></section>
-<section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer>
+<section class="cream"><div class="wrap split flow"><div><h2>What is not included</h2><p>Personal care is everyday assistance. Wound treatment, injections and physical therapy require a clinical provider. Discuss lifting needs and equipment before arranging a visit.</p></div><div><h2>How we match a caregiver</h2><p>We ask which tasks feel private, what the person wants to do independently and what physical help is needed. We consider those preferences and the type of assistance involved when discussing a caregiver.</p></div></div></section>
+<section class="wrap split flow"><div><h2>What the first week looks like</h2><p>Talk through each task before starting. Begin with the part of the routine the person chooses, then review comfort, privacy and how much time to allow for each visit.</p></div><article><b>FAQ</b><details><summary>Can I ask for help with just part of my morning?</summary><p>Yes. Tell us which steps you want to handle yourself and where you would like help. We can discuss a schedule around that routine.</p></details></article></section><section class="invite"><div class="wrap"><h2>Talk with our Houston team</h2><div class="pair"><a class="btn" href="index.html#consultation">Book a free in-home consultation</a><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a></div></div></section></main><footer class="wrap"><div><h3>Services</h3><a href="companion-care.html">Companion care</a><a href="personal-care.html">Personal care</a><a href="alzheimers-dementia-care.html">Alzheimer's &amp; dementia care</a><a href="24-hour-care.html">24-hour care</a><a href="transitional-care.html">Transitional / post-hospital care</a><a href="respite-care.html">Respite care</a><a href="end-of-life-support.html">End-of-life support</a><a href="veteran-care.html">Veteran care</a></div><div><h3>Company</h3><a href="about.html">About</a><a href="caregiver-jobs.html">Become a caregiver</a><a href="houston.html">Houston</a></div><div><h3>Help</h3><a href="faq.html#guides">Resources</a><a href="how-it-works.html#checklist">Checklist</a><a href="faq.html">FAQ</a><a href="tel:+13462072323">(346) 207-2323</a></div><p>Champions Home Care — a local Houston home care company.</p></footer></div>
 <div class="dock"><a class="btn white" href="tel:+13462072323">Call (346) 207-2323</a><a class="btn" href="index.html#consultation">Book a free in-home consultation</a></div>
-<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
-function expand(open){menu.classList.toggle('show',open);toggle.setAttribute('aria-expanded',open)}
-toggle.onclick=()=>expand(!menu.classList.contains('show'));
-document.addEventListener('click',e=>{if(e.target!==toggle)expand(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('show')){expand(false);toggle.focus()}});
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const toggle=document.getElementById('toggle');
+ const menu=document.getElementById(toggle.getAttribute('aria-controls'));
+ function expand(open){
+  menu.classList.toggle('show',open);
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.addEventListener('click',function(){
+  expand(!menu.classList.contains('show'));
+ });
+ document.addEventListener('click',function(event){
+  if(!toggle.contains(event.target)) expand(false);
+ });
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape' && menu.classList.contains('show')){
+   expand(false);
+   toggle.focus();
+  }
+ });
+},{once:true});
+</script><script>
+(function(){
+ const dock=document.querySelector('.dock');
+ function reserveDock(){
+  const height=Math.ceil(dock.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--dock-height',height+'px');
+ }
+ reserveDock();
+ if(window.ResizeObserver) new ResizeObserver(reserveDock).observe(dock,{box:'border-box'});
+ window.addEventListener('resize',reserveDock);
+})();
 </script></body></html>
