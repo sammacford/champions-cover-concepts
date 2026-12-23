@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champions Care Manager — Office Dashboard</title>
+<style>
+  :root{
+    --green:#14532d; --green2:#1d4d3b; --green-soft:#e7f0e9;
+    --cream:#faf7f0; --card:#ffffff; --ink:#1c2b22; --mut:#5c6b60;
+    --line:#e3ded2; --gold:#b98a1d; --gold-soft:#f7ecd2;
+    --red:#b91c1c; --red-soft:#fdecec; --amber:#b45309; --amber-soft:#fdf3e3;
+    --teal:#0f766e; --blue:#1d4ed8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.45}
+  a{color:var(--green2)}
+  .topbar{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{width:38px;height:38px;border-radius:9px;background:var(--gold);color:#1c2b22;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .brand b{font-size:17px;letter-spacing:.2px;display:block;line-height:1.15}
+  .brand span{font-size:11.5px;opacity:.85;display:block}
+  .topmeta{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .topmeta .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
+  .topmeta a{color:#fff;text-decoration:none;font-weight:700}
+  .userchip{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px;font-weight:600}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .shell{display:flex;align-items:flex-start}
+  .side{position:sticky;top:58px;width:196px;flex:none;padding:16px 10px;display:none}
+  .side a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:2px}
+  .side a:hover{background:#efece2}
+  .side a.on{background:var(--green-soft);color:var(--green)}
+  .side a .n{background:var(--red);color:#fff;font-size:11px;min-width:19px;text-align:center;border-radius:999px;padding:1px 5px;font-weight:800}
+  .side a .n.amber{background:var(--amber)}
+  .side .lock{margin-top:14px;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.5}
+  main{flex:1;min-width:0;padding:14px 14px 40px;max-width:1080px;margin:0 auto}
+  .pagehead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+  .pagehead h1{font-size:22px}
+  .demo{background:var(--gold-soft);border:1px solid #e6cf9a;color:#6b4e00;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+  .ex{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--amber);background:var(--amber-soft);border:1px solid #f0dcb4;border-radius:5px;padding:1px 6px;vertical-align:middle;white-space:nowrap}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi .num{font-size:28px;font-weight:800;line-height:1.1}
+  .kpi .lbl{font-size:12.5px;color:var(--mut);font-weight:600}
+  .kpi .note{font-size:12px;margin-top:2px}
+  .kpi.green .num{color:var(--green)} .kpi.red .num{color:var(--red)} .kpi.amber .num{color:var(--amber)}
+  .alerts{display:grid;gap:8px;margin-bottom:16px}
+  .alert{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:13.5px;border:1px solid}
+  .alert b{white-space:nowrap}
+  .alert.red{background:var(--red-soft);border-color:#f3c1c1;color:#7f1d1d}
+  .alert.amber{background:var(--amber-soft);border-color:#f0dcb4;color:#6b3d05}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+  section h2{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  section h2 .count{font-size:12px;color:var(--mut);font-weight:600}
+  section .secsub{font-size:13px;color:var(--mut);margin:4px 0 12px}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:#fff;padding:8px 13px;font-weight:700;font-size:13.5px}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#1c2b22}
+  button.green{background:var(--green);border-color:var(--green);color:#fff}
+  button.small{padding:5px 10px;font-size:12.5px}
+  button:disabled{opacity:.55;cursor:default}
+  .chip{border-radius:999px;padding:5px 11px;font-size:12.5px}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  input[type="search"],input[type="text"]{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 11px;width:100%;max-width:340px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+  th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid #efece2;vertical-align:top;white-space:nowrap}
+  td.wrap{white-space:normal;min-width:180px}
+  tr:last-child td{border-bottom:none}
+  .who b{display:block}
+  .who span{font-size:12px;color:var(--mut)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .pill.ok{background:var(--green-soft);color:var(--green)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.bad{background:var(--red-soft);color:var(--red)}
+  .pill.info{background:#e8eefc;color:var(--blue)}
+  .pill.gray{background:#eee;color:var(--mut)}
+  .money{text-align:right;font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:800;border-top:2px solid var(--line);background:#fbf9f3}
+  .note{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px}
+  .note.urgent{border-color:#f3c1c1;background:#fffafa}
+  .note.watch{border-color:#f0dcb4;background:#fffdf6}
+  .note .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:4px}
+  .note .head b{font-size:13.5px}
+  .note .head time{color:var(--mut);font-size:12px}
+  .note p{font-size:14px}
+  .note .flag{margin-left:auto}
+  .fam{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;flex-wrap:wrap}
+  .fam .grow{flex:1;min-width:200px}
+  .fam b{font-size:14px}
+  .fam .meta{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .fam .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pipe{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+  .stage{background:#fbf9f3;border:1px solid var(--line);border-radius:11px;padding:10px;min-width:150px}
+  .stage h3{font-size:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .stage h3 .c{background:var(--green);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;font-size:13px}
+  .card b{display:block;font-size:13.5px}
+  .card span{color:var(--mut);font-size:12px;display:block;margin-top:2px}
+  .card .when{font-size:11.5px;color:var(--mut);margin-top:5px}
+  .empty{color:var(--mut);font-size:12.5px;font-style:italic}
+  .docrow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+  .docrow .grow{flex:1;min-width:180px}
+  .docrow b{font-size:14px}
+  .docrow .meta{font-size:12.5px;color:var(--mut)}
+  footer{font-size:12.5px;color:var(--mut);line-height:1.6;padding:6px 2px}
+  footer b{color:var(--ink)}
+  @media(min-width:760px){
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    main{padding:18px 22px 48px}
+  }
+  @media(min-width:960px){
+    .side{display:block}
+  }
+  @media print{
+    .topbar{position:static}
+    .side,.rowbtns,.no-print{display:none!important}
+    body{background:#fff}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">C</div>
+    <div><b>Champions Care Manager</b><span>Private office &middot; Houston, TX</span></div>
+  </div>
+  <div class="topmeta">
+    <span class="pill" id="clock">Wed, Dec 23, 2026</span>
+    <span class="pill">Office: <a href="tel:+13462072323">(346) 207-2323</a></span>
+    <span class="userchip"><span class="avatar">S</span> Sam &middot; Owner</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Office sections">
+    <a href="#today" class="on">Today <span class="n">1</span></a>
+    <a href="#clients">Clients</a>
+    <a href="#notes">Staff notes <span class="n amber">2</span></a>
+    <a href="#family">Family updates <span class="n">4</span></a>
+    <a href="#hiring">Hiring <span class="n amber">5</span></a>
+    <a href="#checks">Background checks <span class="n">1</span></a>
+    <a href="#docs">Documents <span class="n">1</span></a>
+    <div class="lock">&#128274; Private — office use only. Client names, notes and documents stay inside this office. Never share them outside the family or the care team.</div>
+  </nav>
+
+  <main>
+    <div class="pagehead">
+      <h1>Good morning, Sam.</h1>
+      <span class="demo">DEMO — ALL NAMES ARE EXAMPLES</span>
+    </div>
+    <p class="sub">Wednesday, December 23, 2026 &middot; Houston. Here is everything that needs your eyes today — who is working, who is being cared for, what families are owed, and what is about to lapse.</p>
+
+    <div class="kpis">
+      <div class="kpi green"><div class="num">12</div><div class="lbl">Active clients</div><div class="note">2 new assessments this week</div></div>
+      <div class="kpi"><div class="num">8</div><div class="lbl">Caregivers on today</div><div class="note">1 not yet clocked in</div></div>
+      <div class="kpi"><div class="num">42 hrs</div><div class="lbl">Hours scheduled today</div><div class="note">$1,046 labor cost today</div></div>
+      <div class="kpi amber"><div class="num">4</div><div class="lbl">Family updates due</div><div class="note">Weekly updates go out Friday</div></div>
+    </div>
+
+    <div class="alerts">
+      <div class="alert red"><b>&#9888; Needs you now</b><span>Tony R. (CNA) — government ID expired Dec 12. Do not schedule him until a current ID is on file.</span></div>
+      <div class="alert amber"><b>&#9200; 10:00 AM visit</b><span>Tony R. has not clocked in for Frank D. (Memorial). Call him if no clock-in by 10:15.</span></div>
+      <div class="alert amber"><b>&#9993; Family update overdue</b><span>Betty W.'s family update for last week was never sent. Draft is ready in Family updates below.</span></div>
+    </div>
+
+    <section id="today">
+      <h2>Today&rsquo;s caregivers &amp; hours <span class="count">Wed, Dec 23, 2026 &middot; <span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Clock-in status, hours, and pay at Sam&rsquo;s rates: CNA $17/hr &middot; LVN $30/hr &middot; RN $48/hr.</p>
+      <div class="rowbtns no-print">
+        <button class="green small" onclick="window.print()">Print today&rsquo;s sheet</button>
+        <button class="small" onclick="alert('Demo: in the full system this opens the schedule builder.')">+ Add a shift</button>
+      </div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Caregiver</th><th>Role &amp; rate</th><th>Client (example)</th><th>Shift</th><th>Hours</th><th>Clock-in</th><th class="money">Pay</th></tr></thead>
+        <tbody>
+          <tr><td class="who"><b>Angela T.</b><span>LVN</span></td><td>LVN &middot; $30/hr</td><td class="who"><b>Betty W.</b><span>Meyerland &middot; Personal care</span></td><td>7:00a &ndash; 3:00p</td><td>8</td><td><span class="pill ok">In 6:58a</span></td><td class="money">$240</td></tr>
+          <tr><td class="who"><b>Maria G.</b><span>CNA</span></td><td>CNA &middot; $17/hr</td><td class="who"><b>Ruth M.</b><span>The Heights &middot; Companion care</span></td><td>8:00a &ndash; 12:00p</td><td>4</td><td><span class="pill ok">In 7:58a</span></td><td class="money">$68</td></tr>
+          <tr><td class="who"><b>Carla B.</b><span>LVN</span></td><td>LVN &middot; $30/hr</td><td class="who"><b>Helen S.</b><span>Bellaire &middot; Dementia care</span></td><td>8:00a &ndash; 4:00p</td><td>8</td><td><span class="pill ok">In 7:55a</span></td><td class="money">$240</td></tr>
+          <tr><td class="who"><b>Joyce A.</b><span>CNA</span></td><td>CNA &middot; $17/hr</td><td class="who"><b>Dorothy P.</b><span>Katy &middot; Personal care</span></td><td>9:00a &ndash; 3:00p</td><td>6</td><td><span class="pill ok">In 8:57a</span></td><td class="money">$102</td></tr>
+          <tr><td class="who"><b>Denise W.</b><span>CNA</span></td><td>CNA &middot; $17/hr</td><td class="who"><b>James T.</b><span>Montrose &middot; Respite care</span></td><td>9:00a &ndash; 1:00p</td><td>4</td><td><span class="pill ok">In 9:02a</span></td><td class="money">$68</td></tr>
+          <tr><td class="who"><b>Tony R.</b><span>CNA</span></td><td>CNA &middot; $17/hr</td><td class="who"><b>Frank D.</b><span>Memorial &middot; 24-hour care</span></td><td>10:00a &ndash; 2:00p</td><td>4</td><td><span class="pill bad">Not in yet</span></td><td class="money">$68</td></tr>
+          <tr><td class="who"><b>Priya K.</b><span>RN</span></td><td>RN &middot; $48/hr</td><td class="who"><b>Margaret L.</b><span>River Oaks &middot; Post-hospital care</span></td><td>1:00p &ndash; 5:00p</td><td>4</td><td><span class="pill gray">Scheduled</span></td><td class="money">$192</td></tr>
+          <tr><td class="who"><b>Sam O.</b><span>CNA</span></td><td>CNA &middot; $17/hr</td><td class="who"><b>Robert H.</b><span>Cypress &middot; Companion care</span></td><td>2:00p &ndash; 6:00p</td><td>4</td><td><span class="pill gray">Scheduled</span></td><td class="money">$68</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">Today&rsquo;s totals — 8 caregivers</td><td>42</td><td></td><td class="money">$1,046</td></tr></tfoot>
+      </table>
+      </div>
+    </section>
+
+    <section id="clients">
+      <h2>Clients — snapshot <span class="count">12 active &middot; <span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Every client&rsquo;s information in one place: who they are, where they are, who cares for them, and who in the family gets the weekly update.</p>
+      <div class="rowbtns no-print">
+        <input type="search" id="clientSearch" placeholder="Search clients, areas, or caregivers&hellip;" oninput="filterClients()">
+        <button class="primary small" onclick="alert('Demo: in the full system this opens the new-client intake form.')">+ New client</button>
+      </div>
+      <div class="scroll">
+      <table id="clientTable">
+        <thead><tr><th>Client</th><th>Area</th><th>Service</th><th>Caregiver</th><th>Next visit</th><th>Family contact</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="who"><b>Ruth M.</b><span>72 &middot; Intake Dec 2</span></td><td>The Heights</td><td>Companion care</td><td>Maria G. (CNA)</td><td>Today 8:00a</td><td class="who"><b>Daughter, Karen</b><span>Weekly update &middot; email</span></td><td><span class="pill ok">Active</span></td></tr>
+          <tr><td class="who"><b>Helen S.</b><span>84 &middot; Intake Nov 18</span></td><td>Bellaire</td><td>Alzheimer&rsquo;s &amp; dementia</td><td>Carla B. (LVN)</td><td>Today 8:00a</td><td class="who"><b>Son, Mark</b><span>Weekly update &middot; email</span></td><td><span class="pill ok">Active</span></td></tr>
+          <tr><td class="who"><b>James T.</b><span>79 &middot; Intake Dec 9</span></td><td>Montrose</td><td>Respite care</td><td>Denise W. (CNA)</td><td>Today 9:00a</td><td class="who"><b>Wife, Anne</b><span>Weekly update &middot; text</span></td><td><span class="pill ok">Active</span></td></tr>
+          <tr><td class="who"><b>Betty W.</b><span>88 &middot; Intake Nov 4</span></td><td>Meyerland</td><td>Personal care</td><td>Angela T. (LVN)</td><td>Today 7:00a</td><td class="who"><b>Daughter, Lisa</b><span>Weekly update &middot; email</span></td><td><span class="pill warn">Update overdue</span></td></tr>
+          <tr><td class="who"><b>Margaret L.</b><span>81 &middot; Intake Dec 15</span></td><td>River Oaks</td><td>Post-hospital care</td><td>Priya K. (RN)</td><td>Today 1:00p</td><td class="who"><b>Son, David</b><span>Weekly update &middot; email</span></td><td><span class="pill info">New — first week</span></td></tr>
+          <tr><td class="who"><b>Frank D.</b><span>90 &middot; Intake Oct 21</span></td><td>Memorial</td><td>24-hour care</td><td>Tony R. (CNA) + team</td><td>Today 10:00a</td><td class="who"><b>Daughter, Susan</b><span>Weekly update &middot; text</span></td><td><span class="pill ok">Active</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="secsub" style="margin:10px 0 0">Showing 6 of 12 active clients. Full client files (care plan, medications list, contacts, documents) open from each row in the full system.</p>
+    </section>
+
+    <section id="notes">
+      <h2>Latest staff notes <span class="count"><span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">What caregivers saw and did, in their own words. Flag what needs you — the rest is the record.</p>
+      <div class="rowbtns no-print">
+        <button class="chip on" onclick="setNoteFilter('all',this)">All notes</button>
+        <button class="chip" onclick="setNoteFilter('watch',this)">Watch</button>
+        <button class="chip" onclick="setNoteFilter('urgent',this)">Urgent</button>
+      </div>
+      <div class="note watch" data-kind="watch">
+        <div class="head"><b>Carla B. (LVN)</b><span>&rarr; Helen S., Bellaire</span><time>Today, 7:55 AM</time><span class="flag pill warn">WATCH</span></div>
+        <p>&ldquo;Helen was more confused this morning than yesterday — asked twice where her husband was. Ate half her breakfast, drank well. Kept her routine the same and she settled. Told the family in the daily note.&rdquo;</p>
+      </div>
+      <div class="note" data-kind="routine">
+        <div class="head"><b>Maria G. (CNA)</b><span>&rarr; Ruth M., The Heights</span><time>Today, 7:58 AM</time><span class="flag pill ok">ROUTINE</span></div>
+        <p>&ldquo;Ruth in good spirits. Walked to the mailbox together, read the paper, made lunch for tomorrow. No concerns.&rdquo;</p>
+      </div>
+      <div class="note urgent" data-kind="urgent">
+        <div class="head"><b>Angela T. (LVN)</b><span>&rarr; Betty W., Meyerland</span><time>Yesterday, 4:40 PM</time><span class="flag pill bad">URGENT — CALL FAMILY</span></div>
+        <p>&ldquo;Betty&rsquo;s ankle is swollen and she winced standing up. I did not move her without help. Family was called at 4:40 PM and we are watching it overnight. Needs your eyes first thing.&rdquo;</p>
+      </div>
+      <div class="note" data-kind="routine">
+        <div class="head"><b>Joyce A. (CNA)</b><span>&rarr; Dorothy P., Katy</span><time>Yesterday, 2:15 PM</time><span class="flag pill ok">ROUTINE</span></div>
+        <p>&ldquo;Bath and dressing went smoothly. Dorothy asked for her blue sweater again — noted for next visit. House tidy, laundry done.&rdquo;</p>
+      </div>
+    </section>
+
+    <section id="family">
+      <h2>Weekly family updates <span class="count">Week of Dec 21 &ndash; 27, 2026 &middot; <span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Every family hears from us once a week: what care happened, how their loved one is doing, and what is next. Sent Friday by email or text — the family&rsquo;s choice.</p>
+      <div class="fam" data-sent="false">
+        <div class="grow"><b>Ruth M. &rarr; Daughter, Karen</b><div class="meta">Email &middot; 4 visits this week (Maria G.) &middot; &ldquo;Ruth walked to the mailbox every day and is eating well.&rdquo;</div></div>
+        <div class="acts"><span class="pill info">READY TO SEND</span><button class="green small sendBtn" onclick="sendUpdate(this)">Send update</button></div>
+      </div>
+      <div class="fam" data-sent="false">
+        <div class="grow"><b>Helen S. &rarr; Son, Mark</b><div class="meta">Email &middot; 5 visits this week (Carla B.) &middot; Includes the note about increased confusion — family already told by phone.</div></div>
+        <div class="acts"><span class="pill info">READY TO SEND</span><button class="green small sendBtn" onclick="sendUpdate(this)">Send update</button></div>
+      </div>
+      <div class="fam" data-sent="false">
+        <div class="grow"><b>Betty W. &rarr; Daughter, Lisa</b><div class="meta">Email &middot; 6 visits this week (Angela T.) &middot; Last week&rsquo;s update was never sent — this one covers two weeks and the swollen ankle.</div></div>
+        <div class="acts"><span class="pill bad">OVERDUE</span><button class="green small sendBtn" onclick="sendUpdate(this)">Send update now</button></div>
+      </div>
+      <div class="fam" data-sent="true">
+        <div class="grow"><b>James T. &rarr; Wife, Anne</b><div class="meta">Text &middot; Sent Monday, Dec 21, 9:14 AM &middot; 3 respite visits this week (Denise W.).</div></div>
+        <div class="acts"><span class="pill ok">SENT MON</span><button class="small" disabled>Sent</button></div>
+      </div>
+    </section>
+
+    <section id="hiring">
+      <h2>Hiring — applicant pipeline <span class="count">5 in process &middot; <span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Every applicant moves left to right: Applied &rarr; Interview &rarr; Background check &rarr; Documents &rarr; Hired. Nobody starts work until the last two stages are green.</p>
+      <div class="pipe">
+        <div class="stage"><h3>Applied <span class="c">2</span></h3>
+          <div class="card"><b>Danielle P.</b><span>CNA &middot; Applied Dec 20</span><div class="when">Source: caregiver-jobs page</div></div>
+          <div class="card"><b>Marcus L.</b><span>CNA &middot; Applied Dec 19</span><div class="when">Source: referral — Maria G.</div></div>
+        </div>
+        <div class="stage"><h3>Interview <span class="c">1</span></h3>
+          <div class="card"><b>Fatima A.</b><span>LVN &middot; Interview Dec 22</span><div class="when">Interview done — offer pending checks</div></div>
+        </div>
+        <div class="stage"><h3>Background check <span class="c">1</span></h3>
+          <div class="card"><b>Regina S.</b><span>CNA &middot; Checks started Dec 21</span><div class="when">Criminal history: cleared. Registries: pending.</div></div>
+        </div>
+        <div class="stage"><h3>Documents <span class="c">1</span></h3>
+          <div class="card"><b>Tommy K.</b><span>CNA &middot; All checks cleared</span><div class="when">Waiting on: CPR card copy</div></div>
+        </div>
+        <div class="stage"><h3>Hired <span class="c">1</span></h3>
+          <div class="card"><b>Elena V.</b><span>CNA &middot; Hired Dec 15</span><div class="when">Starts Dec 28 &middot; shadow shift booked</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks">
+      <h2>Background checks — Texas <span class="count"><span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Texas home care requires all three checks <b>before</b> hire: (1) criminal history, (2) Employee Misconduct Registry, (3) Nurse Aide Registry. Start a check from the staff file; the result is stored here. Nobody works a shift with a check outstanding.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Staff (example)</th><th>Role</th><th>Criminal history</th><th>Employee Misconduct Registry</th><th>Nurse Aide Registry</th><th>Result</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="who"><b>Regina S.</b><span>Applicant — CNA</span></td><td>CNA</td><td><span class="pill ok">Cleared Dec 22</span></td><td><span class="pill warn">Pending</span></td><td><span class="pill warn">Pending</span></td><td><span class="pill warn">IN PROGRESS</span></td><td><button class="small" onclick="alert('Demo: this would open the check request for Regina S.')">View</button></td></tr>
+          <tr><td class="who"><b>Tommy K.</b><span>Applicant — CNA</span></td><td>CNA</td><td><span class="pill ok">Cleared Dec 18</span></td><td><span class="pill ok">Cleared Dec 18</span></td><td><span class="pill ok">Cleared Dec 18</span></td><td><span class="pill ok">CLEARED — READY</span></td><td><button class="small" onclick="alert('Demo: this would show the stored results for Tommy K.')">View</button></td></tr>
+          <tr><td class="who"><b>Fatima A.</b><span>Applicant — LVN</span></td><td>LVN</td><td><span class="pill gray">Not started</span></td><td><span class="pill gray">Not started</span></td><td><span class="pill gray">N/A — LVN license</span></td><td><span class="pill gray">NOT STARTED</span></td><td><button class="small" onclick="alert('Demo: this would start all three checks for Fatima A.')">Start checks</button></td></tr>
+          <tr><td class="who"><b>Maria G.</b><span>Active — CNA</span></td><td>CNA</td><td><span class="pill ok">Cleared Nov 2</span></td><td><span class="pill ok">Cleared Nov 2</span></td><td><span class="pill ok">Cleared Nov 2</span></td><td><span class="pill ok">CLEARED</span></td><td><button class="small" onclick="alert('Demo: this would show the stored results for Maria G.')">View</button></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="docs">
+      <h2>Documents — licenses &amp; IDs <span class="count">2 need attention &middot; <span class="ex">EXAMPLE</span></span></h2>
+      <p class="secsub">Each staff file holds: government ID, CNA certificate or LVN/RN license, and CPR card — with expiration dates. The system warns at 30 days and blocks scheduling at lapse.</p>
+      <div class="docrow">
+        <div class="grow"><b>Tony R. (CNA) — Government ID</b><div class="meta">Expired Dec 12, 2026 &middot; 11 days ago &middot; A new copy was requested Dec 15.</div></div>
+        <span class="pill bad">LAPSED — DO NOT SCHEDULE</span>
+      </div>
+      <div class="docrow">
+        <div class="grow"><b>Maria G. (CNA) — CPR card</b><div class="meta">Expires Jan 5, 2027 &middot; 13 days left &middot; Renewal class booked Dec 30.</div></div>
+        <span class="pill warn">EXPIRING SOON — 13 DAYS</span>
+      </div>
+      <div class="docrow">
+        <div class="grow"><b>Denise W. (CNA) — CNA certificate</b><div class="meta">Expires Jan 18, 2027 &middot; 26 days left &middot; Renewal filed Dec 20.</div></div>
+        <span class="pill warn">EXPIRING SOON — 26 DAYS</span>
+      </div>
+      <div class="docrow">
+        <div class="grow"><b>Priya K. (RN) — RN license</b><div class="meta">Expires Mar 3, 2027 &middot; 70 days left &middot; No action needed yet.</div></div>
+        <span class="pill ok">CURRENT</span>
+      </div>
+      <div class="docrow">
+        <div class="grow"><b>Carla B. (LVN) — LVN license</b><div class="meta">Expires Feb 14, 2027 &middot; 53 days left &middot; No action needed yet.</div></div>
+        <span class="pill ok">CURRENT</span>
+      </div>
+    </section>
+
+    <footer>
+      <b>Demo cover page.</b> All client, caregiver, applicant, and family names on this screen are invented examples to show how the system works — Champions Home Care is restarting and has no client or staff records yet. Real Champions facts used here: Houston, TX &middot; (346) 207-2323 &middot; caregiver pay CNA $17/hr &middot; LVN $30/hr &middot; RN $48/hr &middot; Texas background checks (criminal history, Employee Misconduct Registry, Nurse Aide Registry) required before hire. The full system adds: client files, care plans, scheduling, clock-in, payroll, and the family portal.
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function(){
+    var el=document.getElementById('clock');
+    function tick(){
+      var d=new Date();
+      var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var h=d.getHours(), m=('0'+d.getMinutes()).slice(-2), ap=h>=12?'PM':'AM'; h=h%12||12;
+      el.textContent=days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' · '+h+':'+m+' '+ap;
+    }
+    tick(); setInterval(tick,30000);
+  })();
+  function filterClients(){
+    var q=document.getElementById('clientSearch').value.toLowerCase();
+    var rows=document.querySelectorAll('#clientTable tbody tr');
+    rows.forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none'; });
+  }
+  function setNoteFilter(kind,btn){
+    document.querySelectorAll('#notes .chip').forEach(function(c){c.classList.remove('on');});
+    btn.classList.add('on');
+    document.querySelectorAll('#notes .note').forEach(function(n){
+      n.style.display = (kind==='all' || n.dataset.kind===kind) ? '' : 'none';
+    });
+  }
+  function sendUpdate(btn){
+    var row=btn.closest('.fam');
+    if(row.dataset.sent==='true') return;
+    row.dataset.sent='true';
+    var now=new Date(), h=now.getHours(), m=('0'+now.getMinutes()).slice(-2), ap=h>=12?'PM':'AM'; h=h%12||12;
+    var acts=row.querySelector('.acts');
+    acts.innerHTML='<span class="pill ok">SENT '+h+':'+m+' '+ap+'</span><button class="small" disabled>Sent</button>';
+  }
+</script>
+</body>
+</html>
