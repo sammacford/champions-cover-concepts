@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Champions Home Care — Houston Home Care | Free In-Home Consultation</title>
+<meta name="description" content="Champions Home Care is a local Houston home care company. Companion care, personal care, Alzheimer's & dementia care, respite, 24-hour and post-hospital care. Free in-home consultation, a specific quote, no long-term contracts. Call (346) 207-2323.">
+<style>
+  :root{
+    --cream:#fbf6ee; --cream2:#f3ead9; --ink:#1d2b25; --muted:#5c6a62;
+    --green:#1e4d3b; --green-dark:#143627; --gold:#c07a2a; --gold-soft:#f6e8d2;
+    --line:#e4dccb; --white:#ffffff; --radius:20px; --max:680px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:30;background:rgba(251,246,238,.97);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:var(--max);margin:0 auto;padding:12px 20px;display:flex;
+    align-items:center;justify-content:space-between;gap:12px}
+  .logo{text-decoration:none;color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .logo span{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .call{display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;
+    background:var(--green);color:#fff;border-radius:14px;padding:9px 14px;line-height:1.2}
+  .call b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+  .call small{font-size:12px;opacity:.85}
+  .hero{padding:44px 0 8px;text-align:center}
+  .houston{display:inline-block;background:var(--green);color:#fff;font-size:13px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+  h1{font-size:clamp(38px,10.5vw,54px);line-height:1.06;letter-spacing:-.04em;margin:20px 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:20px;line-height:1.5;color:var(--muted);margin:0 auto 24px;max-width:36ch}
+  .lede strong{color:var(--ink)}
+  .cta{display:flex;flex-direction:column;gap:12px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;
+    padding:17px 22px;border-radius:16px}
+  .btn-call{background:var(--green);color:#fff}
+  .btn-call small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:3px}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .reassure{font-size:15px;color:var(--muted);margin:16px 0 0}
+  .reassure strong{color:var(--ink)}
+  .band{margin:32px 0 0;border-radius:24px;overflow:hidden;
+    background:linear-gradient(135deg,#2a6b4f 0%,#1e4d3b 55%,#c07a2a 130%);
+    padding:28px 24px;color:#fff;text-align:left}
+  .band h2{margin:0 0 8px;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+  .band p{margin:0;color:#e8efe9;font-size:16px}
+  .band .places{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .band .places span{font-size:14px;font-weight:700;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28);padding:7px 11px;border-radius:999px}
+  section{padding:52px 0 4px}
+  h2{font-size:31px;line-height:1.12;letter-spacing:-.035em;margin:0 0 10px;text-align:center}
+  .sub{text-align:center;color:var(--muted);margin:0 auto 26px;max-width:42ch}
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .svc b{display:block;font-size:17px;line-height:1.3;margin-bottom:6px}
+  .svc p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+  .cost{background:var(--green);color:#fff;border-radius:24px;padding:28px 24px}
+  .cost h2{color:#fff}
+  .cost .sub{color:#cfe0d4}
+  .step{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.22)}
+  .step b.num{flex:0 0 36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:18px}
+  .step h3{margin:2px 0 4px;font-size:18px}
+  .step p{margin:0;color:#dbe7dc;font-size:16px}
+  .cost .fine{font-size:14px;color:#b9cec0;margin:18px 0 0;text-align:center}
+  .form-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:26px 22px}
+  .form-card h2{text-align:left}
+  .form-card .sub{text-align:left;margin:0 0 20px}
+  label{display:block;font-size:15px;font-weight:700;margin:16px 0 6px}
+  input,select,textarea{width:100%;font:inherit;font-size:17px;padding:14px;border:1.5px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-soft);border-color:var(--gold)}
+  .hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+  button.submit{width:100%;margin-top:22px;border:0;cursor:pointer;background:var(--green);color:#fff;
+    font:inherit;font-size:18px;font-weight:800;padding:17px;border-radius:16px}
+  .thanks{display:none;background:var(--gold-soft);border-radius:16px;padding:20px;margin-top:20px}
+  .thanks.show{display:block}
+  .thanks b{font-size:19px}
+  .thanks p{margin:8px 0 0;color:var(--muted)}
+  .promise{border-top:1px solid var(--line)}
+  .promise-item{padding:18px 2px;border-bottom:1px solid var(--line)}
+  .promise-item h3{margin:0 0 5px;font-size:19px}
+  .promise-item h3::before{content:"— ";color:var(--gold)}
+  .promise-item p{margin:0;color:var(--muted)}
+  .closing{background:var(--green-dark);color:#fff;border-radius:24px;padding:32px 24px;text-align:center}
+  .closing h2{color:#fff}
+  .closing p{color:#cfe0d4;margin:0 auto 22px;max-width:38ch}
+  .closing .btn-call{width:100%}
+  footer{padding:36px 0 56px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+  footer b{color:var(--ink)}
+  @media(min-width:640px){.cta{flex-direction:row;justify-content:center}.btn{padding:17px 28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Champions<span>Home Care · Houston</span></a>
+    <a class="call" href="tel:+13462072323"><b>(346) 207-2323</b><small>Tap to call · Houston</small></a>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <div class="hero">
+    <span class="houston">📍 A local Houston company</span>
+    <h1>Care for Mom and Dad, <em>here in Houston.</em></h1>
+    <p class="lede">Companion and personal care at home — from a Houston team you can actually reach. <strong>Call and talk to a real person today.</strong></p>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+13462072323">Call (346) 207-2323<small>Talk to a real person — no phone tree</small></a>
+      <a class="btn btn-ghost" href="#consult">Book a free in-home consultation ↓</a>
+    </div>
+    <p class="reassure"><strong>Free in-home consultation. A specific quote.</strong><br>No long-term contracts — pay only for the help you need.</p>
+    <div class="band" aria-label="Houston neighborhoods served">
+      <h2>We care for families across Houston.</h2>
+      <p>No ZIP-code wall. If your parent is in Houston, start with a conversation — we will tell you honestly whether we can help.</p>
+      <div class="places">
+        <span>River Oaks</span><span>The Heights</span><span>Memorial</span><span>Bellaire</span>
+        <span>West University</span><span>Montrose</span><span>Galleria</span><span>Medical Center</span>
+        <span>Katy</span><span>Cypress</span><span>Sugar Land</span><span>Spring</span>
+      </div>
+    </div>
+  </div>
+  <section>
+    <h2>What we can help with</h2>
+    <p class="sub">Scan it in seconds. If it is on this list, call us and we will talk it through with you.</p>
+    <div class="services">
+      <div class="svc"><b>Companion care</b><p>Conversation, meals, errands, and a steady, friendly presence at home.</p></div>
+      <div class="svc"><b>Personal care</b><p>Bathing, dressing, grooming and moving around the house — with dignity.</p></div>
+      <div class="svc"><b>Alzheimer’s &amp; dementia care</b><p>Calm, patient, routine-based care for memory loss at home.</p></div>
+      <div class="svc"><b>Respite care</b><p>A break for the family caregiver — a few hours, or a few days.</p></div>
+      <div class="svc"><b>24-hour care</b><p>Round-the-clock help when a parent should not be alone.</p></div>
+      <div class="svc"><b>Transitional / post-hospital care</b><p>Help settling back home after a hospital stay or rehab.</p></div>
+      <div class="svc"><b>End-of-life support</b><p>Gentle, respectful care and comfort for the family, too.</p></div>
+      <div class="svc"><b>Veteran care</b><p>Care for veterans and their families, with respect for their service.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="cost">
+      <h2>How cost works — honestly</h2>
+      <p class="sub">We do not print a rate, because a rate without knowing your parent would be a guess. Here is what we do instead.</p>
+      <div class="step"><b class="num">1</b><div><h3>Free in-home consultation</h3><p>We meet your parent at home, listen, and learn what help is actually needed — and what is not.</p></div></div>
+      <div class="step"><b class="num">2</b><div><h3>A specific quote, in writing</h3><p>Your consultation produces a specific quote for your parent’s care — not a range, not a surprise later.</p></div></div>
+      <div class="step"><b class="num">3</b><div><h3>Pay only for the help you need</h3><p>Care can start with just a few hours a week. No long-term contracts. Add hours when you need them; stop when you do not.</p></div></div>
+      <p class="fine">Questions about paying for care? Ask us on the call — we will walk through the options with you, plainly.</p>
+    </div>
+  </section>
+  <section id="consult">
+    <div class="form-card">
+      <h2>Book a free in-home consultation</h2>
+      <p class="sub">Tell us a little, and a Houston person will call you back to set up a visit. Or call now: <a href="tel:+13462072323">(346) 207-2323</a>.</p>
+      <form id="consultForm">
+        <label for="who">Who needs care?</label>
+        <select id="who" name="who">
+          <option>My parent</option><option>Myself</option>
+          <option>A spouse or partner</option><option>Another loved one</option>
+        </select>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+        <label for="phone">Your phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(346) 555-0100" required>
+        <p class="hint">We will only use this number to arrange your consultation.</p>
+        <label for="area">Houston neighborhood or area</label>
+        <input id="area" name="area" type="text" placeholder="e.g. The Heights, Bellaire, Katy">
+        <label for="notes">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea id="notes" name="notes" rows="3" placeholder="e.g. Dad just came home from the hospital and needs help mornings."></textarea>
+        <button class="submit" type="submit">Request my free consultation →</button>
+      </form>
+      <div class="thanks" id="thanks" role="status">
+        <b>Thank you — your request is in.</b>
+        <p>A Houston person from Champions Home Care will call you back to set up your free in-home consultation. If you would rather talk now, call <a href="tel:+13462072323">(346) 207-2323</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Our promise to Houston families</h2>
+    <p class="sub">We are a local company, restarting — so we will not pretend to be anything else. This is what we will stand behind.</p>
+    <div class="promise">
+      <div class="promise-item"><h3>A real Houston phone number</h3><p>(346) 207-2323, on every screen. Tap it and you reach us — not a call centre in another state.</p></div>
+      <div class="promise-item"><h3>A free in-home consultation</h3><p>We meet your parent at home before we quote anything, so the plan fits the person, not a brochure.</p></div>
+      <div class="promise-item"><h3>No long-term contracts</h3><p>Pay only for the help you need. Care can start with just a few hours a week.</p></div>
+      <div class="promise-item"><h3>Care that starts with listening</h3><p>Companion care, personal care, dementia care, respite, 24-hour care, post-hospital care, end-of-life support and veteran care — chosen together, after we have met.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="closing">
+      <h2>Your parent is in Houston. So are we.</h2>
+      <p>Call now, or book a free in-home consultation. Either way, you will talk to a real person.</p>
+      <a class="btn btn-call" href="tel:+13462072323">Call (346) 207-2323<small>Free in-home consultation · No long-term contracts</small></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><b>Champions Home Care</b> — a local Houston home care company.<br>
+    (346) 207-2323 · Companion care · Personal care · Alzheimer’s &amp; dementia care · Respite care · 24-hour care · Transitional / post-hospital care · End-of-life support · Veteran care<br>
+    Free in-home consultation · A specific quote · No long-term contracts · Pay only for the help you need.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var form=document.getElementById('consultForm'),
+      thanks=document.getElementById('thanks');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    thanks.classList.add('show');
+    thanks.scrollIntoView({behavior:'smooth',block:'center'});
+    form.querySelector('button[type="submit"]').textContent='Request received ✓';
+  });
+})();
+</script>
+</body>
+</html>
