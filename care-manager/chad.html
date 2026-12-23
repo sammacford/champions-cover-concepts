@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Champions Care Manager · Example</title><style>*{box-sizing:border-box;min-width:0}
+:root{--g:#173f2c;--line:#dfe6e3;--ink:#192e27;--muted:#546961;--offset:95px;scroll-padding-top:var(--offset);font:14px/1.48 system-ui,sans-serif;color:var(--ink);background:#f4f6f5;font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}body{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(96%,1480px);margin:auto}
+svg{display:inline-block;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+header{position:sticky;top:0;z-index:8;background:white;border-bottom:1px solid var(--line)}
+.top,.brand,.notice .wrap,.heading,.actions,.line,.strip,.greet,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.top{padding:13px 0;font-size:13px;gap:10px 18px}
+.brand{font-weight:760;letter-spacing:-.6px;color:var(--g);font-size:20px}
+.brand i{display:grid;place-items:center;background:var(--g);color:#f6d47d;width:37px;height:37px;border-radius:11px}
+.brand svg{width:26px;height:26px}
+.date{margin-left:auto;color:var(--muted);padding-right:20px;border-right:1px solid var(--line)}
+a{color:inherit;text-underline-offset:3px}
+.privacy,.chip{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.privacy,.neutral{color:#415953;background:#edf1f0}
+.chip:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.green{background:#def5e8;color:#146343}.amber{background:#fff0cb;color:#805100}.red{background:#ffe5e2;color:#a32d2d}
+.notice{background:#fff0cc;border-bottom:1px solid #edd6a3;color:#704600}
+.notice .wrap{padding:11px 0;font-size:13px;font-weight:600;flex-wrap:nowrap}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ccd8d1;background:white;border-radius:8px;padding:9px 13px}
+button{background:var(--g);color:white;border-color:var(--g);font-size:13px;font-weight:650;cursor:pointer}
+button:disabled{cursor:default;opacity:1}
+.top button,td button{background:white;color:var(--g);border-color:#cad6d0}
+td button{padding:5px 10px}
+.tabs{gap:4px;border-bottom:1px solid #d3ddd7;margin-top:10px}
+.tabs button{border:0;border-radius:0;color:var(--muted);background:none;padding:13px 14px;border-bottom:3px solid transparent}
+.tabs [aria-selected=true]{color:var(--g);border-color:#b99523}
+.layout{display:grid;grid-template-columns:194px minmax(0,1fr);gap:22px;padding-top:20px}
+aside{position:sticky;top:var(--offset);align-self:start}
+nav{display:grid;gap:5px}
+nav a{text-decoration:none;display:flex;align-items:center;gap:10px;padding:11px;border-radius:9px;font-size:13px;font-weight:600;color:#475e54}
+nav a:hover{background:#e3ebe5}nav a[aria-current]{background:var(--g);color:white}nav a[aria-current] svg{color:#efd178}
+aside p,.muted,time,small,.scope,footer{color:var(--muted);font-size:12px;font-weight:500}
+aside p{margin:22px 10px;border-top:1px solid #d2ded7;padding-top:15px}
+.greet,.strip,.heading{justify-content:space-between}
+.greet{margin-bottom:13px;color:var(--muted);font-size:13px}
+h1{font-size:26px;letter-spacing:-.8px;line-height:1.25;color:var(--g)}
+h2{font-size:18px;letter-spacing:-.35px;line-height:1.35}small{letter-spacing:0}
+.glance{display:flex;flex-wrap:wrap;gap:10px 20px;background:var(--g);color:white;padding:13px 18px;border-radius:12px;justify-content:space-between}
+.glance a{text-decoration:none;font-size:13px}.glance a:hover{text-decoration:underline}.glance strong{color:#f8d57a;font-size:17px;margin-right:3px}
+.tiles,.pipe{display:grid;gap:10px;grid-template-columns:repeat(6,1fr);margin-top:12px}
+.tiles>div,section{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #112e2010}
+.tiles>div{padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tiles span{font-size:12px;font-weight:600;color:var(--muted)}
+.tiles svg{display:block;margin-bottom:8px;color:#267053}
+.tiles strong{font-size:29px;line-height:1;color:var(--g);letter-spacing:-1px}
+section{margin-top:18px;overflow:hidden}
+.heading{padding:18px 20px}
+.heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.actions{gap:8px}
+.actions label{position:relative}
+.actions svg{position:absolute;left:10px;top:10px;color:var(--muted)}
+input[type=search]{padding-left:34px;width:192px;font-size:13px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th,td{padding:12px 14px;border-top:1px solid #e6ebe8}
+th{background:#f6f8f7;color:#52665e;font-size:12px;font-weight:650}
+td:first-child{font-weight:600}
+tr:hover td{background:#f9fbfa}
+.person{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.person i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e3efe9;color:#27543f;font:700 11px system-ui}
+tr:nth-child(even) i,article:nth-child(even) i{background:#f7eed9;color:#795a14}
+.strip{background:#eef5f0;padding:13px 18px;font-size:13px;color:var(--g)}
+article,#empty{border-top:1px solid var(--line);padding:14px 20px}
+article p{margin:5px 0 0 39px;font-size:14px}
+.line strong{display:flex;align-items:center;gap:7px}
+time{margin-left:auto}
+.pipe{grid-template-columns:repeat(5,1fr);margin:0 18px 18px}
+.pipe div{background:#eff5f1;border-top:3px solid #84ab94;border-radius:7px;padding:12px;font-size:13px;font-weight:600;position:relative}
+.pipe div:nth-child(3){background:#fff8e6;border-color:#d5ab40}
+.pipe strong{display:block;font-size:23px}
+.pipe div:not(:last-child):after{content:"→";position:absolute;right:-11px;top:35%;background:white;border-radius:50%;z-index:1;color:#61756a}
+footer{padding:26px 0;text-align:center}
+#shift{max-width:490px;width:94%;margin:22px auto 48px}
+#shift section{padding:18px}
+#shift h2{margin-bottom:12px}
+#shift .intro{background:var(--g);color:white}
+.intro h1{color:white;margin:6px 0}.intro small{color:#f4d47c}
+.task{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:550}
+.task input{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}
+.task span{margin-left:auto;font-size:12px;color:#176443}
+#shift form label{display:block;font-weight:600;font-size:13px}
+#shift select,textarea,#shift form button{width:100%;font-size:16px;margin:6px 0 12px}
+textarea{resize:vertical}
+#shift form button{margin:0;padding:12px}
+#log{list-style:none;margin:0;padding:0}
+#log li{padding:12px 0;border-top:1px solid var(--line)}
+#log p{white-space:pre-wrap;margin-top:5px}
+#log time{color:var(--g);font-weight:700}
+#shift .muted{margin-top:10px}
+:focus-visible{outline:3px solid #ca9922;outline-offset:2px}
+@media(max-width:1200px){.tiles{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:178px minmax(0,1fr);gap:12px}.top{gap:8px}.brand{font-size:17px}.date{padding-right:10px}td,th{padding:10px 8px}}
+@media(max-width:1050px){
+.layout{display:block;padding-top:12px}aside{position:static}nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{background:white;border:1px solid var(--line);border-radius:28px;padding:9px 12px;font-size:12px;gap:5px}
+aside p{margin:10px 0 16px;padding:0;border:0}
+.top{justify-content:space-between}.date{margin:0;border:0}.privacy{font-size:11px}
+}
+@media(max-width:820px){
+.wrap{width:94%}
+table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{border-top:1px solid var(--line);padding:9px 15px 13px}
+td{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center;gap:8px;padding:5px 0;border:none;justify-items:start}
+td:before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:500}
+td:first-child{display:flex;align-items:center;font-size:15px;margin-bottom:4px}td:first-child:before{display:none}
+tr:nth-child(even){background:#f9fbfa}.pipe{grid-template-columns:1fr}.pipe div{display:flex;align-items:center;justify-content:space-between;padding:7px 12px}
+.pipe div:not(:last-child):after{content:"↓";top:auto;bottom:-13px;left:48%;right:auto;padding:0 4px}
+.heading{padding:16px}.actions{width:100%}
+}
+@media(max-width:660px){
+.top{display:grid;grid-template-columns:1fr auto;font-size:11px;gap:6px;padding:9px 0}
+.brand{grid-column:1/-1;gap:7px;font-size:18px}.brand i{width:29px;height:29px}.brand svg{width:22px}
+.privacy{justify-self:start;padding:3px 7px}.top button{grid-area:2/2;padding:5px 9px;font-size:12px}
+.date{grid-column:1/-1;padding:0}.date br{display:block}.date br:after{content:" "}.date a{display:inline-block}.top strong{grid-column:1/-1}
+.notice .wrap{font-size:12px;align-items:flex-start;gap:8px}
+.tabs{flex-wrap:nowrap;margin-top:3px}.tabs button{flex:1;padding:12px 2px;font-size:12px}
+nav a{padding:8px 10px}nav svg{display:none}
+h1{font-size:23px}.greet{gap:4px;display:grid}
+.glance{display:grid;grid-template-columns:1fr;gap:4px;padding:12px 15px}.glance strong{display:inline-block;width:25px}
+.tiles{grid-template-columns:1fr;gap:6px}
+.tiles>div{flex-direction:row;align-items:center;padding:10px 13px}.tiles strong{font-size:21px}.tiles span{display:flex;align-items:center;font-size:13px;gap:10px}.tiles svg{margin:0}
+.actions label,.actions input[type=search]{width:100%;font-size:16px}.actions button{width:100%;min-height:42px}
+article{padding:13px 15px}.line{gap:6px}.line time{width:100%;margin:0}article p{margin-left:0}
+.strip{gap:7px}.chip{font-size:11px}
+}
+
+#evv p{font-size:13px;margin:7px 0}
+#evv .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px;font-weight:650;cursor:pointer}
+#location{appearance:none;width:48px;height:28px;flex:none;border:none;background:#73817b;padding:4px;border-radius:20px;cursor:pointer;margin:0}
+#location:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:white}
+#location:checked{background:#167143}
+#location:checked:after{transform:translateX(20px)}
+#evv #message{font-weight:650;padding:12px;border-radius:9px;margin:12px 0}
+#punch{width:100%;padding:13px;font-size:16px}
+#punch:disabled{background:#e2e7e4;color:#526159;border-color:#e2e7e4;cursor:not-allowed}
+#evv .strip{padding:10px;border-radius:8px;margin-top:14px}
+#evv .demo{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.demo button{background:white;color:var(--g);border-color:#c4d2c9;min-height:42px}
+#officeTime{display:block;margin-top:4px}
+#entry button:disabled{background:#62736a}
+.task:has(input:disabled){cursor:default}
+</style></head>
+<body><header><div class="top wrap"><div class="brand"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M9 14h6M12 11v6"/></svg></i>Champions Care Manager</div><span class="privacy">Private — office use only</span><div class="date">Wednesday, December 23, 2026<br>Houston, TX · <a href="tel:+13462072323">(346) 207-2323</a></div><strong>Sam Mac Ford — Owner</strong><button type="button" disabled>Sign out</button></div></header>
+<div class="notice"><div class="wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 19H2zM12 9v5M12 17v.2"/></svg><span>Concept dashboard — every client, caregiver, applicant, and note on this page is an EXAMPLE. Replace with real records before use.</span></div></div>
+<div class="tabs wrap" role="tablist" aria-label="Choose view"><button id="officeTab" role="tab" aria-selected="true" aria-controls="office">Office dashboard</button><button id="shiftTab" role="tab" aria-selected="false" aria-controls="shift" tabindex="-1">My shift — caregiver view</button></div><div id="office" role="tabpanel" aria-labelledby="officeTab" class="layout wrap"><aside><nav aria-label="Office navigation"><a href="#dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Dashboard</a><a href="#clients"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M16 4q7 4 0 8M18 15q4 1 4 6"/></svg>Clients</a><a href="#notes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Care notes</a><a href="#hours"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg>Hours</a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Family updates</a><a href="#hiring"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>Hiring</a><a href="#checks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>Background checks</a><a href="#documents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2zM2 11h20"/></svg>Documents</a></nav><p>Preview only. No authentication or storage. Do not enter real records.</p></aside>
+<main><div id="dashboard"><div class="greet"><h1>Good morning, Sam.</h1><span>Today at a glance (Example)</span></div><div class="glance"><a href="#hours"><strong>4</strong> visits today</a><a href="#hours"><strong>26</strong> hours today</a><a href="#notes"><strong>1</strong> note to review</a><a href="#updates"><strong>3</strong> family updates due</a><a href="#documents"><strong>2</strong> documents expiring soon</a></div><div class="tiles"><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M16 4q7 4 0 8M18 15q4 1 4 6"/></svg>Active clients</span><strong>6</strong></div><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Caregivers on today</span><strong>4</strong></div><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg>Hours today</span><strong>26</strong></div><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Family updates due this week</span><strong>3</strong></div><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>Applicants in pipeline</span><strong>5</strong></div><div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2zM2 11h20"/></svg>Documents expiring in 30 days</span><strong>2</strong></div></div></div>
+<section id="clients"><div class="heading"><div><h2>Clients <small>(Example)</small></h2><p>Showing 4 of 6 active clients.</p></div><div class="actions"><label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg><input type="search" autocomplete="off" placeholder="Search clients" aria-label="Search clients"></label><button type="button" disabled>Add client</button></div></div><table><thead><tr><th scope="col">Client</th><th scope="col">Neighborhood</th><th scope="col">Service</th><th scope="col">Caregiver</th><th scope="col">Hrs/week</th><th scope="col">Next visit</th><th scope="col">Status</th></tr></thead><tbody><tr><td data-label="Client"><span class="person"><i aria-hidden="true">RH</i>Ruth H.</span></td><td data-label="Neighborhood">The Heights</td><td data-label="Service">Companion care</td><td data-label="Caregiver">Maya R.</td><td data-label="Hrs/week">12</td><td data-label="Next visit">Dec 24, 9 AM</td><td data-label="Status"><span class="chip green">Active</span></td></tr><tr><td data-label="Client"><span class="person"><i aria-hidden="true">EP</i>Evelyn P.</span></td><td data-label="Neighborhood">Montrose</td><td data-label="Service">Personal care</td><td data-label="Caregiver">Jade W.</td><td data-label="Hrs/week">18</td><td data-label="Next visit">Dec 24, 8 AM</td><td data-label="Status"><span class="chip green">Active</span></td></tr><tr><td data-label="Client"><span class="person"><i aria-hidden="true">LD</i>Leon D.</span></td><td data-label="Neighborhood">Bellaire</td><td data-label="Service">Alzheimer’s &amp; dementia care</td><td data-label="Caregiver">Elena S.</td><td data-label="Hrs/week">24</td><td data-label="Next visit">Today, noon</td><td data-label="Status"><span class="chip green">Active</span></td></tr><tr><td data-label="Client"><span class="person"><i aria-hidden="true">AB</i>Arthur B.</span></td><td data-label="Neighborhood">Meyerland</td><td data-label="Service">Respite care</td><td data-label="Caregiver">Noah T.</td><td data-label="Hrs/week">12</td><td data-label="Next visit">Today, 2 PM</td><td data-label="Status"><span class="chip green">Active</span></td></tr></tbody></table><p id="empty" hidden>No matching clients in this snapshot.</p></section><section id="hours"><div class="heading"><div><h2>Today: caregivers and hours <small>(Example)</small></h2></div><div class="actions"><button type="button" disabled>Approve hours</button></div></div><table><thead><tr><th scope="col">Caregiver</th><th scope="col">Role</th><th scope="col">Client</th><th scope="col">Time window</th><th scope="col">Clock-in status</th><th scope="col">Hours</th></tr></thead><tbody><tr><td data-label="Caregiver"><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></td><td data-label="Role">CNA</td><td data-label="Client">Ruth H.</td><td data-label="Time window">9 AM – 5 PM</td><td data-label="Clock-in status"><span class="chip green">Clocked in 9:02 AM</span><div><span class="chip green">Verified — at location</span></div></td><td data-label="Hours">8</td></tr><tr><td data-label="Caregiver"><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></td><td data-label="Role">CNA</td><td data-label="Client">Evelyn P.</td><td data-label="Time window">9 AM – 1 PM<br><small>Auto cut-off at 1:00 PM</small></td><td data-label="Clock-in status"><div id="officeState" class="chip neutral">Scheduled</div><div id="verified" class="chip green" hidden>Verified — at location</div><small id="officeTime"></small></td><td data-label="Hours">4</td></tr><tr><td data-label="Caregiver"><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></td><td data-label="Role">LVN</td><td data-label="Client">Leon D.</td><td data-label="Time window">Noon – 8 PM</td><td data-label="Clock-in status"><span class="chip neutral">Scheduled</span></td><td data-label="Hours">8</td></tr><tr><td data-label="Caregiver"><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></td><td data-label="Role">RN</td><td data-label="Client">Arthur B.</td><td data-label="Time window">2 PM – 8 PM</td><td data-label="Clock-in status"><span class="chip amber">Not yet</span></td><td data-label="Hours">6</td></tr></tbody></table><div class="strip"><span>Pay: CNA $17/hr · LVN $30/hr · RN $48/hr</span><strong>Today’s total: 26 hours (Example) · Scheduled</strong></div></section><section id="notes"><div class="heading"><div><h2>Latest staff notes <small>(Example)</small></h2></div><div class="actions"><button type="button" disabled>Add a note</button></div></div><article><div class="line"><strong><span class="person"><i aria-hidden="true">MR</i>Maya R.</span> <span class="muted">for</span> Ruth H.</strong><time>Dec 22, 2026 · 9:18 PM</time></div><p>Ruth finished breakfast and took a short walk on the porch.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">JW</i>Jade W.</span> <span class="muted">for</span> Evelyn P.</strong><span class="chip amber">Needs review</span><time>Dec 22, 2026 · 8:46 PM</time></div><p>Evelyn asked to move tomorrow’s visit to the afternoon. Please confirm the change with her daughter.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">ES</i>Elena S.</span> <span class="muted">for</span> Leon D.</strong><time>Dec 22, 2026 · 7:42 PM</time></div><p>Leon listened to his favorite music after dinner and settled into his evening routine.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">NT</i>Noah T.</span> <span class="muted">for</span> Arthur B.</strong><time>Dec 22, 2026 · 4:15 PM</time></div><p>Arthur walked to the kitchen with his walker. His son was home for the handoff.</p></article></section><section id="updates"><div class="heading"><div><h2>Weekly family updates <small>(Example)</small></h2><p>Sent every week to the family contact for each client.</p></div><div class="actions"><button type="button" disabled>Send weekly update</button></div></div><table><thead><tr><th scope="col">Client</th><th scope="col">Family contact</th><th scope="col">Last update sent</th><th scope="col">Status</th><th scope="col">Preview</th></tr></thead><tbody><tr><td data-label="Client">Ruth H.</td><td data-label="Family contact">Daughter — example contact</td><td data-label="Last update sent">Dec 16, 2026</td><td data-label="Status"><span class="chip amber">Due</span></td><td data-label="Preview">This week: 3 visits, 12 hours, notes summary</td></tr><tr><td data-label="Client">Evelyn P.</td><td data-label="Family contact">Son — example contact</td><td data-label="Last update sent">Dec 17, 2026</td><td data-label="Status"><span class="chip amber">Due</span></td><td data-label="Preview">This week: 3 visits, 18 hours, notes summary</td></tr><tr><td data-label="Client">Leon D.</td><td data-label="Family contact">Spouse — example contact</td><td data-label="Last update sent">Dec 18, 2026</td><td data-label="Status"><span class="chip amber">Due</span></td><td data-label="Preview">This week: 3 visits, 24 hours, notes summary</td></tr><tr><td data-label="Client">Arthur B.</td><td data-label="Family contact">Son — example contact</td><td data-label="Last update sent">Dec 22, 2026</td><td data-label="Status"><span class="chip green">Sent</span></td><td data-label="Preview">This week: 2 visits, 12 hours, notes summary</td></tr></tbody></table></section><section id="hiring"><div class="heading"><div><h2>Hiring <small>(Example)</small></h2><p>Showing 3 applicants from the 5 in progress.</p></div><div class="actions"><button type="button" disabled>Add applicant</button></div></div><div class="pipe"><div>Applied<strong>2</strong></div><div>Interview<strong>1</strong></div><div>Background check<strong>1</strong></div><div>Documents<strong>1</strong></div><div>Hired<strong>0</strong></div></div><table><thead><tr><th scope="col">Applicant</th><th scope="col">Current stage</th><th scope="col">Role applied for</th></tr></thead><tbody><tr><td data-label="Applicant"><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></td><td data-label="Current stage"><span class="chip neutral">Interview</span></td><td data-label="Role applied for">LVN</td></tr><tr><td data-label="Applicant"><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></td><td data-label="Current stage"><span class="chip neutral">Background check</span></td><td data-label="Role applied for">CNA</td></tr><tr><td data-label="Applicant"><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></td><td data-label="Current stage"><span class="chip neutral">Documents</span></td><td data-label="Role applied for">RN</td></tr></tbody></table></section><section id="checks"><div class="heading"><div><h2>Background checks <small>(Example)</small></h2><p>Texas home care requires criminal history + Employee Misconduct Registry + Nurse Aide Registry checks before hire.<br><span class="scope">Example screening workflow for unlicensed direct-care roles. Verify requirements by role under 26 TAC § 558.247.</span></p></div><div class="actions"><button type="button" disabled>Start background check</button></div></div><table><thead><tr><th scope="col">Staff / applicant</th><th scope="col">Criminal history</th><th scope="col">Employee Misconduct Registry</th><th scope="col">Nurse Aide Registry</th><th scope="col">Overall status</th><th scope="col">Result stored</th></tr></thead><tbody><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></td><td data-label="Criminal history"><span class="chip green">Cleared</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip green">Cleared</span></td><td data-label="Result stored">Oct 2, 2026</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></td><td data-label="Criminal history"><span class="chip green">Cleared</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip green">Cleared</span></td><td data-label="Result stored">Nov 4, 2026</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></td><td data-label="Criminal history"><span class="chip green">Cleared</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip green">Cleared</span></td><td data-label="Result stored">Sep 9, 2026</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></td><td data-label="Criminal history"><span class="chip green">Cleared</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip green">Cleared</span></td><td data-label="Result stored">Nov 12, 2026</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></td><td data-label="Criminal history"><span class="chip neutral">Not started</span></td><td data-label="Employee Misconduct Registry"><span class="chip neutral">Not started</span></td><td data-label="Nurse Aide Registry"><span class="chip neutral">Not started</span></td><td data-label="Overall status"><span class="chip red">Not started — cannot start visits until cleared</span></td><td data-label="Result stored">—</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></td><td data-label="Criminal history"><span class="chip amber">Pending</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip amber">In progress</span></td><td data-label="Result stored">—</td></tr><tr><td data-label="Staff / applicant"><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></td><td data-label="Criminal history"><span class="chip green">Cleared</span></td><td data-label="Employee Misconduct Registry"><span class="chip green">Cleared</span></td><td data-label="Nurse Aide Registry"><span class="chip green">Cleared</span></td><td data-label="Overall status"><span class="chip green">Cleared</span></td><td data-label="Result stored">Dec 21, 2026</td></tr></tbody></table></section><section id="documents"><div class="heading"><div><h2>Documents vault <small>(Example)</small></h2></div><div class="actions"><span class="chip amber">Expiring soon (30 days): 2</span><button type="button" disabled>Upload document</button></div></div><table><thead><tr><th scope="col">Staff / applicant</th><th scope="col">Document</th><th scope="col">Expiration date</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody><tr><td data-label="Staff / applicant">Maya R.</td><td data-label="Document">Government ID</td><td data-label="Expiration date">May 8, 2029</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Maya R.</td><td data-label="Document">CNA certificate</td><td data-label="Expiration date">Jan 15, 2027</td><td data-label="Status"><span class="chip amber">Expires in 23 days</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Maya R.</td><td data-label="Document">CPR card</td><td data-label="Expiration date">Mar 6, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Jade W.</td><td data-label="Document">Government ID</td><td data-label="Expiration date">Aug 21, 2028</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Jade W.</td><td data-label="Document">CNA certificate</td><td data-label="Expiration date">Sep 9, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Jade W.</td><td data-label="Document">CPR card</td><td data-label="Expiration date">Jan 20, 2027</td><td data-label="Status"><span class="chip amber">Expires in 28 days</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Elena S.</td><td data-label="Document">Government ID</td><td data-label="Expiration date">Apr 2, 2030</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Elena S.</td><td data-label="Document">LVN license</td><td data-label="Expiration date">Oct 31, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Elena S.</td><td data-label="Document">CPR card</td><td data-label="Expiration date">Jul 17, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Noah T.</td><td data-label="Document">Government ID</td><td data-label="Expiration date">Nov 1, 2029</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Noah T.</td><td data-label="Document">RN license</td><td data-label="Expiration date">Jun 30, 2028</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Noah T.</td><td data-label="Document">CPR card</td><td data-label="Expiration date">May 4, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Sara J.</td><td data-label="Document">Government ID</td><td data-label="Expiration date">Dec 10, 2026</td><td data-label="Status"><span class="chip red">Expired</span></td><td data-label="Action"><button type="button" disabled>Renew</button></td></tr><tr><td data-label="Staff / applicant">Sara J.</td><td data-label="Document">RN license</td><td data-label="Expiration date">Sep 30, 2027</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr><tr><td data-label="Staff / applicant">Sara J.</td><td data-label="Document">CPR card</td><td data-label="Expiration date">Mar 19, 2028</td><td data-label="Status"><span class="chip green">Current</span></td><td data-label="Action">—</td></tr></tbody></table></section></main></div><main id="shift" role="tabpanel" aria-labelledby="shiftTab" hidden>
+<section class="intro"><small>My shift (Example) · Wednesday, Dec 23, 2026</small><h1>Evelyn P.</h1><p>Jade W. · CNA · Personal care</p><p>9:00 AM – 1:00 PM · Houston, TX</p><p id="clock"></p></section>
+<section id="evv"><h2>Electronic Visit Verification (EVV) <small>(Example)</small></h2>
+<p>Clock-in works only when your phone's GPS shows you at the client's address.</p>
+<p class="muted">Demo only. Location is simulated for both clock-in and clock-out. No GPS data is collected.</p>
+<label class="switch" for="location">Demo: simulate location<input id="location" type="checkbox" role="switch" checked></label>
+<strong id="where">At client's home</strong>
+<p id="message" role="status" class="green">You are at the client's home — clock in</p>
+<button id="punch" type="button">Clock in</button>
+<div class="strip"><span>Scheduled end <strong>1:00 PM</strong></span><strong id="worked">0h 00m worked</strong></div>
+<p>Working time stops automatically at the scheduled end — hours never run past the schedule.</p>
+<div class="demo"><button id="sample" type="button">View sample mid-shift</button><button id="jump" type="button">Demo: jump to 1 PM</button><button id="restart" type="button" hidden>Restart demo</button></div>
+<p class="muted">Example shift only. The demo clock advances in real time. Reloading or restarting clears entries. Do not enter real information.</p></section>
+<section><h2>My task list <small>(Example)</small></h2><div id="tasks"><label class="task"><input type="checkbox" value="Medication reminder">Medication reminder<span></span></label><label class="task"><input type="checkbox" value="Breakfast">Breakfast<span></span></label><label class="task"><input type="checkbox" value="Walk">Walk<span></span></label><label class="task"><input type="checkbox" value="Bathing help">Bathing help<span></span></label><label class="task"><input type="checkbox" value="Lunch">Lunch<span></span></label></div><div class="muted" id="progress" role="status"></div></section>
+<section><h2>Add a note <small>(Example)</small></h2><form id="entry"><label>Task<select id="task"><option>Medication reminder</option><option>Breakfast</option><option>Walk</option><option>Bathing help</option><option>Lunch</option><option>Arrival</option><option>Companionship</option><option>Other care</option><option>Handoff</option></select></label><label>Visit note<textarea id="memo" placeholder="What did you do or notice?" required rows="3" maxlength="1200"></textarea></label><button type="submit">Save note</button><div role="status" id="saved" class="muted"></div></form></section>
+<section><h2>Running visit log <small>(Example)</small></h2><div class="strip" id="count"></div><ol id="log" role="log" aria-label="Visit entries, oldest first"></ol></section>
+</main><footer class="wrap">Champions Home Care — Houston, TX · (346) 207-2323 · Office hours: 10 AM to 6 PM.</footer>
+<script>
+const search=document.querySelector('input'),rows=[...document.querySelectorAll('#clients tbody tr')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ let count=0;
+ for(const row of rows){row.hidden=!row.innerText.toLowerCase().includes(q)&&!Array.from(row.cells).map(c=>c.textContent).join(' ').toLowerCase().includes(q);if(!row.hidden)count++}
+ document.querySelector('#clients .heading p').textContent='Showing '+count+' of 6 active clients.';
+ document.querySelector('#empty').hidden=!!count;
+});
+const links=[...document.querySelectorAll('nav a')],bar=document.querySelector('header');
+function mark(){for(const link of links){if(link.hash===(location.hash||'#dashboard'))link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
+function fit(){document.documentElement.style.setProperty('--offset',(bar.offsetHeight+14)+'px')}
+fit();mark();addEventListener('hashchange',mark);addEventListener('resize',fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(bar);
+const by=id=>document.getElementById(id);
+const tabs=[by('officeTab'),by('shiftTab')];
+function view(index){
+ tabs.forEach((tab,i)=>{
+  tab.setAttribute('aria-selected',String(index===i));
+  tab.tabIndex=index===i?0:-1;
+  by(tab.getAttribute('aria-controls')).hidden=index!==i;
+ });
+ window.scrollTo(0,0);
+}
+tabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>view(i));
+ tab.addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   e.preventDefault();
+   const next=e.key==='Home'?0:e.key==='End'?1:1-i;
+   view(next);tabs[next].focus();
+  }
+ });
+});
+let started=Date.now(),base=540,arrival=null,finish=null,automatic=false;
+const end=780;
+function minute(){return Math.min(end,base+Math.max(0,Math.floor((Date.now()-started)/60000)))}
+function stamp(m){return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m>=720?' PM':' AM')}
+const checks=Array.from(document.querySelectorAll('#tasks input'));
+const entries=[];
+function update(){
+ by('progress').textContent=checks.filter(t=>t.checked).length+' of '+checks.length+' tasks done';
+ by('count').textContent=entries.filter(e=>e.type==='Note').length+(entries.filter(e=>e.type==='Note').length===1?' note · ':' notes · ')+entries.length+' log entries this shift';
+}
+function append(m,task,text,type){
+ const time=stamp(m);
+ const entry={client:'Evelyn P.',shift:'Dec 23, 2026 · 9 AM – 1 PM',caregiver:'Jade W.',task,time,type,text};
+ entries.push(entry);
+ const row=document.createElement('li');
+ function put(tag,value){const el=document.createElement(tag);el.textContent=value;row.appendChild(el)}
+ put('time',time+' · '+entry.client+' · '+task);
+ put('p',text);
+ put('div',entry.shift+' · '+type+' (Example)');
+ row.lastChild.className='muted';
+ by('log').appendChild(row);
+ update();
+}
+function paint(t,m,done){
+ t.checked=done;t.nextElementSibling.textContent=done?'Done · '+stamp(m):'';
+}
+const locationSwitch=by('location'),punch=by('punch');
+function tick(now=minute()){
+ const atHome=locationSwitch.checked;
+ if(now>=end && arrival!==null && finish===null){
+  finish=end;automatic=true;
+  append(end,'Automatic cut-off','Scheduled end reached. Working time stopped.','Shift');
+ }
+ const closed=finish!==null||now>=end,active=arrival!==null&&!closed;
+ const action=active?'Clock out':'Clock in';
+ const elapsed=arrival===null?0:Math.max(0,Math.min(end,finish??now)-arrival);
+ const duration=Math.floor(elapsed/60)+'h '+String(elapsed%60).padStart(2,'0')+'m worked';
+ by('clock').textContent='Example shift time · '+stamp(now);
+ by('where').textContent=atHome?"At client's home":"Away from location";
+ by('message').className=closed?'neutral':atHome?'green':'amber';
+ by('message').textContent=closed?(automatic?'Working time stopped automatically at 1:00 PM.':finish!==null?'Clocked out at '+stamp(finish)+' — verified at location.':'Shift ended without clock-in.'):atHome?"You are at the client's home — "+action.toLowerCase():'You are not at the location yet';
+ punch.textContent=closed?'Shift ended':action;
+ punch.disabled=closed||!atHome;
+ by('worked').textContent=duration;
+ by('officeState').textContent=automatic?'Auto cut-off at 1:00 PM':finish!==null?'Clocked out '+stamp(finish):active?'Clocked in '+stamp(arrival):closed?'No clock-in':'Scheduled';
+ by('officeState').className=active?'chip green':'chip neutral';
+ by('verified').hidden=arrival===null;
+ by('officeTime').textContent=arrival===null?'':(closed?'In '+stamp(arrival)+' · ':'')+duration;
+ by('restart').hidden=!closed;
+ by('jump').hidden=closed;
+ by('sample').hidden=closed||active||!atHome||now>620;
+ locationSwitch.disabled=closed;
+ document.querySelectorAll('#tasks input,#entry button,#entry textarea,#entry select').forEach(el=>el.disabled=!active);
+ return active;
+}
+function startVisit(m){
+ if(!locationSwitch.checked||arrival!==null||m>=end)return;
+ arrival=m;append(m,'Arrival','Arrived and clocked in. Verified — at location.','Shift');
+}
+punch.addEventListener('click',()=>{
+ const m=minute();tick(m);
+ if(!locationSwitch.checked||finish!==null||m>=end)return;
+ if(arrival===null) startVisit(m);
+ else{finish=m;append(m,'Departure','Clocked out. Verified — at location.','Shift')}
+ tick(m);
+});
+locationSwitch.addEventListener('change',()=>tick());
+by('sample').addEventListener('click',()=>{
+ if(!locationSwitch.checked||arrival!==null||minute()>620)return;
+ startVisit(540);
+ for(const [i,m,text] of [[1,548,'Ate toast and fruit at breakfast.'],[0,560,'Gave the scheduled medication reminder.'],[2,605,'Walked to the mailbox with her walker.']]){
+  paint(checks[i],m,true);append(m,checks[i].value,text,'Task');
+ }
+ append(612,'Walk','Returned to the living room for a rest.','Note');
+ append(616,'Other care','Evelyn asked for help setting out clothes.','Note');
+ base=620;started=Date.now();tick();
+});
+by('jump').addEventListener('click',()=>{base=end;tick()});
+by('restart').addEventListener('click',()=>window.location.reload());
+update();tick();setInterval(()=>tick(),1000);
+document.addEventListener('visibilitychange',()=>tick());
+window.addEventListener('pageshow',()=>tick());
+checks.forEach(t=>t.addEventListener('change',()=>{
+ const m=minute();if(!tick(m)){t.checked=!t.checked;return}
+ paint(t,m,t.checked);
+ append(m,t.value,t.checked?'Task completed.':'Task reopened. Previous entry retained.','Task');
+ by('task').value=t.value;
+ by('saved').textContent=t.value+' logged at '+stamp(m)+'.';
+}));
+by('task').value='Other care';
+by('entry').addEventListener('submit',e=>{
+ e.preventDefault();
+ const text=by('memo').value.trim();
+ const m=minute();if(!tick(m))return;
+ if(!text){by('saved').textContent='Enter a note before saving.';by('memo').focus();return}
+ const task=by('task').value;
+ append(m,task,text,'Note');
+ by('memo').value='';
+ by('saved').textContent='Note saved for Evelyn P. · '+task+' · '+stamp(m);
+});
+</script></body></html>
