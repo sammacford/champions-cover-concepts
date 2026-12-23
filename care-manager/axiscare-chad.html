@@ -204,10 +204,78 @@ details p{margin-top:8px}
 nav a{min-height:38px}
 }
 @media(max-width:420px){.issue{display:block}.issue a{display:inline-block;padding-bottom:2px}.tiles span{font-size:12px}.top .date{display:block}.top .date br{display:block}}
+
+#doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(92%,990px);gap:20px;min-height:100vh;min-height:100svh;align-content:center;margin:auto;padding:24px 0}
+#doors button{display:flex;align-items:flex-start;flex-direction:column;text-align:left;background:white;color:var(--g);padding:clamp(20px,2.7vw,34px);gap:27px;border:1px solid #d4e1d9;border-radius:21px;box-shadow:0 6px 22px #173f2c0a;line-height:1.45}
+#doors button:hover,#doors button:focus-visible{border-color:var(--g);box-shadow:0 9px 28px #173f2c19}
+#doors svg{width:58px;height:58px;padding:13px;border-radius:17px;background:var(--g);color:#f5d680}
+#doors strong{font-size:clamp(22px,2.4vw,29px);letter-spacing:-.7px;display:block;margin-bottom:5px}
+#doors span span{font-weight:450;font-size:15px;color:#52675c}
+.backrow{padding-bottom:10px;font-size:13px;color:var(--g);font-weight:650}
+#inside:not([data-view="office"]) .privacy{display:none}
+.editor label{display:block;font-size:13px;font-weight:600;margin:12px 0}
+.editor input,.editor select,.editor textarea,.editor button{width:100%;display:block;font-size:16px;min-height:45px;margin-top:5px;max-width:100%}
+.editor input[type=date]{appearance:none}
+#created,.receipt{font-size:13px;color:var(--g);margin-top:9px}
+.receipt,.staffLine{padding:13px 0;border-top:1px solid var(--line)}
+#messages article p,.receipt p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#messages button{font-size:12px;min-height:38px}
+#messages time{display:block;margin-top:4px}
+.staffLine:first-child{margin-top:12px}
+.staffLine small{display:block;margin:5px 0}
+@media(max-width:760px){
+#doors{grid-template-columns:1fr;max-width:500px;gap:14px}
+#doors button{flex-direction:row;align-items:center;gap:16px;padding:20px 16px}
+#doors svg{width:48px;height:48px;padding:10px;border-radius:14px}
+#doors span span{font-size:14px}
+.backrow a{display:inline-block;padding:6px 0}
+}
+
+#gate{max-width:430px;width:92%;margin:0 auto;padding:6vh 0}
+#gate section{padding:clamp(18px,5vw,32px)}
+#gate h1{margin:16px 0}
+.demoBox{background:#fff5d9;padding:14px;border-radius:10px;color:#634600;line-height:1.7}
+#gate a{display:inline-block;padding:14px 0 0}
+#loginError{color:#922426;margin:10px 0;font-weight:600}
+#identity{font-size:12px}
+button:not(:disabled){cursor:pointer}
+button:not(:disabled):hover{filter:brightness(.94)}
+.issue.reviewed{background:#f3f5f4;border-color:#d1dad5;color:#61706a}
+.issue.reviewed strong{color:#52615a}
+.issue button,.record button{margin-top:8px}
+#stripe{padding:16px;background:#f5f3ff;border:1px solid #d4cdfa;border-radius:12px;margin:16px 0}
+#stripe button{background:#5042b7}
+#stripe .cancel,.cancel{color:var(--g);background:white;border:1px solid #b8c7bf}
+#stripe input{background:white;font-variant-numeric:tabular-nums}
+.feedback{display:block;color:#155237;background:#e3f4e9;padding:12px;border-radius:8px;margin:10px 0}
+.feedback:empty{display:none}
+#inside .demoEdit{margin:0 16px 16px;padding:15px;border-radius:10px;background:#f1f6f3}
+#inside .demoEdit button{margin-top:8px}
+#checkSelect{max-width:100%;width:100%;font-size:16px}
+#checks .actions{flex:1 1 265px}
+#messages .chip{margin-top:6px}
+#shift [disabled]{cursor:not-allowed}
+@media(max-width:730px){#inside:not([data-view="office"]) .top button{grid-area:auto}#inside:not([data-view="office"]) #identity{grid-column:1}#inside .actions{width:100%}}
 </style></head>
-<body><header><div class="top wrap"><div class="brand"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M9 14h6M12 11v6"/></svg></i>Champions Care Manager</div><span class="privacy">Private — office use only</span><div class="date">Wednesday, December 23, 2026<br>Houston, TX · <a href="tel:+13462072323">(346) 207-2323</a></div><strong>Sam Mac Ford — Owner</strong><button type="button" disabled>Sign out</button></div></header>
-<div class="notice"><div class="wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 19H2zM12 9v5M12 17v.2"/></svg><span>Concept — every client, caregiver, applicant, and note on this page is an EXAMPLE. Replace with real records before use.<br><span style="font-weight:450">Preview only. No authentication or storage. Do not enter real records.</span></span></div></div>
-<div class="tabs wrap" role="tablist" aria-label="Choose view"><button id="officeTab" role="tab" aria-selected="true" aria-controls="office">Office dashboard</button><button id="shiftTab" role="tab" aria-selected="false" aria-controls="shift" tabindex="-1">My shift — caregiver view</button><button id="familyTab" role="tab" aria-selected="false" aria-controls="family" tabindex="-1">Family view</button></div><div id="office" role="tabpanel" aria-labelledby="officeTab" class="layout wrap"><aside><nav aria-label="Office sections"><a href="#dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Dashboard</a><a href="#alerts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 19H2zM12 9v5M12 17v.2"/></svg>Alerts</a><a href="#visits"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Open visits</a><a href="#clients"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M16 4q7 4 0 8M18 15q4 1 4 6"/></svg>Clients</a><a href="#notes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Staff notes</a><a href="#hours"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg>Hours & payroll</a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Family updates</a><a href="#hiring"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>Hiring</a><a href="#checks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>Background checks</a><a href="#documents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2zM2 11h20"/></svg>Licenses & IDs</a></nav></aside><main><div id="dashboard"><div class="greet"><h1>Good morning, Sam.</h1><span>Today at a glance (Example)</span></div><div class="tiles"><a href="#clients"><span>Active clients</span><strong id="k0">6</strong></a><a href="#hours"><span>Caregivers on today</span><strong id="k1">4</strong></a><a href="#hours"><span>Hours today</span><strong id="k2">26</strong></a><a href="#visits"><span>Open visits</span><strong id="k3">4</strong></a><a href="#alerts"><span>Missed clock-ins</span><strong id="k4">1</strong></a><a href="#alerts"><span>EVV errors</span><strong id="k5">1</strong></a><a href="#documents"><span>Compliance expiring</span><strong id="k6">2</strong></a><a href="#hiring"><span>Applicants in pipeline</span><strong id="k7">5</strong></a></div><div class="quick">4 visits today · 1 note to review · 3 family updates due</div></div><section id="alerts"><div class="heading"><div><h2>Alerts first <small>(Example)</small></h2></div><div class="actions"></div></div><div class="alerts"><div class="issue urgent" id="issue0"><div><strong>Missed clock-in</strong><p>Jade W. has not clocked in for Evelyn P.’s 9 AM visit.</p></div><a href="#visits" aria-label="Review Missed clock-in">Review</a></div><div class="issue urgent" id="issue1"><div><strong>EVV error</strong><p>Dec 22 · Noah T. checked in at Arthur B.’s home. The clock-out location did not match.</p></div><a href="#hours" aria-label="Review EVV error">Review</a></div><div class="issue urgent" id="issue2"><div><strong>Document expired</strong><p>Sara J. · Government ID expired Dec 10, 2026.</p></div><a href="#documents" aria-label="Review Document expired">Review</a></div><div class="issue " id="issue3"><div><strong>Auto cut-off exception</strong><p>Dec 22 · Maya R. was still clocked in at the scheduled end. Time stopped at 5 PM. Confirm the handoff.</p></div><a href="#hours" aria-label="Review Auto cut-off exception">Review</a></div><div class="issue " id="issue4"><div><strong>Compliance expiring soon</strong><p>2 documents expire within 30 days. Check renewal dates.</p></div><a href="#documents" aria-label="Review Compliance expiring soon">Review</a></div><div class="issue" id="cutAlert" hidden><div><strong>Auto cut-off exception</strong><p>Jade W. · Time stopped at 1 PM while clocked in. Review the visit.</p></div><a href="#hours">Review</a></div></div></section><section id="visits"><div class="heading"><div><h2>Open visits <small>(Example)</small></h2><p>Today’s four scheduled visits · Houston time</p></div><div class="actions"></div></div><div class="cards"><div class="record" ><h3>Ruth H.</h3><dl><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Time window</dt><dd>9 AM – 5 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Clocked in</span></dd></div></dl></div><div class="record" ><h3>Evelyn P.</h3><dl><div><dt>Caregiver</dt><dd>Jade W.</dd></div><div><dt>Time window</dt><dd>9 AM – 1 PM</dd></div><div><dt>Status</dt><dd><span id="visitStatus" class="chip red">Missed</span></dd></div></dl></div><div class="record" ><h3>Leon D.</h3><dl><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Time window</dt><dd>Noon – 8 PM</dd></div><div><dt>Status</dt><dd><span  class="chip neutral">Scheduled</span></dd></div></dl></div><div class="record" ><h3>Arthur B.</h3><dl><div><dt>Caregiver</dt><dd>Noah T.</dd></div><div><dt>Time window</dt><dd>2 PM – 8 PM</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Not yet</span></dd></div></dl></div></div></section><section id="clients"><div class="heading"><div><h2>Clients <small>(Example)</small></h2><p>Showing 6 of 6 active clients.</p></div><div class="actions"><label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg><input type="search" autocomplete="off" placeholder="Search clients" aria-label="Search clients"></label><button type="button" disabled>Add client</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">RH</i>Ruth H.</span></h3><dl><div><dt>Neighborhood</dt><dd>The Heights</dd></div><div><dt>Service</dt><dd>Companion care</dd></div><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Hrs/week</dt><dd>12</dd></div><div><dt>Payer</dt><dd>Medicaid</dd></div><div><dt>Next visit</dt><dd>Dec 24, 9 AM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EP</i>Evelyn P.</span></h3><dl><div><dt>Neighborhood</dt><dd>Montrose</dd></div><div><dt>Service</dt><dd>Personal care</dd></div><div><dt>Caregiver</dt><dd>Jade W.</dd></div><div><dt>Hrs/week</dt><dd>18</dd></div><div><dt>Payer</dt><dd>Private pay</dd></div><div><dt>Next visit</dt><dd>Dec 24, 9 AM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">LD</i>Leon D.</span></h3><dl><div><dt>Neighborhood</dt><dd>Bellaire</dd></div><div><dt>Service</dt><dd>Alzheimer’s &amp; dementia care</dd></div><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Long-term care insurance</dd></div><div><dt>Next visit</dt><dd>Today, noon</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">AB</i>Arthur B.</span></h3><dl><div><dt>Neighborhood</dt><dd>Meyerland</dd></div><div><dt>Service</dt><dd>Respite care</dd></div><div><dt>Caregiver</dt><dd>Noah T.</dd></div><div><dt>Hrs/week</dt><dd>12</dd></div><div><dt>Payer</dt><dd>VA</dd></div><div><dt>Next visit</dt><dd>Today, 2 PM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3>June F.</h3><dl><div><dt>Neighborhood</dt><dd>Memorial</dd></div><div><dt>Service</dt><dd>Personal care</dd></div><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Medicaid</dd></div><div><dt>Next visit</dt><dd>Dec 24, 2 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3>Henry L.</h3><dl><div><dt>Neighborhood</dt><dd>Montrose</dd></div><div><dt>Service</dt><dd>Companion care</dd></div><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Private pay</dd></div><div><dt>Next visit</dt><dd>Dec 24, 2 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Active</span></dd></div></dl></div></div><p hidden id="empty">No matching clients.</p></section><section id="notes"><div class="heading"><div><h2>Staff notes by client <small>(Example)</small></h2></div><div class="actions"><button type="button" disabled>Add a note</button></div></div><div id="officeLog"></div><article><div class="line"><strong><span class="person"><i aria-hidden="true">MR</i>Maya R.</span> <span class="muted">for</span> Ruth H.</strong><time>Dec 22, 2026 · 9:18 PM</time></div><p>Ruth finished dinner and took a short walk on the porch.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">JW</i>Jade W.</span> <span class="muted">for</span> Evelyn P.</strong><span class="chip amber">Needs review</span><time>Dec 22, 2026 · 8:46 PM</time></div><p>Evelyn asked to move tomorrow’s visit to the afternoon. Please confirm the change with her daughter.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">ES</i>Elena S.</span> <span class="muted">for</span> Leon D.</strong><time>Dec 22, 2026 · 7:42 PM</time></div><p>Leon listened to his favorite music after dinner and settled into his evening routine.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">NT</i>Noah T.</span> <span class="muted">for</span> Arthur B.</strong><time>Dec 22, 2026 · 4:15 PM</time></div><p>Arthur walked to the kitchen with his walker. His son was home for the handoff.</p></article></section><section id="hours"><div class="heading"><div><h2>Hours + payroll <small>(Example)</small></h2><p>Today’s visits · Scheduled hours and EVV status</p></div><div class="actions"><button type="button" disabled>Approve hours</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Client</dt><dd>Ruth H.</dd></div><div><dt>Time window</dt><dd>9 AM – 5 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip green">Clocked in 9:02 AM</span><div><span class="chip green">Verified — at location</span></div></dd></div><div><dt>Hours</dt><dd>8</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Client</dt><dd>Evelyn P.</dd></div><div><dt>Time window</dt><dd>9 AM – 1 PM<br><small>Auto cut-off at 1:00 PM</small></dd></div><div><dt>Clock-in status</dt><dd><div id="officeState" class="chip neutral">Missed</div><div id="verified" class="chip green" hidden>Verified — at location</div><small id="officeTime"></small></dd></div><div><dt>Hours</dt><dd>4</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></h3><dl><div><dt>Role</dt><dd>LVN</dd></div><div><dt>Client</dt><dd>Leon D.</dd></div><div><dt>Time window</dt><dd>Noon – 8 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip neutral">Scheduled</span></dd></div><div><dt>Hours</dt><dd>8</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></h3><dl><div><dt>Role</dt><dd>RN</dd></div><div><dt>Client</dt><dd>Arthur B.</dd></div><div><dt>Time window</dt><dd>2 PM – 8 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip amber">Not yet</span></dd></div><div><dt>Hours</dt><dd>6</dd></div></dl></div></div><div class="strip"><span>Pay: CNA $17/hr · LVN $30/hr · RN $48/hr</span><strong>26 hours scheduled today</strong></div><details><summary>Review visit exceptions · Dec 22</summary><p>Noah T. · Compare the clock-out location with the visit record before approval.</p><p>Maya R. · Check the last note and confirm the end time before approval.</p></details><h3 class="sub">Weekly payroll · Dec 21–27 (Example)</h3><div class="cards"><div class="record" ><h3>Maya R.</h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Weekly hours</dt><dd>32</dd></div><div><dt>Staff pay</dt><dd>$17/hr</dd></div><div><dt>Computed pay</dt><dd>$544.00</dd></div><div><dt>Status</dt><dd><span  class="chip green">Approved</span></dd></div></dl></div><div class="record" ><h3>Jade W.</h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Weekly hours</dt><dd>28</dd></div><div><dt>Staff pay</dt><dd>$17/hr</dd></div><div><dt>Computed pay</dt><dd>$476.00</dd></div><div><dt>Status</dt><dd><span  class="chip green">Verified</span></dd></div></dl></div><div class="record" ><h3>Elena S.</h3><dl><div><dt>Role</dt><dd>LVN</dd></div><div><dt>Weekly hours</dt><dd>30</dd></div><div><dt>Staff pay</dt><dd>$30/hr</dd></div><div><dt>Computed pay</dt><dd>$900.00</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Pending</span></dd></div></dl></div><div class="record" ><h3>Noah T.</h3><dl><div><dt>Role</dt><dd>RN</dd></div><div><dt>Weekly hours</dt><dd>24</dd></div><div><dt>Staff pay</dt><dd>$48/hr</dd></div><div><dt>Computed pay</dt><dd>$1,152.00</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Pending</span></dd></div></dl></div></div><div class="strip"><strong>Week total · 114 hours · $3,072.00</strong><button type="button" disabled>Export for payroll</button></div><h3 class="sub">Multi-payer breakdown (Example)</h3><div class="cards"><div class="record" ><h3>Medicaid</h3><dl><div><dt>Clients</dt><dd>2</dd></div><div><dt>Weekly hours</dt><dd>36</dd></div></dl></div><div class="record" ><h3>VA</h3><dl><div><dt>Clients</dt><dd>1</dd></div><div><dt>Weekly hours</dt><dd>12</dd></div></dl></div><div class="record" ><h3>Long-term care insurance</h3><dl><div><dt>Clients</dt><dd>1</dd></div><div><dt>Weekly hours</dt><dd>24</dd></div></dl></div><div class="record" ><h3>Private pay</h3><dl><div><dt>Clients</dt><dd>2</dd></div><div><dt>Weekly hours</dt><dd>42</dd></div></dl></div></div></section><section id="updates"><div class="heading"><div><h2>Weekly family update by email <small>(Example)</small></h2><p>Sent every week to the family contact for each client.</p></div><div class="actions"><button type="button" disabled>Send weekly update</button></div></div><div class="cards"><div class="record" ><h3>Ruth H.</h3><dl><div><dt>Family contact</dt><dd>Daughter — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 16, 2026</dd></div><div><dt>Status</dt><dd><span class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 12 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Evelyn P.</h3><dl><div><dt>Family contact</dt><dd>Son — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 22, 2026</dd></div><div><dt>Status</dt><dd><span  class="chip green">Sent</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 18 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Leon D.</h3><dl><div><dt>Family contact</dt><dd>Spouse — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 18, 2026</dd></div><div><dt>Status</dt><dd><span class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 24 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Arthur B.</h3><dl><div><dt>Family contact</dt><dd>Son — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 16, 2026</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 2 visits, 12 hours, notes summary</dd></div></dl></div></div></section><section id="hiring"><div class="heading"><div><h2>Hiring <small>(Example)</small></h2><p>5 applicants in progress</p></div><div class="actions"><button type="button" disabled>Add applicant</button></div></div><div class="pipe"><div>Applied<strong>2</strong></div><div>Interview<strong>1</strong></div><div>Background check<strong>1</strong></div><div>Documents<strong>1</strong></div><div>Hired<strong>0</strong></div></div><div class="cards"><div class="record" ><h3>Owen V.</h3><dl><div><dt>Current stage</dt><dd><span  class="chip neutral">Applied</span></dd></div><div><dt>Role applied for</dt><dd>LVN</dd></div></dl></div><div class="record" ><h3>Rosa C.</h3><dl><div><dt>Current stage</dt><dd><span  class="chip neutral">Applied</span></dd></div><div><dt>Role applied for</dt><dd>CNA</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Interview</span></dd></div><div><dt>Role applied for</dt><dd>LVN</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Background check</span></dd></div><div><dt>Role applied for</dt><dd>CNA</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Documents</span></dd></div><div><dt>Role applied for</dt><dd>RN</dd></div></dl></div></div></section><section id="checks"><div class="heading"><div><h2>Texas background checks <small>(Example)</small></h2><p>Texas home care requires criminal history + Employee Misconduct Registry + Nurse Aide Registry checks before hire. Verify requirements by role.<br>Example workflow for unlicensed direct-care roles · 26 TAC § 558.247.</p></div><div class="actions"><button type="button" disabled>Start background check</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Oct 2, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Nov 4, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Sep 9, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Nov 12, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span class="chip red">Not started — cannot start visits until cleared</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip amber">Pending</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip amber">In progress</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Dec 21, 2026</dd></div></dl></div><div class="record" ><h3>Owen V.</h3><dl><div><dt>Criminal history</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3>Rosa C.</h3><dl><div><dt>Criminal history</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div></div></section><section id="documents"><div class="heading"><div><h2>Licenses &amp; IDs vault <small>(Example)</small></h2></div><div class="actions"><span  class="chip amber">Expiring soon (30 days): 2</span><button type="button" disabled>Upload document</button></div></div><div class="cards"><div class="record" ><h3>Maya R.</h3><dl><div><dt>Government ID</dt><dd>May 8, 2029<br><span class="chip green">Current</span></dd></div><div><dt>CNA certificate</dt><dd>Jan 15, 2027<br><span class="chip amber">Expires in 23 days</span></dd></div><div><dt>CPR card</dt><dd>Mar 6, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Jade W.</h3><dl><div><dt>Government ID</dt><dd>Aug 21, 2028<br><span class="chip green">Current</span></dd></div><div><dt>CNA certificate</dt><dd>Sep 9, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Jan 20, 2027<br><span class="chip amber">Expires in 28 days</span></dd></div></dl></div><div class="record" ><h3>Elena S.</h3><dl><div><dt>Government ID</dt><dd>Apr 2, 2030<br><span class="chip green">Current</span></dd></div><div><dt>LVN license</dt><dd>Oct 31, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Jul 17, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Noah T.</h3><dl><div><dt>Government ID</dt><dd>Nov 1, 2029<br><span class="chip green">Current</span></dd></div><div><dt>RN license</dt><dd>Jun 30, 2028<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>May 4, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Sara J.</h3><dl><div><dt>Government ID</dt><dd>Dec 10, 2026<br><span class="chip red">Expired</span> <button type="button" disabled>Renew</button></dd></div><div><dt>RN license</dt><dd>Sep 30, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Mar 19, 2028<br><span class="chip green">Current</span></dd></div></dl></div></div></section></main></div><main id="shift" role="tabpanel" aria-labelledby="shiftTab" hidden>
+<body><main id="doors"><button id="open-family" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M12 18l-3-3c-2-3 2-4 3-2 1-2 5-1 3 2Z"/></svg><span><strong>Patient</strong><span>Families — your person's notes and weekly pay</span></span></button><button id="open-shift" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span><strong>Caregiver</strong><span>Staff — sign in, clock in, your hours</span></span></button><button id="open-office" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V3h12v18M16 10h5v11H2M8 7h1m3 0h1M8 11h1m3 0h1M9 21v-5h3v5"/></svg><span><strong>Office</strong><span>Office — everything, staff setup, family notes</span></span></button></main><main id="gate" hidden><section><div class="brand">Champions Care Manager</div><h1 id="gateTitle"></h1>
+<p class="demoBox">Demo only · Use these example credentials<br>Email: <strong id="demoEmail"></strong><br>Password: <strong>demo1234</strong></p>
+<div id="login" class="editor" role="form" aria-labelledby="gateTitle">
+<label>Email<input type="email" id="email" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label>Password<input type="password" id="password" required autocomplete="off"></label>
+<p id="loginError" role="alert" hidden>Email or password doesn't match the example on this card. Try again.</p>
+<button type="button" id="signIn">Sign in</button></div>
+<a href="#doors" id="cancelLogin">Back to the three doors</a></section></main><div id="inside" hidden inert><header><div class="top wrap"><div class="brand"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M9 14h6M12 11v6"/></svg></i>Champions Care Manager</div><span class="privacy">Private — office use only</span><div class="date">Wednesday, December 23, 2026<br>Houston, TX · <a href="tel:+13462072323">(346) 207-2323</a></div><strong id="identity"></strong><button type="button" id="logout">Sign out</button></div><div class="wrap backrow"><a id="back" href="#doors">Back to the three doors</a></div></header>
+<div class="notice"><div class="wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 19H2zM12 9v5M12 17v.2"/></svg><span>Concept — every client, caregiver, applicant, and note on this page is an EXAMPLE. Replace with real records before use.<br><span style="font-weight:450">Demo sign-in only. No secure authentication or permanent storage. Do not enter real records.</span></span></div></div>
+<div id="office" hidden class="layout wrap"><aside><nav aria-label="Office sections"><a href="#dashboard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Dashboard</a><a href="#alerts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 19H2zM12 9v5M12 17v.2"/></svg>Alerts</a><a href="#visits"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Open visits</a><a href="#clients"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M16 4q7 4 0 8M18 15q4 1 4 6"/></svg>Clients</a><a href="#notes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Staff notes</a><a href="#hours"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M12 6v6l4 2"/></svg>Hours & payroll</a><a href="#updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Family updates</a><a href="#inbox"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/></svg>Notes from families</a><a href="#staff"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M19 6v7m-3-3.5h6"/></svg>Build staff</a><a href="#hiring"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg>Hiring</a><a href="#checks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>Background checks</a><a href="#documents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2zM2 11h20"/></svg>Licenses & IDs</a></nav></aside><main><div id="dashboard"><div class="greet"><h1>Good morning, Sam.</h1><span>Today at a glance (Example)</span></div><div class="tiles"><a href="#clients"><span>Active clients</span><strong id="k0">6</strong></a><a href="#hours"><span>Caregivers on today</span><strong id="k1">4</strong></a><a href="#hours"><span>Hours today</span><strong id="k2">26</strong></a><a href="#visits"><span>Open visits</span><strong id="k3">4</strong></a><a href="#alerts"><span>Missed clock-ins</span><strong id="k4">1</strong></a><a href="#alerts"><span>EVV errors</span><strong id="k5">1</strong></a><a href="#documents"><span>Compliance expiring</span><strong id="k6">2</strong></a><a href="#inbox"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/></svg>Notes from families</a><a href="#staff"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a4 4 0 1 0 .01 0M2 21v-2a7 6 0 0 1 14 0v2M19 6v7m-3-3.5h6"/></svg>Build staff</a><a href="#hiring"><span>Applicants in pipeline</span><strong id="k7">5</strong></a></div><div id="quick" class="quick">4 visits today · 1 note to review · 3 family updates due</div></div><section id="alerts"><div class="heading"><div><h2>Alerts first <small>(Example)</small></h2></div><div class="actions"></div></div><div class="alerts"><div class="issue urgent" id="issue0"><div><strong>Missed clock-in</strong><p>Jade W. has not clocked in for Evelyn P.’s 9 AM visit.</p></div><button type="button" class="review">Review</button></div><div class="issue urgent" id="issue1"><div><strong>EVV error</strong><p>Dec 22 · Noah T. checked in at Arthur B.’s home. The clock-out location did not match.</p></div><button type="button" class="review">Review</button></div><div class="issue urgent" id="issue2"><div><strong>Document expired</strong><p>Sara J. · Government ID expired Dec 10, 2026.</p></div><button type="button" class="review">Review</button></div><div class="issue " id="issue3"><div><strong>Auto cut-off exception</strong><p>Dec 22 · Maya R. was still clocked in at the scheduled end. Time stopped at 5 PM. Confirm the handoff.</p></div><button type="button" class="review">Review</button></div><div class="issue " id="issue4"><div><strong>Compliance expiring soon</strong><p>2 documents expire within 30 days. Check renewal dates.</p></div><button type="button" class="review">Review</button></div><div class="issue" id="cutAlert" hidden><div><strong>Auto cut-off exception</strong><p>Jade W. · Time stopped at 1 PM while clocked in. Review the visit.</p></div><button type="button" class="review">Review</button></div></div></section><section id="visits"><div class="heading"><div><h2>Open visits <small>(Example)</small></h2><p>Today’s four scheduled visits · Houston time</p></div><div class="actions"></div></div><div class="cards"><div class="record" ><h3>Ruth H.</h3><dl><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Time window</dt><dd>9 AM – 5 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Clocked in</span></dd></div></dl></div><div class="record" ><h3>Evelyn P.</h3><dl><div><dt>Caregiver</dt><dd>Jade W.</dd></div><div><dt>Time window</dt><dd>9 AM – 1 PM</dd></div><div><dt>Status</dt><dd><span id="visitStatus" class="chip red">Missed</span></dd></div></dl></div><div class="record" ><h3>Leon D.</h3><dl><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Time window</dt><dd>Noon – 8 PM</dd></div><div><dt>Status</dt><dd><span  class="chip neutral">Scheduled</span></dd></div></dl></div><div class="record" ><h3>Arthur B.</h3><dl><div><dt>Caregiver</dt><dd>Noah T.</dd></div><div><dt>Time window</dt><dd>2 PM – 8 PM</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Not yet</span></dd></div></dl></div></div></section><section id="clients"><div class="heading"><div><h2>Clients <small>(Example)</small></h2><p>Showing 6 of 6 active clients.</p></div><div class="actions"><label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg><input type="search" autocomplete="off" placeholder="Search clients" aria-label="Search clients"></label><button type="button" id="addClient">Add client</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">RH</i>Ruth H.</span></h3><dl><div><dt>Neighborhood</dt><dd>The Heights</dd></div><div><dt>Service</dt><dd>Companion care</dd></div><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Hrs/week</dt><dd>12</dd></div><div><dt>Payer</dt><dd>Medicaid</dd></div><div><dt>Next visit</dt><dd>Dec 24, 9 AM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EP</i>Evelyn P.</span></h3><dl><div><dt>Neighborhood</dt><dd>Montrose</dd></div><div><dt>Service</dt><dd>Personal care</dd></div><div><dt>Caregiver</dt><dd>Jade W.</dd></div><div><dt>Hrs/week</dt><dd>18</dd></div><div><dt>Payer</dt><dd>Private pay</dd></div><div><dt>Next visit</dt><dd>Dec 24, 9 AM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">LD</i>Leon D.</span></h3><dl><div><dt>Neighborhood</dt><dd>Bellaire</dd></div><div><dt>Service</dt><dd>Alzheimer’s &amp; dementia care</dd></div><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Long-term care insurance</dd></div><div><dt>Next visit</dt><dd>Today, noon</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">AB</i>Arthur B.</span></h3><dl><div><dt>Neighborhood</dt><dd>Meyerland</dd></div><div><dt>Service</dt><dd>Respite care</dd></div><div><dt>Caregiver</dt><dd>Noah T.</dd></div><div><dt>Hrs/week</dt><dd>12</dd></div><div><dt>Payer</dt><dd>VA</dd></div><div><dt>Next visit</dt><dd>Today, 2 PM</dd></div><div><dt>Status</dt><dd><span class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3>June F.</h3><dl><div><dt>Neighborhood</dt><dd>Memorial</dd></div><div><dt>Service</dt><dd>Personal care</dd></div><div><dt>Caregiver</dt><dd>Elena S.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Medicaid</dd></div><div><dt>Next visit</dt><dd>Dec 24, 2 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Active</span></dd></div></dl></div><div class="record" ><h3>Henry L.</h3><dl><div><dt>Neighborhood</dt><dd>Montrose</dd></div><div><dt>Service</dt><dd>Companion care</dd></div><div><dt>Caregiver</dt><dd>Maya R.</dd></div><div><dt>Hrs/week</dt><dd>24</dd></div><div><dt>Payer</dt><dd>Private pay</dd></div><div><dt>Next visit</dt><dd>Dec 24, 2 PM</dd></div><div><dt>Status</dt><dd><span  class="chip green">Active</span></dd></div></dl></div></div><p hidden id="empty">No matching clients.</p></section><section id="notes"><div class="heading"><div><h2>Staff notes by client <small>(Example)</small></h2></div><div class="actions"><button type="button" id="addNote">Add a note</button></div></div><div id="officeLog"></div><article><div class="line"><strong><span class="person"><i aria-hidden="true">MR</i>Maya R.</span> <span class="muted">for</span> Ruth H.</strong><time>Dec 22, 2026 · 9:18 PM</time></div><p>Ruth finished dinner and took a short walk on the porch.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">JW</i>Jade W.</span> <span class="muted">for</span> Evelyn P.</strong><span class="chip amber">Needs review</span><time>Dec 22, 2026 · 8:46 PM</time></div><p>Evelyn asked to move tomorrow’s visit to the afternoon. Please confirm the change with her daughter.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">ES</i>Elena S.</span> <span class="muted">for</span> Leon D.</strong><time>Dec 22, 2026 · 7:42 PM</time></div><p>Leon listened to his favorite music after dinner and settled into his evening routine.</p></article><article><div class="line"><strong><span class="person"><i aria-hidden="true">NT</i>Noah T.</span> <span class="muted">for</span> Arthur B.</strong><time>Dec 22, 2026 · 4:15 PM</time></div><p>Arthur walked to the kitchen with his walker. His son was home for the handoff.</p></article></section><section id="hours"><div class="heading"><div><h2>Hours + payroll <small>(Example)</small></h2><p>Today’s visits · Scheduled hours and EVV status</p></div><div class="actions"><button type="button" id="approve">Approve hours</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Client</dt><dd>Ruth H.</dd></div><div><dt>Time window</dt><dd>9 AM – 5 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip green">Clocked in 9:02 AM</span><div><span class="chip green">Verified — at location</span></div></dd></div><div><dt>Hours</dt><dd>8</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Client</dt><dd>Evelyn P.</dd></div><div><dt>Time window</dt><dd>9 AM – 1 PM<br><small>Auto cut-off at 1:00 PM</small></dd></div><div><dt>Clock-in status</dt><dd><div id="officeState" class="chip neutral">Missed</div><div id="verified" class="chip green" hidden>Verified — at location</div><small id="officeTime"></small></dd></div><div><dt>Hours</dt><dd>4</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></h3><dl><div><dt>Role</dt><dd>LVN</dd></div><div><dt>Client</dt><dd>Leon D.</dd></div><div><dt>Time window</dt><dd>Noon – 8 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip neutral">Scheduled</span></dd></div><div><dt>Hours</dt><dd>8</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></h3><dl><div><dt>Role</dt><dd>RN</dd></div><div><dt>Client</dt><dd>Arthur B.</dd></div><div><dt>Time window</dt><dd>2 PM – 8 PM</dd></div><div><dt>Clock-in status</dt><dd><span class="chip amber">Not yet</span></dd></div><div><dt>Hours</dt><dd>6</dd></div></dl></div></div><div class="strip"><span>Pay: CNA $17/hr · LVN $30/hr · RN $48/hr</span><strong>26 hours scheduled today</strong></div><details><summary>Review visit exceptions · Dec 22</summary><p>Noah T. · Compare the clock-out location with the visit record before approval.</p><p>Maya R. · Check the last note and confirm the end time before approval.</p></details><h3 class="sub">Weekly payroll · Dec 21–27 (Example)</h3><div class="cards"><div class="record" ><h3>Maya R.</h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Weekly hours</dt><dd>32</dd></div><div><dt>Staff pay</dt><dd>$17/hr</dd></div><div><dt>Computed pay</dt><dd>$544.00</dd></div><div><dt>Status</dt><dd><span  class="chip green">Approved</span></dd></div></dl></div><div class="record" ><h3>Jade W.</h3><dl><div><dt>Role</dt><dd>CNA</dd></div><div><dt>Weekly hours</dt><dd>28</dd></div><div><dt>Staff pay</dt><dd>$17/hr</dd></div><div><dt>Computed pay</dt><dd>$476.00</dd></div><div><dt>Status</dt><dd><span  class="chip green">Verified</span></dd></div></dl></div><div class="record" ><h3>Elena S.</h3><dl><div><dt>Role</dt><dd>LVN</dd></div><div><dt>Weekly hours</dt><dd>30</dd></div><div><dt>Staff pay</dt><dd>$30/hr</dd></div><div><dt>Computed pay</dt><dd>$900.00</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Pending</span></dd></div></dl></div><div class="record" ><h3>Noah T.</h3><dl><div><dt>Role</dt><dd>RN</dd></div><div><dt>Weekly hours</dt><dd>24</dd></div><div><dt>Staff pay</dt><dd>$48/hr</dd></div><div><dt>Computed pay</dt><dd>$1,152.00</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Pending</span></dd></div></dl></div></div><div class="strip"><strong>Week total · 114 hours · $3,072.00</strong><button type="button" id="exportPay">Export for payroll</button></div><h3 class="sub">Multi-payer breakdown (Example)</h3><div class="cards"><div class="record" ><h3>Medicaid</h3><dl><div><dt>Clients</dt><dd>2</dd></div><div><dt>Weekly hours</dt><dd>36</dd></div></dl></div><div class="record" ><h3>VA</h3><dl><div><dt>Clients</dt><dd>1</dd></div><div><dt>Weekly hours</dt><dd>12</dd></div></dl></div><div class="record" ><h3>Long-term care insurance</h3><dl><div><dt>Clients</dt><dd>1</dd></div><div><dt>Weekly hours</dt><dd>24</dd></div></dl></div><div class="record" ><h3>Private pay</h3><dl><div><dt>Clients</dt><dd>2</dd></div><div><dt>Weekly hours</dt><dd>42</dd></div></dl></div></div></section><section id="updates"><div class="heading"><div><h2>Weekly family update by email <small>(Example)</small></h2><p>Sent every week to the family contact for each client.</p></div><div class="actions"><button type="button" id="weekly">Send weekly update</button></div></div><div class="cards"><div class="record" ><h3>Ruth H.</h3><dl><div><dt>Family contact</dt><dd>Daughter — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 16, 2026</dd></div><div><dt>Status</dt><dd><span class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 12 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Evelyn P.</h3><dl><div><dt>Family contact</dt><dd>Son — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 22, 2026</dd></div><div><dt>Status</dt><dd><span  class="chip green">Sent</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 18 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Leon D.</h3><dl><div><dt>Family contact</dt><dd>Spouse — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 18, 2026</dd></div><div><dt>Status</dt><dd><span class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 3 visits, 24 hours, notes summary</dd></div></dl></div><div class="record" ><h3>Arthur B.</h3><dl><div><dt>Family contact</dt><dd>Son — example contact</dd></div><div><dt>Last update sent</dt><dd>Dec 16, 2026</dd></div><div><dt>Status</dt><dd><span  class="chip amber">Due</span></dd></div><div><dt>Preview</dt><dd>This week: 2 visits, 12 hours, notes summary</dd></div></dl></div></div></section><section id="inbox"><div class="heading"><h2>Notes from families <small>(Example)</small></h2></div><span id="unread" class="chip amber" style="margin:0 18px 14px" role="status"></span><div id="messages" aria-live="polite"></div></section>
+<section id="staff"><div class="heading"><h2>Build staff <small>(Example)</small></h2></div>
+<div class="cards"><form id="staffForm" class="record editor" autocomplete="off"><h3>Add staff <small>(Example)</small></h3>
+<label>Name<input id="staffName" required maxlength="70" placeholder="First name and last initial"></label>
+<label>Role<select id="staffRole" required><option value="">Choose a role</option><option>CNA</option><option>LVN</option><option>RN</option></select></label>
+<label>Phone<input id="staffPhone" type="tel" required placeholder="Example number" maxlength="24"></label>
+<label>Hire date<input id="staffDate" type="date" required></label>
+<button type="button" id="createStaff">Create staff record</button><div id="created" role="status"></div></form>
+<div class="record"><h3>Staff list <small>(Example)</small></h3><div id="staffList" aria-live="polite"></div></div></div></section>
+<section id="hiring"><div class="heading"><div><h2>Hiring <small>(Example)</small></h2><p>5 applicants in progress</p></div><div class="actions"><button type="button" id="addApplicant">Add applicant</button></div></div><div class="pipe"><div>Applied<strong>2</strong></div><div>Interview<strong>1</strong></div><div>Background check<strong>1</strong></div><div>Documents<strong>1</strong></div><div>Hired<strong>0</strong></div></div><div class="cards"><div class="record" ><h3>Owen V.</h3><dl><div><dt>Current stage</dt><dd><span  class="chip neutral">Applied</span></dd></div><div><dt>Role applied for</dt><dd>LVN</dd></div></dl></div><div class="record" ><h3>Rosa C.</h3><dl><div><dt>Current stage</dt><dd><span  class="chip neutral">Applied</span></dd></div><div><dt>Role applied for</dt><dd>CNA</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Interview</span></dd></div><div><dt>Role applied for</dt><dd>LVN</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Background check</span></dd></div><div><dt>Role applied for</dt><dd>CNA</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></h3><dl><div><dt>Current stage</dt><dd><span class="chip neutral">Documents</span></dd></div><div><dt>Role applied for</dt><dd>RN</dd></div></dl></div></div></section><section id="checks"><div class="heading"><div><h2>Texas background checks <small>(Example)</small></h2><p>Texas home care requires criminal history + Employee Misconduct Registry + Nurse Aide Registry checks before hire. Verify requirements by role.<br>Example workflow for unlicensed direct-care roles · 26 TAC § 558.247.</p></div><div class="actions"><select id="checkSelect" aria-label="Choose a person to screen"></select><button type="button" id="startCheck">Start background check</button></div></div><div class="cards"><div class="record" ><h3><span class="person"><i aria-hidden="true">MR</i>Maya R.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Oct 2, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">JW</i>Jade W.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Nov 4, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">ES</i>Elena S.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Sep 9, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NT</i>Noah T.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Nov 12, 2026</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">NG</i>Nina G.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span class="chip red">Not started — cannot start visits until cleared</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">EK</i>Eli K.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip amber">Pending</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip amber">In progress</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3><span class="person"><i aria-hidden="true">SJ</i>Sara J.</span></h3><dl><div><dt>Criminal history</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Overall status</dt><dd><span class="chip green">Cleared</span></dd></div><div><dt>Result stored</dt><dd>Dec 21, 2026</dd></div></dl></div><div class="record" ><h3>Owen V.</h3><dl><div><dt>Criminal history</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div><div class="record" ><h3>Rosa C.</h3><dl><div><dt>Criminal history</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Employee Misconduct Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Nurse Aide Registry</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Overall status</dt><dd><span  class="chip neutral">Not started</span></dd></div><div><dt>Result stored</dt><dd>—</dd></div></dl></div></div></section><section id="documents"><div class="heading"><div><h2>Licenses &amp; IDs vault <small>(Example)</small></h2></div><div class="actions"><span  class="chip amber">Expiring soon (30 days): 2</span><button type="button" id="uploadDoc">Upload document</button></div></div><div class="cards"><div class="record" ><h3>Maya R.</h3><dl><div><dt>Government ID</dt><dd>May 8, 2029<br><span class="chip green">Current</span></dd></div><div><dt>CNA certificate</dt><dd>Jan 15, 2027<br><span class="chip amber">Expires in 23 days</span></dd></div><div><dt>CPR card</dt><dd>Mar 6, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Jade W.</h3><dl><div><dt>Government ID</dt><dd>Aug 21, 2028<br><span class="chip green">Current</span></dd></div><div><dt>CNA certificate</dt><dd>Sep 9, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Jan 20, 2027<br><span class="chip amber">Expires in 28 days</span></dd></div></dl></div><div class="record" ><h3>Elena S.</h3><dl><div><dt>Government ID</dt><dd>Apr 2, 2030<br><span class="chip green">Current</span></dd></div><div><dt>LVN license</dt><dd>Oct 31, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Jul 17, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Noah T.</h3><dl><div><dt>Government ID</dt><dd>Nov 1, 2029<br><span class="chip green">Current</span></dd></div><div><dt>RN license</dt><dd>Jun 30, 2028<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>May 4, 2027<br><span class="chip green">Current</span></dd></div></dl></div><div class="record" ><h3>Sara J.</h3><dl><div><dt>Government ID</dt><dd>Dec 10, 2026<br><span class="chip red">Expired</span> <button type="button" id="renew">Renew</button></dd></div><div><dt>RN license</dt><dd>Sep 30, 2027<br><span class="chip green">Current</span></dd></div><div><dt>CPR card</dt><dd>Mar 19, 2028<br><span class="chip green">Current</span></dd></div></dl></div></div></section></main></div><main id="shift"  hidden>
 <section class="intro"><small>My shift (Example) · Wednesday, Dec 23, 2026</small><h1>Evelyn P.</h1><p>Jade W. · CNA · Personal care</p><p>9:00 AM – 1:00 PM · Houston, TX</p><p id="clock"></p></section>
 <section id="evv"><h2>Electronic Visit Verification (EVV) <small>(Example)</small></h2>
 <p>Clock-in works only when your phone's GPS shows you at the client's address.</p>
@@ -220,22 +288,29 @@ nav a{min-height:38px}
 <p>Working time stops automatically at the scheduled end — hours never run past the schedule.</p>
 <div class="demo"><button id="sample" type="button">View sample mid-shift</button><button id="jump" type="button">Demo: jump to 1 PM</button><button id="restart" type="button" hidden>Restart demo</button></div>
 <p class="muted">Example shift only. The demo clock advances in real time. Reloading or restarting clears entries. Do not enter real information.</p></section>
-<section id="connection"><h2>Offline capture <small>(Example)</small></h2><label class="switch" for="offline">Demo: go offline<input type="checkbox" role="switch" id="offline"></label><div class="strip" role="status"><strong id="network">Online</strong><span id="queued">0 queued</span></div><p class="muted">This preview holds entries in this tab only. Reconnect to show them in the other views. Reloading clears the queue.</p></section><section><h2>My task list <small>(Example)</small></h2><div id="tasks"><label class="task"><input type="checkbox" value="Medication reminder">Medication reminder<span></span></label><label class="task"><input type="checkbox" value="Breakfast">Breakfast<span></span></label><label class="task"><input type="checkbox" value="Walk">Walk<span></span></label><label class="task"><input type="checkbox" value="Bathing help">Bathing help<span></span></label><label class="task"><input type="checkbox" value="Lunch">Lunch<span></span></label></div><div class="muted" id="progress" role="status"></div></section>
-<section><h2>Add a note <small>(Example)</small></h2><form id="entry"><label>Task<select id="task"><option>Medication reminder</option><option>Breakfast</option><option>Walk</option><option>Bathing help</option><option>Lunch</option><option>Arrival</option><option>Companionship</option><option>Other care</option><option>Handoff</option></select></label><label>Visit note<textarea id="memo" placeholder="What did you do or notice?" required rows="3" maxlength="1200"></textarea></label><button type="submit">Save note</button><div role="status" id="saved" class="muted"></div></form></section>
+<section id="connection"><h2>Offline capture <small>(Example)</small></h2><label class="switch" for="offline">Demo: go offline<input type="checkbox" role="switch" id="offline"></label><div class="strip" role="status"><strong id="network">Online</strong><span id="queued">0 queued</span></div><p class="muted">This preview holds entries in this tab only. Reconnect to show them in the other views. Reloading clears the queue.</p></section><section><h2>My hours <small>(Example)</small></h2><strong>Jade W. · CNA</strong><dl><div><dt>This week</dt><dd>28 hours</dd></div><div><dt>This week's pay</dt><dd>$476.00<br><small>28 × $17/hr</small></dd></div><div><dt>Total for the year</dt><dd>1,240 hours<br><small>Year to date</small></dd></div></dl></section>
+<section><h2>My task list <small>(Example)</small></h2><p id="taskRule" class="muted"></p><div id="tasks"><label class="task"><input type="checkbox" value="Medication reminder">Medication reminder<span></span></label><label class="task"><input type="checkbox" value="Breakfast">Breakfast<span></span></label><label class="task"><input type="checkbox" value="Walk">Walk<span></span></label><label class="task"><input type="checkbox" value="Bathing help">Bathing help<span></span></label><label class="task"><input type="checkbox" value="Lunch">Lunch<span></span></label></div><div class="muted" id="progress" role="status"></div></section>
+<section><h2>Add a note <small>(Example)</small></h2><p id="entryRule" class="muted"></p><form id="entry"><label>Task<select id="task"><option>Medication reminder</option><option>Breakfast</option><option>Walk</option><option>Bathing help</option><option>Lunch</option><option>Arrival</option><option>Companionship</option><option>Other care</option><option>Handoff</option></select></label><label>Visit note<textarea id="memo" placeholder="What did you do or notice?" required rows="3" maxlength="1200"></textarea></label><button type="submit">Save note</button><div role="status" id="saved" class="muted"></div></form></section>
 <section><h2>Running visit log <small>(Example)</small></h2><div class="strip" id="count"></div><ol id="log" role="log" aria-label="Visit entries, oldest first"></ol></section>
-</main><main id="family" role="tabpanel" aria-labelledby="familyTab" hidden>
+</main><main id="family"  hidden>
 <div class="familyIntro"><h1>Family view — signed in as family of Evelyn P. (Example)</h1><p>You see only your loved one's notes.</p></div>
 <section><h2>Evelyn P. <small>(Example)</small></h2><dl><div><dt>Caregiver</dt><dd>Jade W.</dd></div><div><dt>Service</dt><dd>Personal care</dd></div><div><dt>Next visit</dt><dd>Dec 24 · 9:00 AM</dd></div></dl></section>
 <section><h2>Today’s notes <small>(Example)</small></h2><p class="muted">Wednesday, December 23, 2026 · Houston time</p><ol id="familyLog" aria-live="polite"><li><time>8:45 AM · Evelyn P. · Visit planning</time><p>Jade W. confirmed today's morning routine with Evelyn.</p></li></ol></section>
-<section><h2>This week <small>(Example)</small></h2><div class="strip"><strong>3 visits</strong><strong>18 verified hours</strong></div><p>Weekly update email — last sent Dec 22 · Next update Dec 29</p></section>
-<section class="payment"><h2>Weekly payment <small>(Example)</small></h2><p>This week: 18 verified hours</p><p><strong>Amount due: $612.00</strong> (Example total — your written quote sets the rate; the rate itself is not shown here)</p><button type="button" disabled>Pay this week's balance · Stripe</button><p>Last week — Paid (Example)</p></section></main><footer class="wrap">Champions Home Care — Houston, TX · (346) 207-2323 · Office hours: 10 AM to 6 PM.</footer>
+<section><h2>This week <small>(Example)</small></h2><div class="strip"><strong>3 visits</strong><strong>18 verified hours</strong></div><p id="emailHistory">Weekly update email — last sent Dec 22 · Next update Dec 29</p></section>
+<section><h2>Write a note to the office <small>(Example)</small></h2>
+<form id="familyForm" class="editor" autocomplete="off"><label>Message<textarea id="familyText" rows="4" maxlength="1500" required placeholder="Write an example note for the office"></textarea></label><button type="button" id="sendFamily">Send note to the office</button></form>
+<div id="sendState" class="feedback" role="status"></div><div id="sentNotes" role="status"></div></section>
+<section class="payment"><h2>Weekly payment <small>(Example)</small></h2><p>This week: 18 verified hours</p><p id="balance"><strong>Amount due: $612.00</strong> (Example total — your written quote sets the rate; the rate itself is not shown here)</p><button type="button" id="payOpen">Pay this week's balance · Stripe</button><div id="stripe" class="editor" hidden><strong>Stripe · DEMO</strong><p>No real payment. Sample card details only.</p>
+<label>Demo card<input readonly value="4242 4242 4242 4242"></label><label>Expires / CVC<input readonly value="12/30 · 123"></label>
+<button id="payConfirm" type="button">Pay $612.00</button><button type="button" class="cancel" id="payCancel">Cancel</button></div>
+<div class="feedback" id="paid" role="status"></div><p id="history" hidden>Dec 23 — Paid $612.00 (Demo)</p><p>Last week — Paid (Example)</p></section></main><footer class="wrap">Champions Home Care — Houston, TX · (346) 207-2323 · Office hours: 10 AM to 6 PM.</footer></div>
 <script>
-const search=document.querySelector('input'),rows=[...document.querySelectorAll('#clients .record')];
+const search=document.querySelector('#clients input'),rows=[...document.querySelectorAll('#clients .record')];
 search.addEventListener('input',()=>{
  const q=search.value.trim().toLowerCase();
  let count=0;
  for(const row of rows){row.hidden=!row.textContent.toLowerCase().includes(q);if(!row.hidden)count++}
- document.querySelector('#clients .heading p').textContent='Showing '+count+' of 6 active clients.';
+ document.querySelector('#clients .heading p').textContent='Showing '+count+' of '+rows.length+' active clients.';
  document.querySelector('#empty').hidden=!!count;
 });
 const links=[...document.querySelectorAll('nav a')],bar=document.querySelector('header');
@@ -244,24 +319,144 @@ function fit(){document.documentElement.style.setProperty('--offset',(bar.offset
 fit();mark();addEventListener('hashchange',mark);addEventListener('resize',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(bar);
 const by=id=>document.getElementById(id);
-const tabs=[by('officeTab'),by('shiftTab'),by('familyTab')];
-function view(index){
- tabs.forEach((tab,i)=>{
-  tab.setAttribute('aria-selected',String(index===i));
-  tab.tabIndex=index===i?0:-1;
-  by(tab.getAttribute('aria-controls')).hidden=index!==i;
- });
- window.scrollTo(0,0);
+const views=['family','shift','office'];
+const roles={
+ family:['Patient','family@example.com',"Evelyn P.’s family"],
+ shift:['Caregiver','jade@example.com','Jade W. · CNA'],
+ office:['Office','office@example.com','Sam Mac Ford — Owner']
+};
+let target=null,signed=null;
+function lock(){
+ signed=null;target=null;
+ by('inside').hidden=true;by('inside').inert=true;
+ views.forEach(v=>by(v).hidden=true);
+ by('identity').textContent='';
+ by('gate').hidden=true;by('loginError').hidden=true;
+ by('password').value='';by('email').value='';
+ by('stripe').hidden=true;
+ by('doors').hidden=false;window.scrollTo(0,0);
 }
-tabs.forEach((tab,i)=>{
- tab.addEventListener('click',()=>view(i));
- tab.addEventListener('keydown',e=>{
-  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-   e.preventDefault();
-   const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;
-   view(next);tabs[next].focus();
-  }
- });
+function leave(e){
+ e.preventDefault();
+ const last=signed||target;
+ lock();
+ if(last)by('open-'+last).focus({preventScroll:true});
+}
+views.forEach(key=>by('open-'+key).addEventListener('click',()=>{
+ lock();target=key;
+ by('gateTitle').textContent=roles[key][0]+' sign in';
+ by('demoEmail').textContent=roles[key][1];
+ by('doors').hidden=true;by('gate').hidden=false;
+ by('email').focus({preventScroll:true});
+}));
+for(const id of ['back','cancelLogin','logout'])by(id).addEventListener('click',leave);
+function checkCredentials(){
+ if(!target||signed)return;
+ const account=roles[target];
+ if(by('email').value.trim()!==account[1]||by('password').value!=='demo1234'){
+  by('loginError').hidden=false;
+  by('loginError').scrollIntoView({block:'nearest'});return;
+ }
+ signed=target;target=null;
+ by('email').value='';by('password').value='';by('loginError').hidden=true;
+ by('gate').hidden=true;
+ by('identity').textContent='Signed in as '+account[2];
+ by('inside').dataset.view=signed;
+ views.forEach(v=>by(v).hidden=v!==signed);
+ by('inside').inert=false;by('inside').hidden=false;
+ fit();mark();window.scrollTo(0,0);by('back').focus({preventScroll:true});
+}
+by('signIn').addEventListener('click',checkCredentials);
+by('login').addEventListener('keydown',event=>{
+ if(event.key==='Enter' && !event.isComposing && event.target.tagName==='INPUT'){
+  event.preventDefault();checkCredentials();
+ }
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)lock()});
+lock();
+function make(tag,text,cls){
+ const el=document.createElement(tag);el.textContent=text;
+ if(cls)el.className=cls;return el;
+}
+let unread=0;
+function countNotes(){
+ by('unread').textContent=unread+' unread';
+ by('unread').className='chip '+(unread?'amber':'green');
+}
+function message(author,body,when){
+ const row=make('article',''),read=make('button','Mark as read');read.type='button';
+ read.addEventListener('click',()=>{
+  read.replaceWith(make('span','Read','chip green'));unread--;countNotes();
+ },{once:true});
+ row.append(make('strong',author+' (Example)'),make('time',when),make('p',body),read);
+ by('messages').prepend(row);unread++;countNotes();
+}
+message('Son of Arthur B.','I will be there for the handoff this evening.','Dec 22, 2026 · 2:30 PM');
+message("Evelyn P.'s daughter","Please move tomorrow's visit to the afternoon.",'Dec 22, 2026 · 8:46 PM');
+function sendFamilyNote(e){
+ e.preventDefault();
+ if(signed!=='family')return;
+ const box=by('familyText'),body=box.value.trim();
+ if(!body){by('sendState').textContent='Write a note before sending.';box.focus();return}
+ const when='Dec 23, 2026 · '+stamp(minute())+' CT (Example)';
+ message("Evelyn P.'s daughter",body,when);
+ box.value='';
+ const receipt=make('div','','receipt');
+ receipt.append(make('strong','Sent to the office'),make('time',' · '+when),make('p',body));
+ by('sentNotes').prepend(receipt);
+ by('sendState').textContent='';
+ receipt.scrollIntoView({block:'nearest'});
+}
+by('sendFamily').addEventListener('click',sendFamilyNote);
+by('familyForm').addEventListener('submit',sendFamilyNote);
+function bind(id,fn){by(id).addEventListener('click',fn)}
+bind('payOpen',()=>{by('stripe').hidden=false;by('payConfirm').focus()});
+bind('payCancel',()=>{by('stripe').hidden=true;by('payOpen').focus()});
+bind('payConfirm',()=>{
+ if(signed!=='family'||by('stripe').hidden)return;
+ by('stripe').hidden=true;by('payOpen').hidden=true;
+ by('balance').textContent='Amount due: $0.00';
+ by('paid').textContent='Paid for this week (Demo)';
+ by('history').hidden=false;by('history').scrollIntoView({block:'nearest'});
+});
+const checkPeople=[];
+function registerCheck(card,name,staffRow){
+ if(by('checkSelect').hidden){by('checkSelect').hidden=false;by('startCheck').hidden=false;}const index=checkPeople.push({card,name,staffRow})-1;
+ const option=make('option',name);option.value=String(index);by('checkSelect').appendChild(option);
+ if(staffRow||index===0)by('checkSelect').value=option.value;
+}
+function staff(name,role,phone,date){
+ const row=make('div','','staffLine');
+ row.appendChild(make('strong',name+' · '+role+' (Example)'));
+ if(date)row.appendChild(make('small',phone+' · Hired '+date));
+ row.appendChild(make('span','Background check: '+(date?'Not started':'Cleared'),'chip '+(date?'amber':'green')));
+ by('staffList').prepend(row);return row;
+}
+for(const [name,role] of [['Noah T.','RN'],['Elena S.','LVN'],['Jade W.','CNA'],['Maya R.','CNA']])staff(name,role);
+by('staffForm').addEventListener('submit',event=>event.preventDefault());
+by('staffForm').addEventListener('keydown',event=>{
+ if(event.key==='Enter' && !event.isComposing && event.target.tagName==='INPUT'){
+  event.preventDefault();
+  if(!event.repeat)by('createStaff').click();
+ }
+});
+by('createStaff').addEventListener('click',()=>{
+ if(!by('staffForm').reportValidity())return;
+ const parts=by('staffName').value.trim().split(/\s+/),phone=by('staffPhone').value.trim();
+ if(!parts[0]||!phone){by('created').textContent='Enter an example name and phone.';return}
+ const name=parts[0]+(parts.length>1?' '+Array.from(parts[parts.length-1])[0].toUpperCase()+'.':'');
+ const role=by('staffRole').value;
+ const staffRow=staff(name,role,phone,by('staffDate').value);
+ const card=make('div','','record'),list=make('dl','');
+ card.append(make('h3',name+' · '+role+' (Example)'),list);
+ for(const field of ['Criminal history','Employee Misconduct Registry','Nurse Aide Registry','Overall status','Result stored']){
+  const line=make('div',''),dd=make('dd','');
+  dd.appendChild(make('span',field==='Result stored'?'—':'Not started','chip neutral'));
+  line.append(make('dt',field),dd);list.appendChild(line);
+ }
+ document.querySelector('#checks .cards').prepend(card);
+ by('created').textContent=name+' added to the example staff list. Background check: Not started';
+ registerCheck(card,name,staffRow);by('staffForm').reset();by('created').className='feedback';
 });
 let started=Date.now(),base=555,arrival=null,finish=null,automatic=false;
 const end=780;
@@ -355,7 +550,7 @@ function tick(now=minute()){
  by('sample').hidden=closed||active||!atHome||now>620;
  locationSwitch.disabled=closed;
  document.querySelectorAll('#tasks input,#entry button,#entry textarea,#entry select').forEach(el=>el.disabled=!active);
- return active;
+ by('taskRule').textContent=by('entryRule').textContent=active?'':closed?'Shift ended. This visit log is read-only.':'Clock in to check tasks and save notes.';return active;
 }
 function startVisit(m){
  if(!locationSwitch.checked||arrival!==null||m>=end)return;
@@ -380,7 +575,7 @@ by('sample').addEventListener('click',()=>{
  base=620;started=Date.now();tick();
 });
 by('jump').addEventListener('click',()=>{base=end;tick()});
-by('restart').addEventListener('click',()=>window.location.reload());
+by('restart').addEventListener('click',restartVisit);
 update();tick();setInterval(()=>tick(),1000);
 document.addEventListener('visibilitychange',()=>tick());
 window.addEventListener('pageshow',()=>tick());
@@ -401,5 +596,112 @@ by('entry').addEventListener('submit',e=>{
  append(m,task,text,'Note');
  by('memo').value='';
  by('saved').textContent='Note saved for Evelyn P. · '+task+' · '+stamp(m);
+});
+const all=selector=>Array.from(document.querySelectorAll(selector));
+function flag(button,text){
+ const done=make('span',text,'chip green');done.setAttribute('role','status');button.replaceWith(done);
+}
+all('.review').forEach(b=>b.addEventListener('click',()=>{
+ b.parentElement.classList.add('reviewed');flag(b,'Reviewed');
+}));
+bind('weekly',()=>{
+ for(const card of all('#updates .record')){
+  const fields=card.querySelectorAll('dd');
+  fields[1].textContent='Dec 23, 2026';
+  fields[2].replaceChildren(make('span','Sent','chip green'));
+ }
+ by('emailHistory').textContent='Weekly update email — last sent Dec 23 · Next update Dec 30';
+ by('quick').textContent='4 visits today · 1 note to review · 0 family updates due';
+ flag(by('weekly'),'Sent · Dec 23, 2026 (Demo)');
+});
+bind('approve',()=>{
+ for(const card of all('#hours .record')){
+  const badge=card.querySelector('.chip');
+  if(badge&&badge.textContent==='Verified')badge.textContent='Approved';
+ }
+ flag(by('approve'),'Verified hours approved (Demo) · Pending hours remain under review');
+});
+bind('exportPay',()=>flag(by('exportPay'),'Exported (Demo)'));
+bind('renew',()=>flag(by('renew'),'Renewal requested (Demo)'));
+for(const card of all('#checks .record')){
+ if(card.textContent.includes('Not started')){
+  registerCheck(card,card.querySelector('h3').lastChild.textContent.replace(/^[A-Z]{2}(?=[A-Z][a-z])/,''));
+ }
+}
+const checkStatus=make('div','','feedback');checkStatus.setAttribute('role','status');
+by('startCheck').after(checkStatus);
+bind('startCheck',()=>{
+ const sel=by('checkSelect'),person=checkPeople[sel.value];
+ if(!person){checkStatus.textContent='All available checks have started. Create a new staff record to start another.';return}
+ const {card,name,staffRow}=person;
+ Array.from(card.querySelectorAll('dd')).slice(0,4).forEach(dd=>dd.replaceChildren(make('span','In progress','chip amber')));
+ if(staffRow){
+  staffRow.lastChild.textContent='Background check: In progress';
+  if(by('created').textContent.startsWith(name+' added'))by('created').textContent=name+' · Background check: In progress';
+ }
+ checkStatus.textContent=name+' · All three checks in progress (Demo)';
+ sel.options[sel.selectedIndex].remove();
+ if(!sel.options.length){
+  sel.hidden=true;by('startCheck').hidden=true;
+ }
+});
+function restartVisit(){
+ started=Date.now();base=540;arrival=null;finish=null;automatic=false;
+ entries.length=0;queue.length=0;offline.checked=false;network();
+ by('log').replaceChildren();by('saved').textContent='';by('memo').value='';
+ checks.forEach(t=>paint(t,0,false));locationSwitch.checked=true;
+ by('sample').textContent='View sample mid-shift';update();tick();
+}
+function record(title,fields){
+ const r=make('div','','record'),dl=make('dl','');
+ r.append(make('h3',title),dl);
+ for(const [k,v] of fields){const row=make('div','');row.append(make('dt',k),make('dd',v));dl.appendChild(row)}
+ return r;
+}
+function editor(id,area,fields,submitLabel,save){
+ const launch=by(id),form=make('form','','editor demoEdit'),inputs=[];
+ form.hidden=true;
+ form.appendChild(make('strong',launch.textContent+' (Example)'));
+ for(const [label,spec] of fields){
+  const outer=make('label',label),el=make(Array.isArray(spec)?'select':spec==='textarea'?'textarea':'input','');
+  if(Array.isArray(spec)){spec.forEach(value=>el.appendChild(make('option',value)))}
+  else if(spec!=='textarea'){el.type=spec;el.maxLength=80}
+  el.required=true;el.autocomplete='off';outer.appendChild(el);inputs.push(el);form.appendChild(outer);
+ }
+ const submit=make('button',submitLabel),cancel=make('button','Cancel','cancel'),result=make('div','','feedback');
+ result.setAttribute('role','status');submit.type='submit';cancel.type='button';form.append(submit,cancel);
+ document.querySelector('#'+area+' .heading').after(form,result);
+ launch.addEventListener('click',()=>{result.textContent='';form.hidden=false;inputs[0].focus()});
+ cancel.addEventListener('click',()=>{form.hidden=true;form.reset();launch.focus()});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const values=inputs.map(x=>x.value.trim());
+  if(values.includes('')){result.textContent='Complete all example fields.';return}
+  result.textContent=save(...values);form.hidden=true;form.reset();result.scrollIntoView({block:'nearest'});
+ });
+}
+function shortName(v){const p=v.split(/\s+/);return p[0]+(p.length>1?' '+p[p.length-1][0].toUpperCase()+'.':'')}
+const clientNames=['Ruth H.','Evelyn P.','Leon D.','Arthur B.','June F.','Henry L.'];
+editor('addClient','clients',[['Client name','text'],['Neighborhood','text'],['Service',['Companion care','Personal care','Respite care','Alzheimer’s & dementia care']]],'Save client',(name,area,service)=>{
+ const n=shortName(name),r=record(n+' (Example)',[['Neighborhood',area],['Service',service],['Caregiver','Unassigned'],['Hrs/week','To schedule'],['Payer','To confirm'],['Next visit','To schedule'],['Status','Active']]);
+ document.querySelector('#clients .cards').prepend(r);rows.unshift(r);
+ search.value='';search.dispatchEvent(new Event('input'));by('k0').textContent=rows.length;
+ const opt=make('option',n);document.querySelector('#notes select').appendChild(opt);
+ return n+' added (Demo)';
+});
+editor('addNote','notes',[['Client',clientNames],['Office note','textarea']],'Save office note',(client,text)=>{
+ const post=make('article','');post.append(make('strong','Office · '+client+' (Example)'),make('time',' Dec 23 · '+stamp(minute())),make('p',text));by('officeLog').prepend(post);return 'Office note saved for '+client+' (Demo)';
+});
+editor('addApplicant','hiring',[['Applicant name','text'],['Role',['CNA','LVN','RN']]],'Save applicant',(name,role)=>{
+ const n=shortName(name);
+ document.querySelector('#hiring .cards').prepend(record(n+' (Example)',[['Current stage','Applied'],['Role applied for',role]]));
+ const tally=document.querySelector('.pipe strong');tally.textContent=Number(tally.textContent)+1;
+ by('k7').textContent=Number(by('k7').textContent)+1;
+ document.querySelector('#hiring .heading p').textContent=by('k7').textContent+' applicants in progress';
+ return n+' added to Applied (Demo)';
+});
+editor('uploadDoc','documents',[['Staff name','text'],['Document',['Government ID','CNA certificate','LVN license','RN license','CPR card']],['Expiration date','date']],'Upload sample document',(name,doc,date)=>{
+ document.querySelector('#documents .cards').prepend(record(shortName(name)+' (Example)',[['Document',doc],['Expires',date],['Status','Uploaded · Awaiting review']]));
+ return 'Sample document uploaded (Demo). No real file transferred.';
 });
 </script></body></html>
