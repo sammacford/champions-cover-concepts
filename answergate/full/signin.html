@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in — AnswerGate</title>
-<meta name="description" content="Sign in to AnswerGate with your email and mobile number. We'll text you a sign-in link — no password to remember.">
+<meta name="description" content="Sign in to AnswerGate with your email and password — your account, plan, credits, and texting number status.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
@@ -81,21 +81,26 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <section class="hero">
 <p class="eyebrow">Sign in</p>
 <h1>Welcome back.</h1>
-<p class="lede">Sign in with your email and mobile number. We'll text you a sign-in link — no password to remember.</p>
+<p class="lede">Sign in with the email and password from your free account.</p>
 </section>
 
 <form class="sign-card" id="signForm" onsubmit="return signIn(event)">
 <label for="email">Email <span class="req">*</span></label>
-<input type="email" id="email" name="email" required placeholder="you@yourbusiness.com">
-<label for="mobile">Mobile number <span class="req">*</span></label>
-<input type="tel" id="mobile" name="mobile" required placeholder="(___) ___-____">
-<p class="hint">Demo: in the live product, we'd text your sign-in link to this number. It works for 10 minutes. Nothing is sent from this page.</p>
-<button class="btn" type="submit">Text me a sign-in link</button>
+<input type="email" id="email" name="email" required placeholder="you@yourbusiness.com" autocomplete="email">
+<label for="password">Password <span class="req">*</span></label>
+<input type="password" id="password" name="password" required placeholder="Your password" autocomplete="current-password">
+<p class="hint" id="signError" style="display:none;color:#A33B2E;font-weight:600"></p>
+<button class="btn" type="submit" id="signBtn">Sign in</button>
+<p class="hint"><a href="#" onclick="return forgotPw(event)">Forgot your password?</a> — we'll email you a reset link.</p>
+<p class="hint" id="forgotMsg" style="display:none"></p>
 </form>
 <div class="done" id="doneBox">
-<h2>Demo — check your phone. ✓</h2>
-<p><b>Demo — nothing was actually sent.</b> In the live product, this is where we'd text a sign-in link to <b id="doneMobile">your mobile</b>. Tap it and you're back in — your brief, your drafts, and everything waiting on your OK.</p>
-<p style="margin-top:10px">In the live product, the link works for 10 minutes.</p>
+<h2 id="acctTitle">Welcome back. ✓</h2>
+<p id="acctBiz" class="big" style="font-size:17px;font-weight:700;color:#182019"></p>
+<p id="acctPlan" style="margin-top:8px"></p>
+<p id="acctNumber" style="margin-top:8px"></p>
+<p style="margin-top:10px">The iron rule holds: AnswerGate drafts, you approve — nothing reaches a client without your OK.</p>
+<p style="margin-top:12px"><button class="btn" type="button" onclick="signOut()">Sign out</button></p>
 <p style="margin-top:10px"><a href="index.html">Back to the home page →</a></p>
 </div>
 <div class="links">
@@ -115,16 +120,95 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 <script>
-function signIn(e){
-  e.preventDefault();
-  var mob=document.getElementById('mobile').value.trim();
-  if(mob){document.getElementById('doneMobile').textContent=mob;}
+var AG_URL='https://guctpmbiyopfsxqcbvdz.supabase.co';
+var AG_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1Y3RwbWJpeW9wZnN4cWNidmR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNDEzODgsImV4cCI6MjExMzcxNzM4OH0.hT4RukBAnkEKgUsMwx5bNotlRPnHcMwppCqLo8F6Llk';
+function agShowError(msg){
+  var el=document.getElementById('signError');
+  el.textContent=msg; el.style.display='block';
+}
+function agSaveSession(j){ try{localStorage.setItem('ag_session',JSON.stringify(j));}catch(_){} }
+function agLoadSession(){ try{return JSON.parse(localStorage.getItem('ag_session')||'null');}catch(_){return null;} }
+async function agFetch(path,token){
+  var r=await fetch(AG_URL+path,{headers:{'apikey':AG_KEY,'Authorization':'Bearer '+token}});
+  if(!r.ok) throw new Error('Account lookup failed ('+r.status+').');
+  return r.json();
+}
+async function showAccount(session){
+  var prof=await agFetch('/rest/v1/profiles?id=eq.'+session.user.id+'&select=*',session.access_token);
+  var nums=await agFetch('/rest/v1/phone_numbers?profile_id=eq.'+session.user.id+'&select=*',session.access_token);
+  var p=(prof&&prof[0])||{};
+  var biz=p.business_name||'Your business';
+  document.getElementById('acctTitle').textContent='Welcome back'+(p.owner_name?', '+p.owner_name.split(' ')[0]:'')+'. ✓';
+  document.getElementById('acctBiz').textContent=biz+' — signed in as '+session.user.email;
+  var planName=(p.plan||'free'); planName=planName.charAt(0).toUpperCase()+planName.slice(1);
+  document.getElementById('acctPlan').innerHTML='Plan: <b>'+planName+'</b> · Credits: <b>'+(p.credits!=null?p.credits:0)+' this month</b>';
+  var n=(nums&&nums[0])||null;
+  if(n&&n.twilio_number){
+    document.getElementById('acctNumber').innerHTML='Your AnswerGate number: <b>'+n.twilio_number+'</b> ('+n.status+'). Text it any time — drafts come back to you for your OK before anything sends.';
+  }else{
+    document.getElementById('acctNumber').innerHTML='Your AnswerGate texting number: <b>not assigned yet</b>. Numbers are being set up now — when yours is assigned it appears here, and we\'ll email you.';
+  }
   document.getElementById('signForm').style.display='none';
   var d=document.getElementById('doneBox');
   d.classList.add('show');
   d.scrollIntoView({behavior:'smooth'});
+}
+async function signIn(e){
+  e.preventDefault();
+  var btn=document.getElementById('signBtn');
+  btn.disabled=true; btn.textContent='Signing in…';
+  try{
+    var r=await fetch(AG_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':AG_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value})});
+    var j=await r.json();
+    if(!r.ok){
+      var m=(j.msg||j.message||'Sign-in failed.');
+      if(/confirm/i.test(m)) m='That email is not confirmed yet — tap the confirmation link we emailed you, then sign in.';
+      else if(/invalid/i.test(m)) m='Email or password did not match. Check both and try again.';
+      throw new Error(m);
+    }
+    agSaveSession(j);
+    await showAccount(j);
+  }catch(err){
+    agShowError(err.message||'Sign-in failed. Please try again.');
+    btn.disabled=false; btn.textContent='Sign in';
+  }
   return false;
 }
+async function forgotPw(e){
+  e.preventDefault();
+  var email=document.getElementById('email').value.trim();
+  var msg=document.getElementById('forgotMsg');
+  if(!email){ agShowError('Type your email above first, then tap Forgot your password.'); return false; }
+  try{
+    var r=await fetch(AG_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent('https://sammacford.github.io/champions-cover-concepts/answergate/full/signin.html'),{method:'POST',headers:{'apikey':AG_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})});
+    if(!r.ok) throw new Error('Reset failed.');
+    msg.textContent='Reset email sent — check '+email+' for the link.';
+    msg.style.display='block';
+  }catch(err){ agShowError('Could not send the reset email. Please try again.'); }
+  return false;
+}
+function signOut(){
+  try{localStorage.removeItem('ag_session');}catch(_){}
+  location.reload();
+}
+(function(){
+  // Returning from a confirmation or reset link: Supabase puts the session in the URL hash.
+  if(location.hash && location.hash.indexOf('access_token=')>-1){
+    var h={}; location.hash.slice(1).split('&').forEach(function(kv){var p=kv.split('=');h[p[0]]=decodeURIComponent(p[1]||'');});
+    if(h.access_token){
+      var s={access_token:h.access_token,refresh_token:h.refresh_token||'',user:null};
+      agSaveSession(s);
+      history.replaceState(null,'',location.pathname);
+    }
+  }
+  var s=agLoadSession();
+  if(s&&s.access_token){
+    fetch(AG_URL+'/auth/v1/user',{headers:{'apikey':AG_KEY,'Authorization':'Bearer '+s.access_token}})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(u){ s.user=u; agSaveSession(s); return showAccount(s); })
+      .catch(function(){ try{localStorage.removeItem('ag_session');}catch(_){} });
+  }
+})();
 </script>
 </body>
 </html>

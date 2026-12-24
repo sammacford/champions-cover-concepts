@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start free — AnswerGate</title>
-<meta name="description" content="Start AnswerGate free: 1,000 credits a month, no credit card, cancel anytime. Tell us about your business and we'll text you to set up.">
+<meta name="description" content="Start AnswerGate free: 1,000 credits a month, no credit card, cancel anytime. Create your real account with email and password — it takes a minute.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
@@ -40,7 +40,7 @@ h2{font-size:27px;margin-bottom:10px}
 .form-card label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 .form-card label:first-child{margin-top:0}
 .form-card .req{color:#B97F0E}
-.form-card input[type=text],.form-card input[type=email],.form-card input[type=tel],.form-card select{width:100%;padding:12px 14px;border:1px solid #D8D2C0;border-radius:10px;font-size:16px;font-family:inherit;background:#FFFDF8;color:#20261F}
+.form-card input[type=text],.form-card input[type=email],.form-card input[type=password],.form-card input[type=tel],.form-card select{width:100%;padding:12px 14px;border:1px solid #D8D2C0;border-radius:10px;font-size:16px;font-family:inherit;background:#FFFDF8;color:#20261F}
 .form-card input:focus,.form-card select:focus{outline:2px solid #E39A1B;border-color:#E39A1B}
 .checks{display:grid;gap:8px;margin-top:6px}
 .checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:0;cursor:pointer}
@@ -90,8 +90,8 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <main class="wrap">
 <section class="hero rise">
 <p class="eyebrow">Start free</p>
-<h1>Your first brief arrives tomorrow morning.</h1>
-<p class="lede">Tell us about your business. We'll text you to finish setting up — connect one tool, and AnswerGate starts watching for what needs a reply.</p>
+<h1>Start free — your account is live in a minute.</h1>
+<p class="lede">Tell us about your business and create your account — email and password, no card. Confirm your email, sign in, and your free plan is ready: 1,000 credits a month.</p>
 <div class="rule">
 <p class="k">The iron rule — before you sign up</p>
 <p><b>AnswerGate drafts. You approve.</b> Nothing reaches a client without your OK — from the first day, on the free plan.</p>
@@ -106,6 +106,8 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <input type="text" id="owner" name="owner" required placeholder="e.g. Sam Ford">
 <label for="email">Email <span class="req">*</span></label>
 <input type="email" id="email" name="email" required placeholder="you@yourbusiness.com">
+<label for="password">Create a password <span class="req">*</span></label>
+<input type="password" id="password" name="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
 <label for="mobile">Mobile number — where AnswerGate texts you <span class="req">*</span></label>
 <input type="tel" id="mobile" name="mobile" required placeholder="(___) ___-____">
 <label for="kind">What kind of business is it?</label>
@@ -129,16 +131,18 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </form>
 <div class="done" id="doneBox">
 <h2>You're in, <span id="doneName">friend</span>. ✓</h2>
-<p class="big" id="doneBiz">Your free plan is ready.</p>
-<p><b>Demo — nothing was actually sent.</b> In the live product, this is where we'd text <b id="doneMobile">your mobile</b> a link to finish setting up. Connect one tool — Gmail is a good first one — and your first morning brief arrives tomorrow.</p>
+<p class="big" id="doneBiz">Your free account is created.</p>
+<p id="doneMsg">One step left: <b>check your email and tap the confirmation link</b>, then <a href="signin.html">sign in</a> — your account, plan, and credits will be waiting.</p>
 <p style="margin-top:10px">Your free plan: <b>1,000 credits a month</b>, no card, cancel anytime. And the iron rule holds from day one: AnswerGate drafts, you approve, nothing reaches a client without your OK.</p>
+<p style="margin-top:10px">Next after sign-in: your AnswerGate texting number. Numbers are being set up now — when yours is assigned, it appears in your account, and we'll email you.</p>
 <p style="margin-top:10px"><a href="index.html">Back to the home page →</a> · <a href="signin.html">Sign in →</a></p>
 </div>
+<p class="note" id="formError" style="display:none;color:#A33B2E;font-weight:600"></p>
 <div class="terms">
 <h3>Your free plan — the terms, beside the form</h3>
 <ul>
 <li><b>Free, for real:</b> 1,000 work credits a month, no credit card, no time limit.</li>
-<li><b>Everything that matters:</b> morning brief, lead follow-up drafts, missed-call text-back drafts, payment reminder drafts.</li>
+<li><b>Everything that matters, as each piece opens:</b> morning brief, lead follow-up drafts, missed-call text-back drafts, payment reminder drafts — all of it on the free plan, none of it locked to a paid tier.</li>
 <li><b>Every plan connects all your tools</b> — Gmail, Google Calendar, QuickBooks, and the rest. No tool is locked to a paid plan.</li>
 <li><b>Cancel anytime</b> — no lock-in, no fee for leaving.</li>
 <li><b>The iron rule:</b> nothing reaches a client without your OK.</li>
@@ -148,9 +152,9 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <section>
 <h2>What happens after you start</h2>
 <div class="steps">
-<div class="step"><div class="n">1</div><div><h3>We text you</h3><p>A link arrives on your mobile. Tap it and AnswerGate is yours — no app to install, no password to invent on the spot.</p></div></div>
-<div class="step"><div class="n">2</div><div><h3>Connect one tool</h3><p>Start with your email — that's where your inquiries live. Add your calendar and books when you're ready.</p></div></div>
-<div class="step"><div class="n">3</div><div><h3>Your first brief arrives tomorrow</h3><p>Tomorrow morning: what changed, what's due, what needs a reply — with the drafts attached. Approve your first one and you're off.</p></div></div>
+<div class="step"><div class="n">1</div><div><h3>Create your account</h3><p>The form above — a real account, created the moment you submit it. No app to install.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3>Confirm your email and sign in</h3><p>We email you a confirmation link. Tap it, sign in with the password you just made, and your plan and credits are live.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3>Your number, then your tools</h3><p>Your AnswerGate texting number is assigned next — we're setting numbers up now. Tool connections (Gmail first — that's where your inquiries live) open right after, then your morning and evening briefs.</p></div></div>
 </div>
 <p class="note">Questions before you start? <a href="faq.html">Read the FAQ</a> — it starts with the approval promise. Or <a href="pricing.html">see the plans</a> first.</p>
 </section>
@@ -168,18 +172,51 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 <script>
-function startFree(e){
+var AG_URL='https://guctpmbiyopfsxqcbvdz.supabase.co';
+var AG_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1Y3RwbWJpeW9wZnN4cWNidmR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNDEzODgsImV4cCI6MjExMzcxNzM4OH0.hT4RukBAnkEKgUsMwx5bNotlRPnHcMwppCqLo8F6Llk';
+function agError(msg){
+  var el=document.getElementById('formError');
+  el.textContent=msg; el.style.display='block';
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function startFree(e){
   e.preventDefault();
-  var owner=document.getElementById('owner').value.trim().split(' ')[0]||'friend';
-  var biz=document.getElementById('biz').value.trim();
-  var mob=document.getElementById('mobile').value.trim();
-  document.getElementById('doneName').textContent=owner;
-  document.getElementById('doneBiz').textContent=biz?('Your free plan for '+biz+' is ready.'):('Your free plan is ready.');
-  if(mob){document.getElementById('doneMobile').textContent=mob;}
-  document.getElementById('startForm').style.display='none';
-  var d=document.getElementById('doneBox');
-  d.classList.add('show');
-  d.scrollIntoView({behavior:'smooth'});
+  var btn=e.target.querySelector('button[type=submit]');
+  btn.disabled=true; btn.textContent='Creating your account…';
+  var tools=[]; document.querySelectorAll('input[name=tools]:checked').forEach(function(c){tools.push(c.value);});
+  var payload={
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('password').value,
+    data:{
+      owner_name:document.getElementById('owner').value.trim(),
+      business_name:document.getElementById('biz').value.trim(),
+      mobile:document.getElementById('mobile').value.trim(),
+      business_kind:document.getElementById('kind').value,
+      tools:tools
+    }
+  };
+  try{
+    var r=await fetch(AG_URL+'/auth/v1/signup?redirect_to='+encodeURIComponent('https://sammacford.github.io/champions-cover-concepts/answergate/full/signin.html'),{method:'POST',headers:{'apikey':AG_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    var j=await r.json();
+    if(!r.ok){ throw new Error(j.msg||j.message||'Signup failed. Please try again.'); }
+    if(j.user && j.user.identities && j.user.identities.length===0){
+      throw new Error('That email already has an AnswerGate account — sign in instead.');
+    }
+    var owner=payload.data.owner_name.split(' ')[0]||'friend';
+    document.getElementById('doneName').textContent=owner;
+    document.getElementById('doneBiz').textContent='Your free account for '+payload.data.business_name+' is created.';
+    if(j.session){
+      document.getElementById('doneMsg').innerHTML='You are signed in right now. Your plan, credits, and account live behind <a href="signin.html">Sign in</a> — open it any time to see your account.';
+      try{localStorage.setItem('ag_session',JSON.stringify(j));}catch(_){}
+    }
+    document.getElementById('startForm').style.display='none';
+    var d=document.getElementById('doneBox');
+    d.classList.add('show');
+    d.scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    agError(err.message||'Something went wrong creating your account. Please try again.');
+    btn.disabled=false; btn.textContent='Start free — no card';
+  }
   return false;
 }
 </script>
