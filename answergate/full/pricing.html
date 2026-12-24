@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing — AnswerGate</title>
-<meta name="description" content="AnswerGate pricing: Free $0 with 1,000 credits a month, no card. Plus $19, Pro $49, Max $99 — yearly saves 20%. Every plan does the same jobs; bigger plans do more of them.">
+<meta name="description" content="AnswerGate pricing: Free $0 with 1,000 credits a month, no card. Starter $19, Pro $49, Ultra $99 — yearly saves 20%. Every plan does the same jobs; bigger plans do more of them.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
@@ -12,6 +12,11 @@ body{overflow-x:clip;background:#FBF7EF;color:#20261F;font-family:-apple-system,
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:#182019}
 a{color:#2E6B4F}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+.rise{animation:rise .55s ease both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}.bar i{animation:none}}
 header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.97);border-bottom:1px solid #E7DFCE}
 .head-in{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#182019;font-family:Georgia,serif;font-weight:700;font-size:22px}
@@ -34,11 +39,11 @@ h1{font-size:36px;margin:12px 0 14px}
 .rule b{color:#F2C14E}
 .rule p{font-size:15px}
 .rule .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2C14E;font-weight:700}
-section{padding:34px 0 6px}
+section{padding:34px 0 6px;scroll-margin-top:130px}
 h2{font-size:27px;margin-bottom:10px}
 .sub{color:#4A534A;font-size:16px;margin-bottom:18px}
 .toggle{display:flex;gap:8px;align-items:center;margin:16px 0}
-.toggle button{border:1px solid #D8D2C0;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:#20261F}
+.toggle button{border:1px solid #D8D2C0;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:#20261F;transition:background .2s,color .2s}
 .toggle button.on{background:#182019;color:#FBF7EF;border-color:#182019}
 .toggle .save{font-size:13px;color:#2E6B4F;font-weight:700}
 .plans{display:grid;gap:12px}
@@ -55,6 +60,15 @@ h2{font-size:27px;margin-bottom:10px}
 .plan .btn{display:block;text-align:center}
 .plan .btn.ghost{background:#fff;color:#182019;border:2px solid #182019}
 .note{font-size:13px;color:#7A7263;margin-top:14px}
+.bars{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:20px;margin:18px 0}
+.bars h3{font-size:19px;margin-bottom:4px}
+.bars .sub2{font-size:14px;color:#4A534A;margin-bottom:14px}
+.bar{margin:12px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:5px}
+.bar .lbl span:last-child{color:#2E6B4F}
+.bar .track{height:12px;background:#F1EBDD;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:#E39A1B;border-radius:999px;animation:grow 1s ease both}
+.bar.hot i{background:#2E6B4F}
 .card{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px;margin:16px 0}
 .card h3{font-size:19px;margin-bottom:6px}
 .card p{font-size:15px;color:#4A534A}
@@ -83,7 +97,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <header class="site"><div class="head-in">
 <a class="logo" href="index.html" aria-label="AnswerGate home">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
-<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<span>AnswerGate<small>AI assistant for small businesses</small></span></a>
 <a class="cta-top" href="start.html">Try free</a>
 </div>
 <nav class="site"><div class="nav-in">
@@ -95,10 +109,10 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </div></nav>
 </header>
 <main class="wrap">
-<section class="hero">
+<section class="hero rise">
 <p class="eyebrow">Pricing</p>
 <h1>Pay for the work. Not for seats, not for features you don't use.</h1>
-<p class="lede">Every plan does the same jobs — the morning brief, lead follow-up, missed-call text-back, payment reminders, proposal follow-up, recurring jobs. The bigger plans simply do more of them each month. Start free, move up when the work grows, move down when it quiets.</p>
+<p class="lede">Every plan does the same jobs — morning and evening briefs, lead follow-up, missed-call text-back, payment reminders, proposal follow-up, recurring jobs, review asks, payment by link, research, all of it. The only difference between plans is how much work they do each month. Start free, move up when the work grows, move down when it quiets.</p>
 <div class="hero-ctas"><a class="btn" href="start.html">Start free — no card</a></div>
 <p class="fine">The free plan is free for real: 1,000 credits a month, no credit card, cancel anytime.</p>
 <div class="rule">
@@ -108,69 +122,102 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </section>
 
 <section>
+<div class="bars rise">
+<h3>One product, four sizes</h3>
+<p class="sub2">The bars are the work each plan does in a month. Same jobs on every bar — only the amount of work changes.</p>
+<div class="bar"><div class="lbl"><span>Free</span><span>1,000 credits / month</span></div><div class="track"><i style="--w:8%;width:8%"></i></div></div>
+<div class="bar"><div class="lbl"><span>Starter</span><span>5,000 credits / month</span></div><div class="track"><i style="--w:22%;width:22%"></i></div></div>
+<div class="bar hot"><div class="lbl"><span>Pro</span><span>15,000 credits / month</span></div><div class="track"><i style="--w:55%;width:55%"></i></div></div>
+<div class="bar"><div class="lbl"><span>Ultra</span><span>45,000 credits / month</span></div><div class="track"><i style="--w:100%;width:100%"></i></div></div>
+</div>
 <div class="toggle">
 <button id="btnM" class="on" onclick="setBill('m')">Monthly</button>
 <button id="btnY" onclick="setBill('y')">Yearly</button>
 <span class="save">Yearly saves 20%</span>
 </div>
 <div class="plans">
-<div class="plan">
+<div class="plan rise">
 <h3>Free</h3>
 <p class="price">$0<small> / month</small></p>
 <p class="per">Try it free — no credit card needed</p>
 <ul>
 <li>1,000 work credits a month</li>
-<li>Morning brief, every day</li>
+<li>Morning &amp; evening briefs, every day</li>
 <li>Lead follow-up drafts</li>
 <li>Missed-call text-back drafts</li>
 <li>Payment reminder drafts</li>
-<li>1 connected tool</li>
-<li>1 user — you</li>
+<li>Proposal follow-up</li>
+<li>Recurring jobs, said once</li>
+<li>Review asks</li>
+<li>Collect payment by link</li>
+<li>Your brand on what it sends</li>
+<li>Research &amp; outreach lists</li>
+<li>Connect all your tools</li>
 </ul>
 <a class="btn ghost" href="start.html">Start free</a>
 </div>
-<div class="plan hot">
-<h3>Plus</h3>
+<div class="plan hot rise d1">
+<h3>Starter</h3>
 <p class="price" data-m="$19" data-y="$15">$19<small> / month</small></p>
 <p class="per">For owners with a steady flow of leads</p>
 <ul>
 <li>5,000 work credits a month</li>
-<li>Everything in Free</li>
+<li>Morning &amp; evening briefs, every day</li>
+<li>Lead follow-up drafts</li>
+<li>Missed-call text-back drafts</li>
+<li>Payment reminder drafts</li>
 <li>Proposal follow-up</li>
 <li>Recurring jobs, said once</li>
+<li>Review asks</li>
+<li>Collect payment by link</li>
+<li>Your brand on what it sends</li>
+<li>Research &amp; outreach lists</li>
 <li>Connect all your tools</li>
-<li>Text it from a group chat</li>
 </ul>
-<a class="btn" href="start.html">Start Plus</a>
+<a class="btn" href="start.html">Start Starter</a>
 </div>
-<div class="plan">
+<div class="plan rise d2">
 <h3>Pro</h3>
 <p class="price" data-m="$49" data-y="$39">$49<small> / month</small></p>
 <p class="per">For busy weeks and bigger books</p>
 <ul>
 <li>15,000 work credits a month</li>
-<li>Everything in Plus</li>
+<li>Morning &amp; evening briefs, every day</li>
+<li>Lead follow-up drafts</li>
+<li>Missed-call text-back drafts</li>
+<li>Payment reminder drafts</li>
+<li>Proposal follow-up</li>
+<li>Recurring jobs, said once</li>
+<li>Review asks</li>
 <li>Collect payment by link</li>
 <li>Your brand on what it sends</li>
-<li>First to try new features</li>
+<li>Research &amp; outreach lists</li>
+<li>Connect all your tools</li>
 </ul>
 <a class="btn" href="start.html">Start Pro</a>
 </div>
-<div class="plan">
-<h3>Max</h3>
+<div class="plan rise d3">
+<h3>Ultra</h3>
 <p class="price" data-m="$99" data-y="$79">$99<small> / month</small></p>
 <p class="per">For the most work, every month</p>
 <ul>
 <li>45,000 work credits a month</li>
-<li>Everything in Pro</li>
-<li>Research across the web and long documents</li>
-<li>Outreach lists</li>
-<li>Priority support</li>
+<li>Morning &amp; evening briefs, every day</li>
+<li>Lead follow-up drafts</li>
+<li>Missed-call text-back drafts</li>
+<li>Payment reminder drafts</li>
+<li>Proposal follow-up</li>
+<li>Recurring jobs, said once</li>
+<li>Review asks</li>
+<li>Collect payment by link</li>
+<li>Your brand on what it sends</li>
+<li>Research &amp; outreach lists</li>
+<li>Connect all your tools</li>
 </ul>
-<a class="btn" href="start.html">Start Max</a>
+<a class="btn" href="start.html">Start Ultra</a>
 </div>
 </div>
-<p class="note">Yearly prices: Plus $15 a month, Pro $39 a month, Max $79 a month, billed once a year. Same plans, same credits — 20% less.</p>
+<p class="note">Yearly prices: Starter $15 a month, Pro $39 a month, Ultra $79 a month, billed once a year. Same plans, same credits — 20% less.</p>
 </section>
 <section>
 <h2>What is a credit?</h2>
@@ -179,6 +226,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <h3>How the work is counted — samples</h3>
 <ul>
 <li>Your morning brief — a few credits</li>
+<li>Your evening brief — a few credits</li>
 <li>A drafted reply to a lead — a few credits</li>
 <li>A payment reminder draft — a few credits</li>
 <li>Checking your week and chasing what's unpaid — a few credits</li>
@@ -193,31 +241,31 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <li>Need more in a busy month? Add credits anytime. Credits you add stay good for 12 months.</li>
 <li>Running low? AnswerGate tells you before anything stops, so you're never caught out mid-week.</li>
 <li>Your plan's credits can be used on anything AnswerGate does — briefs, follow-ups, reminders, research.</li>
+<li>Bring a business: you both get 5,000 credits.</li>
 <li>No per-seat charges. No setup fees. Cancel anytime.</li>
 </ul>
 </div>
 </section>
 
 <section>
-<h2>What's in each plan</h2>
-<p class="sub">Every plan does the same jobs. The difference is how much work it does each month — and a few extras on the bigger plans.</p>
+<h2>What's in every plan</h2>
+<p class="sub">One product, four sizes. Every plan includes all of this — the difference is only how many credits you get each month.</p>
 <div class="cmp">
 <div class="row"><span>Morning brief, every day</span><span>All plans</span></div>
+<div class="row"><span>Evening brief, every day</span><span>All plans</span></div>
 <div class="row"><span>Lead follow-up drafts</span><span>All plans</span></div>
 <div class="row"><span>Missed-call text-back drafts</span><span>All plans</span></div>
 <div class="row"><span>Payment reminder drafts</span><span>All plans</span></div>
-<div class="row"><span>Proposal follow-up</span><span>Plus and up</span></div>
-<div class="row"><span>Recurring jobs, said once</span><span>Plus and up</span></div>
-<div class="row"><span>Connect all your tools</span><span>Plus and up</span></div>
-<div class="row"><span>Group chat with your team</span><span>Plus and up</span></div>
-<div class="row"><span>Collect payment by link</span><span>Pro and up</span></div>
-<div class="row"><span>Your brand on what it sends</span><span>Pro and up</span></div>
-<div class="row"><span>First to try new features</span><span>Pro and up</span></div>
-<div class="row"><span>Research across the web and long documents</span><span>Max</span></div>
-<div class="row"><span>Outreach lists</span><span>Max</span></div>
-<div class="row"><span>Priority support</span><span>Max</span></div>
+<div class="row"><span>Proposal follow-up</span><span>All plans</span></div>
+<div class="row"><span>Recurring jobs, said once</span><span>All plans</span></div>
+<div class="row"><span>Review asks</span><span>All plans</span></div>
+<div class="row"><span>Collect payment by link</span><span>All plans</span></div>
+<div class="row"><span>Your brand on what it sends</span><span>All plans</span></div>
+<div class="row"><span>Research &amp; outreach lists</span><span>All plans</span></div>
+<div class="row"><span>Connect all your tools</span><span>All plans</span></div>
+<div class="row"><span>Text it from a group chat</span><span>All plans</span></div>
 </div>
-<p class="note">Work credits per month: Free 1,000 · Plus 5,000 · Pro 15,000 · Max 45,000.</p>
+<p class="note">Work credits per month: Free 1,000 · Starter 5,000 · Pro 15,000 · Ultra 45,000.</p>
 </section>
 
 <section class="faq">
@@ -227,19 +275,20 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <details><summary>Do my monthly credits roll over?</summary><p>No. Your plan's credits refill each month and reset. Credits you buy on top of your plan are different — those stay good for 12 months.</p></details>
 <details><summary>Can I change or cancel my plan?</summary><p>Anytime. Move up, move down, or cancel — no lock-in, no fee for leaving.</p></details>
 <details><summary>Does it cost more if I add a team member?</summary><p>No. There are no per-seat charges. You pay for the work AnswerGate does, not for how many people are in the business.</p></details>
+<details><summary>Is there a referral credit?</summary><p>Yes. Bring a business to AnswerGate and you both get 5,000 credits.</p></details>
 </section>
 
-<div class="final">
+<div class="final rise">
 <h2>Start free. Move up when the work does.</h2>
 <p>1,000 credits a month, no card, nothing to install. The demo on the home page is the product: it drafts, you approve.</p>
 <a class="btn gold" href="start.html">Start free — no card</a>
 </div>
 </main>
 <footer class="site"><div class="wrap">
-<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<p><b>AnswerGate</b> — the AI assistant for small businesses. A Sam Mac Group product.</p>
 <nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
 <p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
-<p>© 2026 AnswerGate</p>
+<p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 <script>
 function setBill(b){
