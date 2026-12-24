@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — AnswerGate</title>
+<meta name="description" content="AnswerGate pricing: Free $0 with 1,000 credits a month, no card. Plus $19, Pro $49, Max $99 — yearly saves 20%. Every plan does the same jobs; bigger plans do more of them.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{overflow-x:clip;background:#FBF7EF;color:#20261F;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:#182019}
+a{color:#2E6B4F}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.97);border-bottom:1px solid #E7DFCE}
+.head-in{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#182019;font-family:Georgia,serif;font-weight:700;font-size:22px}
+.logo svg{flex:0 0 auto}
+.logo small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A7263;font-weight:600}
+.cta-top{margin-left:auto;background:#E39A1B;color:#182019;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:999px;font-size:14px;white-space:nowrap}
+nav.site{background:#fff;border-bottom:1px solid #E7DFCE}
+.nav-in{max-width:680px;margin:0 auto;padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in a{padding:11px 12px;font-size:14px;font-weight:600;color:#4A534A;text-decoration:none;white-space:nowrap}
+.nav-in a.on{color:#182019;border-bottom:2px solid #E39A1B}
+.hero{padding:38px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2E6B4F;font-weight:700}
+h1{font-size:36px;margin:12px 0 14px}
+.lede{font-size:18px;color:#3D463D;max-width:560px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-block;background:#2E6B4F;color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px}
+.btn.gold{background:#E39A1B;color:#182019}
+.fine{font-size:13px;color:#7A7263}
+.rule{margin:26px 0 0;background:#182019;color:#FBF7EF;border-radius:14px;padding:16px 18px}
+.rule b{color:#F2C14E}
+.rule p{font-size:15px}
+.rule .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2C14E;font-weight:700}
+section{padding:34px 0 6px}
+h2{font-size:27px;margin-bottom:10px}
+.sub{color:#4A534A;font-size:16px;margin-bottom:18px}
+.toggle{display:flex;gap:8px;align-items:center;margin:16px 0}
+.toggle button{border:1px solid #D8D2C0;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:#20261F}
+.toggle button.on{background:#182019;color:#FBF7EF;border-color:#182019}
+.toggle .save{font-size:13px;color:#2E6B4F;font-weight:700}
+.plans{display:grid;gap:12px}
+.plan{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:20px}
+.plan.hot{border:2px solid #E39A1B;position:relative}
+.plan.hot::before{content:"MOST CHOSEN";position:absolute;top:-11px;left:18px;background:#E39A1B;color:#182019;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .price{font-family:Georgia,serif;font-size:34px;margin:6px 0 2px}
+.plan .price small{font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#7A7263}
+.plan .per{font-size:13px;color:#7A7263;margin-bottom:10px}
+.plan ul{list-style:none;margin:10px 0 14px}
+.plan li{font-size:15px;padding:6px 0 6px 24px;position:relative}
+.plan li::before{content:"\2713";position:absolute;left:2px;color:#2E6B4F;font-weight:700}
+.plan .btn{display:block;text-align:center}
+.plan .btn.ghost{background:#fff;color:#182019;border:2px solid #182019}
+.note{font-size:13px;color:#7A7263;margin-top:14px}
+.card{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px;margin:16px 0}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:15px;color:#4A534A}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:15px;color:#4A534A;padding:6px 0 6px 24px;position:relative}
+.card li::before{content:"\2713";position:absolute;left:2px;color:#2E6B4F;font-weight:700}
+.cmp{background:#fff;border:1px solid #E7DFCE;border-radius:16px;overflow:hidden;margin:16px 0}
+.cmp .row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #F0EADD;font-size:15px}
+.cmp .row:first-child{border-top:0;background:#182019;color:#FBF7EF;font-weight:700}
+.cmp .row span:last-child{text-align:right;font-weight:600;color:#2E6B4F}
+.faq details{background:#fff;border:1px solid #E7DFCE;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{font-size:15px;color:#4A534A;margin-top:8px}
+.final{background:#182019;color:#FBF7EF;border-radius:18px;padding:26px 22px;text-align:center;margin:34px 0 10px}
+.final h2{color:#FBF7EF;font-size:26px;margin-bottom:8px}
+.final p{color:#D8D2C0;margin-bottom:18px}
+footer.site{border-top:1px solid #E7DFCE;padding:22px 0 40px;font-size:13px;color:#7A7263}
+footer.site b{color:#4A534A}
+footer.site nav{margin:10px 0}
+footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoration:none}
+@media(min-width:640px){.plans{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="head-in">
+<a class="logo" href="index.html" aria-label="AnswerGate home">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
+<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<a class="cta-top" href="start.html">Try free</a>
+</div>
+<nav class="site"><div class="nav-in">
+<a href="index.html">Home</a>
+<a href="how-it-works.html">How it works</a>
+<a href="pricing.html" class="on">Pricing</a>
+<a href="faq.html">FAQ</a>
+<a href="signin.html">Sign in</a>
+</div></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">Pricing</p>
+<h1>Pay for the work. Not for seats, not for features you don't use.</h1>
+<p class="lede">Every plan does the same jobs — the morning brief, lead follow-up, missed-call text-back, payment reminders, proposal follow-up, recurring jobs. The bigger plans simply do more of them each month. Start free, move up when the work grows, move down when it quiets.</p>
+<div class="hero-ctas"><a class="btn" href="start.html">Start free — no card</a></div>
+<p class="fine">The free plan is free for real: 1,000 credits a month, no credit card, cancel anytime.</p>
+<div class="rule">
+<p class="k">The iron rule — on every plan</p>
+<p><b>AnswerGate drafts. You approve.</b> Nothing reaches a client without your OK, on the free plan or the biggest one.</p>
+</div>
+</section>
+
+<section>
+<div class="toggle">
+<button id="btnM" class="on" onclick="setBill('m')">Monthly</button>
+<button id="btnY" onclick="setBill('y')">Yearly</button>
+<span class="save">Yearly saves 20%</span>
+</div>
+<div class="plans">
+<div class="plan">
+<h3>Free</h3>
+<p class="price">$0<small> / month</small></p>
+<p class="per">Try it free — no credit card needed</p>
+<ul>
+<li>1,000 work credits a month</li>
+<li>Morning brief, every day</li>
+<li>Lead follow-up drafts</li>
+<li>Missed-call text-back drafts</li>
+<li>Payment reminder drafts</li>
+<li>1 connected tool</li>
+<li>1 user — you</li>
+</ul>
+<a class="btn ghost" href="start.html">Start free</a>
+</div>
+<div class="plan hot">
+<h3>Plus</h3>
+<p class="price" data-m="$19" data-y="$15">$19<small> / month</small></p>
+<p class="per">For owners with a steady flow of leads</p>
+<ul>
+<li>5,000 work credits a month</li>
+<li>Everything in Free</li>
+<li>Proposal follow-up</li>
+<li>Recurring jobs, said once</li>
+<li>Connect all your tools</li>
+<li>Text it from a group chat</li>
+</ul>
+<a class="btn" href="start.html">Start Plus</a>
+</div>
+<div class="plan">
+<h3>Pro</h3>
+<p class="price" data-m="$49" data-y="$39">$49<small> / month</small></p>
+<p class="per">For busy weeks and bigger books</p>
+<ul>
+<li>15,000 work credits a month</li>
+<li>Everything in Plus</li>
+<li>Collect payment by link</li>
+<li>Your brand on what it sends</li>
+<li>First to try new features</li>
+</ul>
+<a class="btn" href="start.html">Start Pro</a>
+</div>
+<div class="plan">
+<h3>Max</h3>
+<p class="price" data-m="$99" data-y="$79">$99<small> / month</small></p>
+<p class="per">For the most work, every month</p>
+<ul>
+<li>45,000 work credits a month</li>
+<li>Everything in Pro</li>
+<li>Research across the web and long documents</li>
+<li>Outreach lists</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="start.html">Start Max</a>
+</div>
+</div>
+<p class="note">Yearly prices: Plus $15 a month, Pro $39 a month, Max $79 a month, billed once a year. Same plans, same credits — 20% less.</p>
+</section>
+<section>
+<h2>What is a credit?</h2>
+<p class="sub">Credits are how the work is counted. A small job takes a few credits; a bigger job takes more. You never pay per message or per seat — you pay for the work AnswerGate does for you.</p>
+<div class="card">
+<h3>How the work is counted — samples</h3>
+<ul>
+<li>Your morning brief — a few credits</li>
+<li>A drafted reply to a lead — a few credits</li>
+<li>A payment reminder draft — a few credits</li>
+<li>Checking your week and chasing what's unpaid — a few credits</li>
+<li>Research across the web or a long document — more credits</li>
+</ul>
+<p class="note">These are samples of how the counting works, not a price list per job. Your plan's credits cover everything AnswerGate does for you.</p>
+</div>
+<div class="card">
+<h3>The credit rules, in plain words</h3>
+<ul>
+<li>Your plan's credits refill every month — and they don't roll over. Use them or they reset.</li>
+<li>Need more in a busy month? Add credits anytime. Credits you add stay good for 12 months.</li>
+<li>Running low? AnswerGate tells you before anything stops, so you're never caught out mid-week.</li>
+<li>Your plan's credits can be used on anything AnswerGate does — briefs, follow-ups, reminders, research.</li>
+<li>No per-seat charges. No setup fees. Cancel anytime.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>What's in each plan</h2>
+<p class="sub">Every plan does the same jobs. The difference is how much work it does each month — and a few extras on the bigger plans.</p>
+<div class="cmp">
+<div class="row"><span>Morning brief, every day</span><span>All plans</span></div>
+<div class="row"><span>Lead follow-up drafts</span><span>All plans</span></div>
+<div class="row"><span>Missed-call text-back drafts</span><span>All plans</span></div>
+<div class="row"><span>Payment reminder drafts</span><span>All plans</span></div>
+<div class="row"><span>Proposal follow-up</span><span>Plus and up</span></div>
+<div class="row"><span>Recurring jobs, said once</span><span>Plus and up</span></div>
+<div class="row"><span>Connect all your tools</span><span>Plus and up</span></div>
+<div class="row"><span>Group chat with your team</span><span>Plus and up</span></div>
+<div class="row"><span>Collect payment by link</span><span>Pro and up</span></div>
+<div class="row"><span>Your brand on what it sends</span><span>Pro and up</span></div>
+<div class="row"><span>First to try new features</span><span>Pro and up</span></div>
+<div class="row"><span>Research across the web and long documents</span><span>Max</span></div>
+<div class="row"><span>Outreach lists</span><span>Max</span></div>
+<div class="row"><span>Priority support</span><span>Max</span></div>
+</div>
+<p class="note">Work credits per month: Free 1,000 · Plus 5,000 · Pro 15,000 · Max 45,000.</p>
+</section>
+
+<section class="faq">
+<h2>Pricing questions</h2>
+<details open><summary>Is the free plan really free?</summary><p>Yes. 1,000 credits a month, no credit card, no time limit. If the work grows past 1,000 credits, you move up — or add credits for a busy month.</p></details>
+<details><summary>What happens when I run out of credits?</summary><p>AnswerGate tells you before it happens, so nothing stops without warning. You can add credits anytime — they stay good for 12 months — or move to a bigger plan.</p></details>
+<details><summary>Do my monthly credits roll over?</summary><p>No. Your plan's credits refill each month and reset. Credits you buy on top of your plan are different — those stay good for 12 months.</p></details>
+<details><summary>Can I change or cancel my plan?</summary><p>Anytime. Move up, move down, or cancel — no lock-in, no fee for leaving.</p></details>
+<details><summary>Does it cost more if I add a team member?</summary><p>No. There are no per-seat charges. You pay for the work AnswerGate does, not for how many people are in the business.</p></details>
+</section>
+
+<div class="final">
+<h2>Start free. Move up when the work does.</h2>
+<p>1,000 credits a month, no card, nothing to install. The demo on the home page is the product: it drafts, you approve.</p>
+<a class="btn gold" href="start.html">Start free — no card</a>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
+<p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
+<p>© 2026 AnswerGate</p>
+</div></footer>
+<script>
+function setBill(b){
+  document.getElementById('btnM').classList.toggle('on',b==='m');
+  document.getElementById('btnY').classList.toggle('on',b==='y');
+  document.querySelectorAll('.price[data-m]').forEach(function(p){
+    p.innerHTML=(b==='m'?p.dataset.m:p.dataset.y)+'<small> / month</small>';
+  });
+}
+</script>
+</body>
+</html>
