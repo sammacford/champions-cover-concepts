@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works — AnswerGate</title>
-<meta name="description" content="How AnswerGate works: connect the tools you already use, get a morning brief, and approve every reply before it reaches a client. The seven jobs, step by step.">
+<meta name="description" content="How AnswerGate works: connect the tools you already use, get a morning brief and an evening brief, and approve every reply before it reaches a client. The eight jobs, step by step.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
@@ -12,6 +12,10 @@ body{overflow-x:clip;background:#FBF7EF;color:#20261F;font-family:-apple-system,
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:#182019}
 a{color:#2E6B4F}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s ease both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}}
 header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.97);border-bottom:1px solid #E7DFCE}
 .head-in{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#182019;font-family:Georgia,serif;font-weight:700;font-size:22px}
@@ -33,7 +37,7 @@ h1{font-size:36px;margin:12px 0 14px}
 .rule b{color:#F2C14E}
 .rule p{font-size:15px}
 .rule .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2C14E;font-weight:700}
-section{padding:34px 0 6px}
+section{padding:34px 0 6px;scroll-margin-top:130px}
 h2{font-size:27px;margin-bottom:10px}
 .sub{color:#4A534A;font-size:16px;margin-bottom:18px}
 .phone{background:#fff;border:1px solid #E7DFCE;border-radius:22px;box-shadow:0 14px 34px rgba(24,32,25,.12);overflow:hidden;margin:18px 0}
@@ -54,12 +58,21 @@ h2{font-size:27px;margin-bottom:10px}
 .approve:disabled{background:#D8D2C0;color:#6B6557;cursor:default}
 .sent{display:none;font-size:14px;font-weight:700;color:#2E6B4F;margin-top:8px}
 .sent.show{display:block}
-.brief{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:18px;margin:16px 0}
-.brief h3{font-size:19px;margin-bottom:8px}
-.brief ul{list-style:none}
-.brief li{padding:9px 0;border-top:1px solid #F0EADD;font-size:15px}
-.brief li:first-child{border-top:0}
-.brief li b{color:#182019}
+.screen{background:#F7F3E8}
+.status{display:flex;justify-content:space-between;padding:10px 16px 2px;font-size:12px;color:#7A7263;font-weight:700}
+.chat-head{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;border-bottom:1px solid #EDE6D3}
+.chat-head .av{width:34px;height:34px;border-radius:50%;background:#182019;color:#F2C14E;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;flex:0 0 auto}
+.chat-head b{font-size:15px}
+.chat-head small{display:block;font-size:12px;color:#7A7263;font-weight:400}
+.brief-card{margin:14px;background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:16px}
+.brief-card h3{font-size:18px;margin-bottom:8px}
+.brow{display:flex;gap:10px;padding:9px 0;border-top:1px solid #F0EADD;font-size:14px;align-items:flex-start}
+.brow:first-of-type{border-top:0}
+.b-ico{flex:0 0 26px;height:26px;border-radius:8px;background:#F1EBDD;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.brow b{color:#182019}
+.screen .approve{margin:0 14px 6px}
+.screen .sent{margin:0 14px 6px}
+.cap{font-size:13px;color:#7A7263;text-align:center;padding:8px 16px 16px}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1EBDD;color:#6B5636;margin-left:6px;white-space:nowrap}
 .pill.green{background:#DDEEE3;color:#2E6B4F}
 .pill.amber{background:#FCEFC8;color:#8A6408}
@@ -71,11 +84,12 @@ h2{font-size:27px;margin-bottom:10px}
 .job .ex b{color:#182019}
 .job .flow{margin-top:10px;font-size:14px;color:#3D463D}
 .job .flow b{color:#2E6B4F}
-.steps{display:grid;gap:12px}
-.step{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px;display:flex;gap:14px}
-.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:#182019;color:#F2C14E;font-family:Georgia,serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
-.step h3{font-size:18px;margin-bottom:4px}
-.step p{font-size:15px;color:#4A534A}
+.tl{position:relative;margin-left:17px;padding-left:26px;border-left:2px solid #E7DFCE;display:grid;gap:12px}
+.tl .step{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px;position:relative}
+.tl .step::before{content:"";position:absolute;left:-35px;top:20px;width:14px;height:14px;border-radius:50%;background:#E39A1B;border:3px solid #FBF7EF;box-shadow:0 0 0 2px #E39A1B}
+.tl .step h3{font-size:18px;margin-bottom:4px}
+.tl .step p{font-size:15px;color:#4A534A}
+.tl .step .n{position:absolute;left:-35px;top:22px;width:14px;height:14px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tools span{background:#fff;border:1px solid #E7DFCE;border-radius:999px;padding:7px 13px;font-size:14px}
 .note{font-size:13px;color:#7A7263;margin-top:14px}
@@ -99,7 +113,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <header class="site"><div class="head-in">
 <a class="logo" href="index.html" aria-label="AnswerGate home">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
-<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<span>AnswerGate<small>AI assistant for small businesses</small></span></a>
 <a class="cta-top" href="start.html">Try free</a>
 </div>
 <nav class="site"><div class="nav-in">
@@ -111,10 +125,10 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </div></nav>
 </header>
 <main class="wrap">
-<section class="hero">
+<section class="hero rise">
 <p class="eyebrow">How it works</p>
 <h1>It reads your business. It drafts. You approve.</h1>
-<p class="lede">No dashboard to learn, no new software to live in. AnswerGate works inside the tools you already use, talks to you by text, and never sends a word to a client until you say so. Here is the whole thing, step by step.</p>
+<p class="lede">No dashboard to learn, no new software to live in. AnswerGate works inside the tools you already use, talks to you by text, and never sends a word to a client until you say so. Here is the whole thing, step by step — for cleaners, trades, salons, photographers, planners, and repair shops.</p>
 <div class="rule">
 <p class="k">The iron rule — on every page of this site</p>
 <p><b>AnswerGate drafts. You approve.</b> Nothing — no text, no email, no reminder — reaches a client without your OK. Ever.</p>
@@ -127,53 +141,68 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <div class="card">
 <h3>What it connects to</h3>
 <ul>
-<li><b>Email</b> — where your inquiries and client threads live</li>
-<li><b>Calendar</b> — your jobs, visits, and openings</li>
-<li><b>Books &amp; invoices</b> — what's owed, what's paid, what's late</li>
-<li><b>CRM</b> — your client list and their history with you</li>
-<li><b>SMS, iMessage, WhatsApp</b> — where it talks to you, and where approved messages go out</li>
+<li><b>Gmail</b> — where your inquiries and client threads live</li>
+<li><b>Google Calendar, Calendly, Acuity Scheduling</b> — your jobs, visits, and openings</li>
+<li><b>QuickBooks, FreshBooks</b> — what's owed, what's paid, what's late</li>
+<li><b>HubSpot, Zoho CRM, Square</b> — your client list and their history with you</li>
+<li><b>Google Sheets, Google Drive, Slack</b> — your records and your team chat</li>
+<li><b>iMessage, WhatsApp, SMS</b> — where it talks to you, and where approved messages go out</li>
 </ul>
 </div>
 <p class="sub">You choose what it can see, tool by tool. You can disconnect any tool anytime, and AnswerGate stops reading it at once. It never moves your data anywhere else — it works with what you already have.</p>
-<div class="tools"><span>Email</span><span>Calendar</span><span>Books &amp; invoices</span><span>CRM</span><span>SMS</span><span>iMessage</span><span>WhatsApp</span></div>
+<div class="tools"><span>Gmail</span><span>Google Calendar</span><span>QuickBooks</span><span>FreshBooks</span><span>HubSpot</span><span>Zoho CRM</span><span>Square</span><span>Calendly</span><span>Acuity Scheduling</span><span>Google Sheets</span><span>Google Drive</span><span>Slack</span></div>
 </section>
 
 <section>
-<h2>2. Your morning brief</h2>
-<p class="sub">Before you start, one short text. It is the first thing AnswerGate does every day — and the proof, every morning, that it is working.</p>
-<div class="brief">
-<h3>Good morning — Thursday, December 24 <span class="pill green">Sample demo</span></h3>
-<ul>
-<li><b>2 new inquiries</b> came in overnight — one asked about Saturday. <span class="pill green">Drafts ready</span></li>
-<li><b>1 invoice is 3 days late</b> — $240, from the Johnson job. <span class="pill amber">Reminder drafted</span></li>
-<li><b>Today:</b> 3 jobs on the calendar. The 2:00 visit moved to 4:00. <span class="pill">Calendar checked</span></li>
-<li><b>1 thread went quiet</b> — the quote from Tuesday still has no reply. <span class="pill amber">Nudge drafted</span></li>
-</ul>
+<h2>2. Your morning brief — and your evening brief</h2>
+<p class="sub">Two short texts bookend your day. The morning brief is the first thing AnswerGate does every day — and the proof, every morning, that it is working. The evening brief closes the day: what got done, what is still waiting, and what's already lined up for tomorrow.</p>
+<div class="phone">
+<div class="phone-bar"><span>AnswerGate</span><span><b>Sample demo</b> · your phone</span></div>
+<div class="screen">
+<div class="status"><span>9:41</span><span>AnswerGate · now</span><span>5G</span></div>
+<div class="chat-head"><div class="av">A</div><div><b>AnswerGate</b><small>AI assistant · texts you like a teammate</small></div></div>
+<div class="brief-card">
+<h3>Good morning — Thursday, December 24</h3>
+<div class="brow"><div class="b-ico">✉</div><div><b>2 new inquiries</b> came in overnight — one asked about Saturday. <span class="pill green">Drafts ready</span></div></div>
+<div class="brow"><div class="b-ico">$</div><div><b>1 invoice is 3 days late</b> — $240, from the Johnson job. <span class="pill amber">Reminder drafted</span></div></div>
+<div class="brow"><div class="b-ico">▦</div><div><b>Today:</b> 3 jobs on the calendar. The 2:00 visit moved to 4:00.</div></div>
+<div class="brow"><div class="b-ico">↩</div><div><b>1 thread went quiet</b> — the quote from Tuesday still has no reply. <span class="pill amber">Nudge drafted</span></div></div>
 </div>
-<p class="sub">Every line in the brief comes with its draft already attached. You read the brief, tap approve on the ones you want sent, and get on with your day.</p>
+<button class="approve" onclick="this.disabled=true;this.textContent='Approved ✓ — 3 drafts sent';this.nextElementSibling.classList.add('show')">Approve all 3 drafts</button>
+<p class="sent">Sent 7:02 AM — from your business number ✓</p>
+<p class="cap">Your morning brief, as it arrives on your phone. A sample from the demo — nothing was sent.</p>
+</div>
+</div>
+<div class="card">
+<h3>The evening brief — what got done, what is still waiting</h3>
+<p>When the day ends, one more short message. It is the day's honest close-out — not a reminder, a brief: what got done today, what is still waiting, and what's already lined up for tomorrow, so nothing slips to next week.</p>
+<p style="margin-top:10px;background:#F7F3E8;border-radius:10px;padding:10px 12px;font-size:14px;color:#3D463D"><b>Example — 6:00 PM:</b> “Today: 3 jobs done, 1 invoice paid, 2 replies still waiting. Tomorrow: 2 jobs, 1 quote to close. Two drafts are waiting on your OK.”</p>
+</div>
+<p class="sub">Every line in each brief comes with its draft already attached. You read the brief, tap approve on the ones you want sent, and get on with your day.</p>
 </section>
 <section>
-<h2>3. The seven jobs, worked through</h2>
+<h2>3. The eight jobs, worked through</h2>
 <p class="sub">Every job runs the same way: AnswerGate watches, drafts, and waits. You approve, it goes out. Here is each one, start to finish.</p>
 <div class="jobs">
-<div class="job"><h3>Lead follow-up</h3><p>A new inquiry lands in your email. AnswerGate reads what the person asked, checks your calendar for an opening, and drafts a reply in your voice.</p><p class="flow"><b>Same day:</b> first reply drafted within minutes. <b>Around day 3:</b> a gentle nudge if there's no answer. <b>Around a week later:</b> a closing note that leaves the door open.</p><p class="ex"><b>Example:</b> “Hi Sarah, yes — Saturday morning is open. I can hold 9:00 for you. Want me to book it?”</p></div>
-<div class="job"><h3>Missed-call text-back</h3><p>A call comes in while you're on a job and you can't take it. AnswerGate sees the missed call and drafts a text back from your own business number.</p><p class="flow"><b>Within seconds:</b> the draft is ready. <b>You approve:</b> it goes out. <b>If they reply:</b> AnswerGate drafts the next step — a booking, a question, a callback time.</p><p class="ex"><b>Example:</b> “Sorry I missed your call — what can I help you with today? I can book you in if you'd like.”</p></div>
-<div class="job"><h3>Payment reminders</h3><p>AnswerGate reads what's owed in your books and drafts a friendly reminder for each stage — never a demand, always in your voice.</p><p class="flow"><b>Before it's due:</b> a polite heads-up. <b>On the due day:</b> a short reminder with the amount. <b>Days late:</b> a firmer nudge. <b>Final:</b> a last note before you decide what to do next.</p><p class="ex"><b>Example:</b> “Hi Johnsons — just a note that the $240 from Tuesday is due. Here's the link to pay when you're ready.”</p></div>
-<div class="job"><h3>Proposal follow-up</h3><p>A quote or proposal sits unanswered. AnswerGate watches it and follows the same steady cadence — a check-in, then a close — so good quotes don't die in an inbox.</p><p class="flow"><b>Around day 3:</b> “Still thinking it over?” <b>Around a week later:</b> a closing note that offers to hold the date or let it go.</p><p class="ex"><b>Example:</b> “Still thinking it over? Happy to hold your date through Friday.”</p></div>
-<div class="job"><h3>Recurring jobs, said once</h3><p>Tell it once in a text and it repeats every week. No setup screens, no schedules to build, no app to open.</p><p class="flow"><b>You say it:</b> “Every Monday at 8, check my week and chase unpaid invoices.” <b>Every Monday at 8:</b> it does it, and sends you the drafts to approve.</p><p class="ex"><b>Example:</b> Monday 8:00 AM — your week ahead, what's unpaid, and the reminders ready to approve.</p></div>
-<div class="job"><h3>Review requests</h3><p>After a job goes well and the payment lands, AnswerGate drafts a short ask for a review — and, when a review comes in, a first draft of your reply.</p><p class="flow"><b>After the job is paid:</b> a review ask, in your voice. <b>When they reply:</b> a thank-you draft, ready for your OK.</p><p class="ex"><b>Example:</b> “Glad the clean went well! If you have a minute, a short review would mean a lot.”</p></div>
-<div class="job"><h3>The daily brief, every day</h3><p>The job that ties them all together. Every morning, one message: what changed, what's due, what needs a reply — with the drafts attached.</p><p class="flow"><b>Overnight:</b> it checks your inbox and calendar. <b>Morning:</b> the brief arrives. <b>You:</b> approve what you want sent, ignore the rest.</p><p class="ex"><b>Example:</b> “Two new inquiries, one invoice 3 days late, and your 2:00 moved to 4:00.”</p></div>
+<div class="job rise"><h3>The morning brief</h3><p>Before you start, one short message: what changed overnight, what's due today, what needs a reply — with the drafts already attached.</p><p class="flow"><b>Overnight:</b> it checks your inbox and calendar. <b>Morning:</b> the brief arrives. <b>You:</b> approve what you want sent.</p><p class="ex"><b>Example:</b> “Two new inquiries, one invoice 3 days late, and your 2:00 moved to 4:00.”</p></div>
+<div class="job rise d1"><h3>The evening brief</h3><p>When the day ends, one more short message: what got done today, what is still waiting, and what's already lined up for tomorrow.</p><p class="flow"><b>At day's end:</b> the brief arrives. <b>You:</b> see what's done, what's waiting, and what's next — nothing slips to next week.</p><p class="ex"><b>Example:</b> “Today: 3 jobs done, 1 invoice paid, 2 replies still waiting. Tomorrow: 2 jobs, 1 quote to close.”</p></div>
+<div class="job rise d2"><h3>Lead follow-up</h3><p>A new inquiry lands in your email. AnswerGate reads what the person asked, checks your calendar for an opening, and drafts a reply in your voice.</p><p class="flow"><b>Same day:</b> first reply drafted within minutes. <b>Around day 3:</b> a gentle nudge if there's no answer. <b>Around a week later:</b> a closing note that leaves the door open.</p><p class="ex"><b>Example:</b> “Hi Sarah, yes — Saturday morning is open. I can hold 9:00 for you. Want me to book it?”</p></div>
+<div class="job rise"><h3>Missed-call text-back</h3><p>A call comes in while you're on a job and you can't take it. AnswerGate sees the missed call and drafts a text back from your own business number.</p><p class="flow"><b>Within seconds:</b> the draft is ready. <b>You approve:</b> it goes out. <b>If they reply:</b> AnswerGate drafts the next step — a booking, a question, a callback time.</p><p class="ex"><b>Example:</b> “Sorry I missed your call — what can I help you with today? I can book you in if you'd like.”</p></div>
+<div class="job rise d1"><h3>Payment reminders</h3><p>AnswerGate reads what's owed in your books and drafts a friendly reminder for each stage — never a demand, always in your voice.</p><p class="flow"><b>Before it's due:</b> a polite heads-up. <b>On the due day:</b> a short reminder with the amount. <b>Days late:</b> a firmer nudge. <b>Final:</b> a last note before you decide what to do next.</p><p class="ex"><b>Example:</b> “Hi Johnsons — just a note that the $240 from Tuesday is due. Here's the link to pay when you're ready.”</p></div>
+<div class="job rise d2"><h3>Proposal follow-up</h3><p>A quote or proposal sits unanswered. AnswerGate watches it and follows the same steady cadence — a check-in, then a close — so good quotes don't die in an inbox.</p><p class="flow"><b>Around day 3:</b> “Still thinking it over?” <b>Around a week later:</b> a closing note that offers to hold the date or let it go.</p><p class="ex"><b>Example:</b> “Still thinking it over? Happy to hold your date through Friday.”</p></div>
+<div class="job rise"><h3>Recurring jobs, said once</h3><p>Tell it once in a text and it repeats every week. No setup screens, no schedules to build, no app to open.</p><p class="flow"><b>You say it:</b> “Every Monday at 8, check my week and chase unpaid invoices.” <b>Every Monday at 8:</b> it does it, and sends you the drafts to approve.</p><p class="ex"><b>Example:</b> Monday 8:00 AM — your week ahead, what's unpaid, and the reminders ready to approve.</p></div>
+<div class="job rise d1"><h3>Review asks</h3><p>After a job goes well and the payment lands, AnswerGate drafts a short ask for a review — and, when a review comes in, a first draft of your reply.</p><p class="flow"><b>After the job is paid:</b> a review ask, in your voice. <b>When they reply:</b> a thank-you draft, ready for your OK.</p><p class="ex"><b>Example:</b> “Glad the clean went well! If you have a minute, a short review would mean a lot.”</p></div>
 </div>
 </section>
 <section>
 <h2>4. The approval flow — step by step</h2>
 <p class="sub">This is the part that matters most. Watch a single message travel from a client to your phone — and see exactly where it stops until you say so.</p>
-<div class="steps">
-<div class="step"><div class="n">1</div><div><h3>Something happens</h3><p>A lead writes in, a call is missed, an invoice goes late, a quote goes quiet. AnswerGate sees it in the tool where it happened.</p></div></div>
-<div class="step"><div class="n">2</div><div><h3>AnswerGate drafts</h3><p>It writes the reply, reminder, or follow-up in your voice — using the person's name, what they asked, and what your calendar and books say.</p></div></div>
-<div class="step"><div class="n">3</div><div><h3>It texts the draft to you</h3><p>The draft arrives in your text thread, with the context beside it. No app to open, no inbox to check.</p></div></div>
-<div class="step"><div class="n">4</div><div><h3>You approve — or change it</h3><p>Tap approve, and it goes out from your business number or email, in your name. Change a word first, and it goes out with your change. Say nothing, and nothing goes out.</p></div></div>
-<div class="step"><div class="n">5</div><div><h3>It tells you what happened</h3><p>Sent, delivered, replied — or still waiting. The thread stays in your text history, so you always know where every client stands.</p></div></div>
+<div class="tl">
+<div class="step rise"><h3>1. Something happens</h3><p>A lead writes in, a call is missed, an invoice goes late, a quote goes quiet. AnswerGate sees it in the tool where it happened.</p></div>
+<div class="step rise d1"><h3>2. AnswerGate drafts</h3><p>It writes the reply, reminder, or follow-up in your voice — using the person's name, what they asked, and what your calendar and books say.</p></div>
+<div class="step rise d2"><h3>3. It texts the draft to you</h3><p>The draft arrives in your text thread, with the context beside it. No app to open, no inbox to check.</p></div>
+<div class="step rise d3"><h3>4. You approve — or change it</h3><p>Tap approve, and it goes out from your business number or email, in your name. Change a word first, and it goes out with your change. Say nothing, and nothing goes out.</p></div>
+<div class="step rise"><h3>5. It tells you what happened</h3><p>Sent, delivered, replied — or still waiting. The thread stays in your text history, so you always know where every client stands.</p></div>
 </div>
 <div class="phone">
 <div class="phone-bar"><span>Approval flow</span><span><b>Sample demo</b> · try it</span></div>
@@ -207,17 +236,17 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </div>
 </section>
 
-<div class="final">
+<div class="final rise">
 <h2>See it work on your own business.</h2>
 <p>Start free — 1,000 credits a month, no card. Connect one tool, get tomorrow's brief, approve your first reply.</p>
 <a class="btn gold" href="start.html">Start free — no card</a>
 </div>
 </main>
 <footer class="site"><div class="wrap">
-<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<p><b>AnswerGate</b> — the AI assistant for small businesses. A Sam Mac Group product.</p>
 <nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
 <p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
-<p>© 2026 AnswerGate</p>
+<p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 </body>
 </html>
