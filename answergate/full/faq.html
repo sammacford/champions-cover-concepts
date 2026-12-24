@@ -52,14 +52,14 @@ footer.site{border-top:1px solid #E7DFCE;padding:22px 0 40px;font-size:13px;colo
 footer.site b{color:#4A534A}
 footer.site nav{margin:10px 0}
 footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoration:none}
-@media(min-width:640px){h1{font-size:44px}}
+@media(min-width:640px){h1{font-size:44px}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.rise{animation:rise .55s ease both}@media(prefers-reduced-motion:reduce){.rise{animation:none}}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chips a{background:#fff;border:1px solid #E7DFCE;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:#4A534A;text-decoration:none}.draft{border:1px dashed #C9A227;background:#FFFDF4;border-radius:14px;padding:12px 14px;margin:16px 0}.draft .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8A6408}.draft p{font-size:15px;margin:6px 0 10px}.approve{display:inline-block;background:#E39A1B;color:#182019;border:0;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit}.approve:disabled{background:#D8D2C0;color:#6B6557;cursor:default}.sent{display:none;font-size:14px;font-weight:700;color:#2E6B4F;margin-top:8px}.sent.show{display:block}section[id]{scroll-margin-top:130px}
 </style>
 </head>
 <body>
 <header class="site"><div class="head-in">
 <a class="logo" href="index.html" aria-label="AnswerGate home">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
-<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<span>AnswerGate<small>AI assistant for small businesses</small></span></a>
 <a class="cta-top" href="start.html">Try free</a>
 </div>
 <nav class="site"><div class="nav-in">
@@ -71,7 +71,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </div></nav>
 </header>
 <main class="wrap">
-<section class="hero">
+<section class="hero rise">
 <p class="eyebrow">FAQ</p>
 <h1>Questions, answered straight.</h1>
 <p class="lede">The approval promise first — then everything else: how it works, what it costs, what it connects to, and what it is not.</p>
@@ -82,7 +82,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </section>
 
 <section class="faq">
-<h2>The approval promise</h2>
+<div class="chips"><a href="#approval">The approval promise</a><a href="#how">How it works</a><a href="#pricing">Pricing &amp; credits</a><a href="#who">Who it's for</a></div><h2 id="approval">The approval promise</h2>
 <p class="sub">Start here. If you only read one part of this page, read this one.</p>
 <details open><summary>Will AnswerGate message my clients without asking me?</summary><p><b>No. Never.</b> AnswerGate drafts every message and waits for your OK. Nothing — no text, no email, no reminder — reaches a client until you approve it. You can also pause any job or switch it off entirely.</p></details>
 <details><summary>What if I don't approve a draft?</summary><p>Then nothing happens. The draft sits in your thread, the client sees nothing, and the job waits. You can approve it later, change it first, or let it go — the choice is yours every time.</p></details>
@@ -91,7 +91,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <details><summary>Can I stop it from contacting a particular person?</summary><p>Yes. Tell it once — “don't contact this person” — and it won't. It remembers who you've said not to reach, and it never overrides that.</p></details>
 </section>
 <section class="faq">
-<h2>How it works</h2>
+<h2 id="how">How it works</h2>
 <details><summary>Do I need to learn new software?</summary><p>No. There is no dashboard to live in. You text AnswerGate the way you'd text a person on your team, and it works inside the email, calendar, books, and CRM you already use.</p></details>
 <details><summary>How do I talk to it?</summary><p>By text — SMS, iMessage, or WhatsApp. Ask it in plain words: “Who owes me money?” “Book the Saturday caller.” “Remind me what's due this week.” It answers in the same thread.</p></details>
 <details><summary>What is the morning brief?</summary><p>One short text each morning: what changed overnight, what's due today, what needs a reply — with the drafts already attached. It's the first thing AnswerGate does every day.</p></details>
@@ -101,7 +101,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </section>
 
 <section class="faq">
-<h2>Pricing and credits</h2>
+<h2 id="pricing">Pricing and credits</h2>
 <details><summary>Is the free plan really free?</summary><p>Yes. 1,000 credits a month, no credit card, no time limit. If the work grows past 1,000 credits, you move up — or add credits for a busy month.</p></details>
 <details><summary>What is a credit?</summary><p>Credits count the work: a small job takes a few credits, a bigger job takes more. A morning brief, a drafted reply, a payment reminder — a few credits each. Research across the web or a long document takes more.</p></details>
 <details><summary>Do my monthly credits roll over?</summary><p>No. Your plan's credits refill each month and reset. Credits you buy on top of your plan are different — those stay good for 12 months.</p></details>
@@ -110,7 +110,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <details><summary>Does it cost more if I add a team member?</summary><p>No. There are no per-seat charges. You pay for the work AnswerGate does, not for how many people are in the business.</p></details>
 </section>
 <section class="faq">
-<h2>Who it's for — and what it is not</h2>
+<h2 id="who">Who it's for — and what it is not</h2>
 <details><summary>Who is AnswerGate for?</summary><p>Owners who do the work themselves and whose phone never stops — cleaners, trades, salons, photographers, planners, repair shops, and any small business whose day is full of leads, calls, and invoices.</p></details>
 <details><summary>Who is it not for?</summary><p>Businesses that want a phone answered live, or a team that wants a shared dashboard to work in all day. AnswerGate is one owner, one text thread, one approval at a time.</p></details>
 <details><summary>Does it replace my CRM or my books?</summary><p>No. It reads them and drafts from them. Your email stays your email, your books stay your books. It never moves your data into a new system you have to learn.</p></details>
@@ -118,23 +118,23 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </section>
 
 <section>
-<div class="card">
+<h3 style="font-size:19px;margin:18px 0 10px">The rule, in one picture</h3><div class="draft"><p class="tag">Draft — waiting on you</p><p>“Hi Sarah, yes — Saturday morning is open. I can hold 9:00 for you. Want me to book it?”</p><button class="approve" onclick="this.disabled=true;this.textContent='Approved ✓';this.nextElementSibling.classList.add('show')">Approve &amp; send</button><p class="sent">Sent — from your business number ✓</p></div><div class="card">
 <h3>Still stuck?</h3>
 <p>Try the demo on the home page — it is the product, and it takes a minute. Or start free: connect one tool, get tomorrow's brief, and approve your first reply. The free plan needs no card.</p>
 </div>
 </section>
 
-<div class="final">
+<div class="final rise">
 <h2>Let it answer. You decide.</h2>
 <p>Start free today — 1,000 credits a month, no card, nothing to install.</p>
 <a class="btn gold" href="start.html">Start free — no card</a>
 </div>
 </main>
 <footer class="site"><div class="wrap">
-<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<p><b>AnswerGate</b> — the AI assistant for small businesseses.</p>
 <nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
 <p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
-<p>© 2026 AnswerGate</p>
+<p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 </body>
 </html>
