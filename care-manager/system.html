@@ -117,12 +117,17 @@ async function save(t,row,id){
 async function refresh(msg,anchor){await load();render();if(anchor)$(anchor)?.scrollIntoView();if(msg)notify(msg)}
 async function run(fn){if(busy){notify('Please wait for the current action to finish.');return}busy=true;let e=epoch;try{await fn()}catch(x){if(e===epoch)notify(x.message||'Please retry')}finally{if(e===epoch)busy=false}}
 root.addEventListener('click',e=>{let b=e.target.closest('[data-i]');if(b){e.preventDefault();run(actions[+b.dataset.i])}})
+function setDoor(route){
+ try{history.replaceState(null,'',location.href.split('#')[0]+(route?'#'+route:''))}catch{}
+}
 function front(){
+ setDoor('')
  epoch++;busy=false;me=secret=token=card=stripe=null;D=empty();actions=[];queue=[];selected=filterWeek='';offline=false;away=true;notify('');root.innerHTML=$('front').innerHTML;
  for(let k in names)$('open-'+k).onclick=()=>gate(k)
  window.scrollTo(0,0)
 }
 function gate(k){
+ setDoor(k==='family'?'patient':'')
  actions=[]
  root.innerHTML=`<main id=gate><small>Champions Care Manager</small><h1>${names[k]} sign in</h1>${demo?`<aside>DEMO • EXAMPLE accounts<br><b>${({family:'family@example.com<br>ruth@example.com',shift:'jade@example.com',office:'office@example.com'})[k]}</b><br>Password: <b>demo1234</b></aside>`:''}${field('email','Email','email')+field('password','Password','password')}<p role=alert id=error></p>${btn('Sign in',login)}${newPath(k)}<a href="#" data-i="${actions.push(front)-1}">Back to the three doors</a></main>`
  $('gate').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run(login)}}
@@ -238,13 +243,26 @@ async function pay(p){
  })
  card.mount('#card')
 }
+function patientHistory(f){
+ if(!demo||me?.role!=='family'||f.user_id!==me.id)return ''
+ const days=f.client_id==='c1'?[
+ [23,'128/82','Walk to the mailbox',15,'Went well — steady on her feet.'],
+ [22,'126/80','Chair exercises',10,'Completed seated movements with a short break.'],
+ [21,'132/84','Garden walk',12,'Paused to rest on the bench.'],
+ [20,'124/78','Chair exercises',15,'Comfortable pace throughout.'],
+ [19,'130/80','Walk to the mailbox',10,'Walked with her walker and returned home.']]:[]
+ function entries(id,title,body){return section(id,title,days.length?days.map((r,i)=>box('December '+r[0]+', 2026',body(r,i))).join(''):'<p>No entries yet.</p>')}
+ return entries('pressures','Daily blood pressures',([d,bp],i)=>line('Time','8:'+['15','20','10','25','30'][i]+' AM')+line('Reading',bp+' mmHg')+line('Taken by','Jade W.'))+
+ entries('medications','Medications given',()=>line('Medication','Lisinopril')+line('Dose','10 mg')+line('Time given','8:00 AM')+line('Given by','Jade W.'))+
+ entries('workouts','Workout routines',([d,bp,activity,duration,notes])=>line('Activity',activity)+line('Duration',duration+' minutes')+'<p>'+esc(notes)+'</p>')
+}
 function family(){
  let f=D.family_contacts[0],c=find('clients',f.client_id),s=D.shifts.filter(x=>Date.parse(x.starts)>now()).sort((a,b)=>Date.parse(a.starts)-Date.parse(b.starts))[0],notes=D.visit_notes.filter(n=>day(n.at)===today()).sort(byDate),w=D.time_entries.filter(t=>inWeek(t)&&t.status!=='Pending'),up=D.weekly_updates.filter(u=>u.sent).sort((a,b)=>Date.parse(b.sent)-Date.parse(a.sent))[0]
  return box('Family view • '+me.name,'<h1>'+esc(c.name)+'</h1>You see only your loved one’s notes.'+line('Service',c.service)+line('Next visit',s?stamp(s.starts):'To be scheduled')+(demo?line('Caregiver',f.client_id==='c1'?'Jade W.':f.client_id==='c0'?'Maya R.':'To be scheduled'):' '),'hero')+
  section('daily','Today’s notes',notes.map(n=>box(time(n.at)+' • '+n.task,esc(n.body))).join('')||'No entries yet.')+
  box('This week',line('Verified visits',w.length)+line('Hours',hrs(sum(w,t=>t.minutes)))+w.map(t=>line(day(visit(t.shift_id).starts),hrs(t.minutes)+' h')).join('')+line('Weekly update email',up?'Last sent '+day(up.sent):'Awaiting update'))+
  section('payment','Weekly payment',D.payments.sort((a,b)=>b.week.localeCompare(a.week)).map(p=>box('Week of '+p.week,line('Verified hours',hrs(p.minutes))+line('Amount due',money(p.billed-p.paid))+(p.paid===p.billed?chip(demo?'Paid for this week (Demo)':'Paid')+line(day(p.paid_at||now()),'Paid '+money(p.paid)):demo&&!f.payer?chip('Payment by designated payer'):`<div id="stripe${p.id}"><small>${demo?'DEMO • No real charge':'Stripe test mode'}</small><br>${btn('Pay '+money(p.billed-p.paid)+' · Stripe',()=>pay(p))}</div>`))).join('')||'No outstanding invoices.')+
- box('Write a note to the office',field('letter','Message','area')+btn('Send note to the office',async()=>{check('letter');await save('family_notes',{contact_id:f.id,body:val('letter'),...demo?{at:iso(now())}:{}});await refresh('Sent to the office')})+D.family_notes.sort(byDate).map(n=>line('Sent to the office • '+stamp(n.at),n.body)).join(''))+members(f)
+ patientHistory(f)+box('Write a note to the office',field('letter','Message','area')+btn('Send note to the office',async()=>{check('letter');await save('family_notes',{contact_id:f.id,body:val('letter'),...demo?{at:iso(now())}:{}});await refresh('Sent to the office')})+D.family_notes.sort(byDate).map(n=>line('Sent to the office • '+stamp(n.at),n.body)).join(''))+members(f)
 }
 
 const safeName=n=>demo?n.split(' ')[0]+(n.includes(' ')?' '+n.split(' ').at(-1)[0]+'.':''):n
@@ -697,12 +715,23 @@ function newPath(k){
 function screen(k,title,body){
  root.innerHTML='<main id=gate><small>EXAMPLE · DEMO ONLY</small><h1>'+esc(title)+'</h1><aside>Use fictional details and a demo password. Reloading clears changes.</aside>'+body+'<p id=error role=alert></p>'+btn('Back to sign in',()=>gate(k),'soft')+btn('Back to the three doors',front,'soft')+'</main>';window.scrollTo(0,0)
 }
+const intakeFields=[
+ ['patient','Patient full name'],['dob','Date of birth','date'],['address','Home address'],['phone','Patient phone','tel'],
+ ['emName','Emergency contact name'],['emPhone','Emergency contact phone','tel'],['emRel','Emergency contact relationship'],
+ ['doctor','Primary doctor name'],['doctorPhone','Primary doctor phone','tel'],
+ ['conditions','Health conditions','area'],['meds','Current medications','area'],['allergies','Allergies','area'],['mobility','Mobility and exercise needs','area'],
+ ['service','Services requested','area'],['start','Requested start date','date'],['party','Responsible party name'],['rel','Responsible party relationship']]
+function intakeRecord(a){
+ if(!a.intake)return ''
+ return details('Full intake record',intakeFields.map(([k,label])=>'<p><small>'+esc(label)+'</small><br><span style="white-space:pre-wrap">'+esc(a.intake[k])+'</span></p>').join('')+line('Typed-name signature',a.intake.sig)+line('Signature date',a.signed))
+}
 function contractForm(){
+ setDoor('patient-intake')
  actions=[]
  screen('family','Client service agreement',field('ref','Already submitted? Enter your contract reference')+btn('Check contract status',()=>{let a=agreements.find(x=>x.ref&&x.ref===val('ref').toUpperCase());if(!a)throw Error('Check the contract reference.');contractStatus(a)},'soft')+
- '<hr>'+field('patient','Patient name')+field('party','Responsible party name')+field('rel','Relationship')+field('service','Services requested','area')+field('start','Requested start date','date')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+box('Your care agreement at a glance','<b>Services requested</b><p id="sumservice" style="white-space:pre-wrap"></p><b>Requested start date</b><p id="sumstart"></p><p>There is no long-term contract. You pay only for the help you need.</p><p>You can change or stop care at any time by calling the office at (346) 207-2323.</p>')+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
- check('patient party rel service start sig signed')
- let a={ref:code(),patient:safeName(val('patient')),party:safeName(val('party')),rel:val('rel'),service:val('service'),start:val('start'),sig:safeName(val('sig')),signed:val('signed')}
+ '<hr>'+intakeFields.map(([id,label,type])=>field(id,label,type)).join('')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+box('Your care agreement at a glance','<b>Services requested</b><p id="sumservice" style="white-space:pre-wrap"></p><b>Requested start date</b><p id="sumstart"></p><p>There is no long-term contract. You pay only for the help you need.</p><p>You can change or stop care at any time by calling the office at (346) 207-2323.</p>')+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
+ check(intakeFields.map(([id])=>id).join(' ')+' sig signed')
+ let a={ref:code(),intake:{...Object.fromEntries(intakeFields.map(([k])=>[k,val(k)])),sig:val('sig')},patient:safeName(val('patient')),party:safeName(val('party')),rel:val('rel'),service:val('service'),start:val('start'),sig:safeName(val('sig')),signed:val('signed')}
  agreements.unshift(a);contractStatus(a)
  }))
  for(let k of ['service','start']){
@@ -747,10 +776,10 @@ function members(f){
  })+'<p id=limit role=alert></p><div id=guestPane hidden>'+field('guest','Family member name')+field('relation','Relationship')+credentials(()=>createAccess(a,null,true))+'</div>':'')))
 }
 function contracts(){
- return grid(agreements,a=>box(a.patient,chip(a.accepted?'Accepted':'Pending',a.accepted?'':'warn')+line('Responsible party',a.party)+line('Relationship',a.rel)+line('Services requested',a.service)+line('Requested start',a.start||'Existing demo agreement')+line('Signature',a.sig||'Not recorded')+line('Signed',a.signed||'Not recorded')+line('Reference',a.ref||'Existing')+
+ return grid(agreements,a=>box(a.patient,chip(a.accepted?'Accepted':'Pending',a.accepted?'':'warn')+intakeRecord(a)+line('Responsible party',a.party)+line('Relationship',a.rel)+line('Services requested',a.service)+line('Requested start',a.start||'Existing demo agreement')+line('Signature',a.sig||'Not recorded')+line('Signed',a.signed||'Not recorded')+line('Reference',a.ref||'Existing')+
  '<b>'+countText(a)+'</b>'+people(a).map(x=>line(x.email,x.payer?'Payer':'Family')).join('')+(people(a).length>=4?'<p>'+fullMsg+'</p>':'')+(a.accepted?'':btn('Accept',async()=>{
  if(me?.role!=='office'||a.accepted)return
- a.client=await save('clients',{name:a.patient,service:a.service,active:true});a.accepted=true;await refresh('Contract accepted','contracts')
+ a.client=await save('clients',{name:a.patient,service:a.service,active:true,...(a.intake?{dob:a.intake.dob,address:a.intake.address,phone:a.intake.phone,emergency:[a.intake.emName,a.intake.emPhone,a.intake.emRel].join(' · '),allergies:a.intake.allergies}:{})});a.accepted=true;await refresh('Contract accepted','contracts')
  }))))
 }
 function applyForm(){
@@ -773,5 +802,14 @@ function staffPath(s,a){
  screen('shift',s?.name||a.name,(a?receipt(a)+line('Application',a.stage)+line('Keep this reference',a.ref):'')+(why?'<p>'+esc(why)+' A welcome letter must follow before sign-in.</p>':s.user_id?'<p>Your sign-in already exists.</p><p>Sign in with your email and password.</p>':letters.has(s.id)?chip('Welcome letter sent · simulated')+credentials(()=>createAccess(null,s)):'Welcome letter required.'))
 }
 
-front()
+function openDoor(){
+ const route=location.hash
+ if(route==='#patient-intake'&&demo)contractForm()
+ else if(route==='#patient'||route==='#patient-intake')gate('family')
+ else front()
+}
+window.addEventListener('hashchange',()=>{
+ if(!me&&['','#patient','#patient-intake'].includes(location.hash))openDoor()
+})
+openDoor()
 </script></body></html>
