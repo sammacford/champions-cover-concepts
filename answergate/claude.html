@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnswerGate — Your business, answered. Your word, final.</title>
+<meta name="description" content="AnswerGate is the AI assistant for small businesses. It watches your inbox, calendar, and books, drafts every reply, reminder, and follow-up — and nothing reaches a client until you say so.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{overflow-x:clip;background:#FBF7EF;color:#20261F;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:#182019}
+a{color:#2E6B4F}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.96);border-bottom:1px solid #E7DFCE}
+.head-in{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#182019;font-family:Georgia,serif;font-weight:700;font-size:22px}
+.logo svg{flex:0 0 auto}
+.logo small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A7263;font-weight:600}
+.cta-top{margin-left:auto;background:#E39A1B;color:#182019;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:999px;font-size:14px;white-space:nowrap}
+.hero{padding:38px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2E6B4F;font-weight:700}
+h1{font-size:36px;margin:12px 0 14px}
+h1 em{color:#B97F0E;font-style:normal}
+.lede{font-size:18px;color:#3D463D;max-width:560px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-block;background:#2E6B4F;color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px}
+.btn.gold{background:#E39A1B;color:#182019}
+.fine{font-size:13px;color:#7A7263}
+.rule{margin:26px 0 0;background:#182019;color:#FBF7EF;border-radius:14px;padding:16px 18px}
+.rule b{color:#F2C14E}
+.rule p{font-size:15px}
+.rule .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2C14E;font-weight:700}
+section{padding:34px 0 6px}
+h2{font-size:27px;margin-bottom:10px}
+.sub{color:#4A534A;font-size:16px;margin-bottom:18px}
+.phone{background:#fff;border:1px solid #E7DFCE;border-radius:22px;box-shadow:0 14px 34px rgba(24,32,25,.12);overflow:hidden;margin:18px 0}
+.phone-bar{background:#182019;color:#FBF7EF;padding:11px 16px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.phone-bar b{color:#F2C14E}
+.thread{padding:16px 14px 18px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.bubble.in{background:#F1EBDD;border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.out{background:#2E6B4F;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.bubble.gate{background:#FFF6DE;border:1px solid #E9C96A;border-bottom-left-radius:4px;align-self:flex-start}
+.bubble .who{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#7A7263;display:block;margin-bottom:3px}
+.bubble.gate .who{color:#8A6408}
+.bubble.out .who{color:#CFE8DA}
+.draft{border:1px dashed #C9A227;background:#FFFDF4;border-radius:14px;padding:12px 14px}
+.draft .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8A6408}
+.draft p{font-size:15px;margin:6px 0 10px}
+.approve{display:inline-block;background:#E39A1B;color:#182019;border:0;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit}
+.approve:disabled{background:#D8D2C0;color:#6B6557;cursor:default}
+.sent{display:none;font-size:14px;font-weight:700;color:#2E6B4F;margin-top:8px}
+.sent.show{display:block}
+.brief{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:18px;margin:16px 0}
+.brief h3{font-size:19px;margin-bottom:8px}
+.brief ul{list-style:none}
+.brief li{padding:9px 0;border-top:1px solid #F0EADD;font-size:15px}
+.brief li:first-child{border-top:0}
+.brief li b{color:#182019}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1EBDD;color:#6B5636;margin-left:6px;white-space:nowrap}
+.pill.green{background:#DDEEE3;color:#2E6B4F}
+.pill.amber{background:#FCEFC8;color:#8A6408}
+.jobs{display:grid;gap:12px}
+.job{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px}
+.job h3{font-size:19px;margin-bottom:6px}
+.job p{font-size:15px;color:#4A534A}
+.job .ex{margin-top:10px;background:#F7F3E8;border-radius:10px;padding:10px 12px;font-size:14px;color:#3D463D}
+.job .ex b{color:#182019}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{background:#fff;border:1px solid #E7DFCE;border-radius:16px;padding:18px;display:flex;gap:14px}
+.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:#182019;color:#F2C14E;font-family:Georgia,serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{font-size:15px;color:#4A534A}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools span{background:#fff;border:1px solid #E7DFCE;border-radius:999px;padding:7px 13px;font-size:14px}
+.toggle{display:flex;gap:8px;align-items:center;margin:16px 0}
+.toggle button{border:1px solid #D8D2C0;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:#20261F}
+.toggle button.on{background:#182019;color:#FBF7EF;border-color:#182019}
+.toggle .save{font-size:13px;color:#2E6B4F;font-weight:700}
+.plans{display:grid;gap:12px}
+.plan{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:20px}
+.plan.hot{border:2px solid #E39A1B;position:relative}
+.plan.hot::before{content:"MOST CHOSEN";position:absolute;top:-11px;left:18px;background:#E39A1B;color:#182019;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:20px}
+.plan .price{font-family:Georgia,serif;font-size:34px;margin:6px 0 2px}
+.plan .price small{font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#7A7263}
+.plan .per{font-size:13px;color:#7A7263;margin-bottom:10px}
+.plan ul{list-style:none;margin:10px 0 14px}
+.plan li{font-size:15px;padding:6px 0 6px 24px;position:relative}
+.plan li::before{content:"\2713";position:absolute;left:2px;color:#2E6B4F;font-weight:700}
+.plan .btn{display:block;text-align:center}
+.plan .btn.ghost{background:#fff;color:#182019;border:2px solid #182019}
+.note{font-size:13px;color:#7A7263;margin-top:14px}
+.faq details{background:#fff;border:1px solid #E7DFCE;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{font-size:15px;color:#4A534A;margin-top:8px}
+.final{background:#182019;color:#FBF7EF;border-radius:18px;padding:26px 22px;text-align:center;margin:34px 0 10px}
+.final h2{color:#FBF7EF;font-size:26px;margin-bottom:8px}
+.final p{color:#D8D2C0;margin-bottom:18px}
+footer.site{border-top:1px solid #E7DFCE;padding:22px 0 40px;font-size:13px;color:#7A7263}
+footer.site b{color:#4A534A}
+@media(min-width:640px){.jobs{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr 1fr}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="head-in">
+<a class="logo" href="#top" aria-label="AnswerGate home">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
+<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<a class="cta-top" href="#pricing">Try free</a>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero">
+<p class="eyebrow">For owners who do the work themselves</p>
+<h1>Your business, answered. <em>Your word, final.</em></h1>
+<p class="lede">AnswerGate is the AI assistant that watches your inbox, your calendar, and your books — and drafts every reply, reminder, and follow-up for you. It texts you like a person on your team. You read it, you approve it, and only then does it go out.</p>
+<div class="hero-ctas">
+<a class="btn" href="#pricing">Start free — no card</a>
+<a class="btn gold" href="#demo">See it work</a>
+</div>
+<p class="fine">Free plan: 1,000 credits a month. No credit card. Cancel anytime.</p>
+<div class="rule">
+<p class="k">The iron rule</p>
+<p><b>AnswerGate drafts. You approve.</b> Nothing — no text, no email, no reminder — reaches a client without your OK. Ever.</p>
+</div>
+</section>
+
+<section id="demo">
+<h2>Your morning, before you've had coffee</h2>
+<p class="sub">This is what AnswerGate sends you each morning. Every line below is a sample from the demo — try tapping the approve buttons to see how the rule works.</p>
+<div class="brief">
+<h3>Good morning — Thursday, December 24</h3>
+<ul>
+<li><b>2 new inquiries</b> came in overnight — one asked about Saturday. <span class="pill green">Drafts ready</span></li>
+<li><b>1 invoice is 3 days late</b> — $240, from the Johnson job. <span class="pill amber">Reminder drafted</span></li>
+<li><b>Today:</b> 3 jobs on the calendar. The 2:00 visit moved to 4:00. <span class="pill">Calendar checked</span></li>
+<li><b>1 thread went quiet</b> — the quote from Tuesday still has no reply. <span class="pill amber">Nudge drafted</span></li>
+</ul>
+</div>
+<div class="phone">
+<div class="phone-bar"><span>AnswerGate</span><span><b>Sample demo</b> · text thread</span></div>
+<div class="thread">
+<div class="bubble in"><span class="who">New lead · 8:12 AM</span>Hi! Do you have an opening this Saturday for a deep clean? We have family coming Sunday.</div>
+<div class="bubble gate"><span class="who">AnswerGate · draft for you</span>Here's a reply in your words — want me to send it?<br><br>“Hi Sarah, yes — Saturday morning is open. I can hold 9:00 for you. Want me to book it?”</div>
+<div class="draft">
+<p class="tag">Waiting on you — nothing sent yet</p>
+<p>Tap approve and this goes out from your business number, in your name.</p>
+<button class="approve" onclick="this.disabled=true;this.textContent='Approved ✓';this.nextElementSibling.classList.add('show')">Approve &amp; send</button>
+<p class="sent">Sent 8:14 AM — from your business number ✓</p>
+</div>
+<div class="bubble out"><span class="who">You · 8:14 AM</span>Approved. Book her in for 9:00 if she says yes.</div>
+</div>
+</div>
+<div class="phone">
+<div class="phone-bar"><span>Missed call · 9:41 AM</span><span><b>Sample demo</b></span></div>
+<div class="thread">
+<div class="bubble in"><span class="who">Missed call</span>(713) 555-0148 called while you were on a job. No message left.</div>
+<div class="bubble gate"><span class="who">AnswerGate · draft for you</span>Text back within seconds, from your number:<br><br>“Hi, this is Sam's Cleaning — sorry I missed your call. What can I help you with today? I can book you in if you'd like.”</div>
+<div class="draft">
+<p class="tag">Waiting on you — nothing sent yet</p>
+<button class="approve" onclick="this.disabled=true;this.textContent='Approved ✓';this.nextElementSibling.classList.add('show')">Approve &amp; send</button>
+<p class="sent">Sent 9:41 AM — text-back delivered ✓</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>What it does while you're on the job</h2>
+<p class="sub">Six jobs, every day, in the background. Each one ends the same way: a draft in front of you, and nothing sent until you say so.</p>
+<div class="jobs">
+<div class="job"><h3>The morning brief</h3><p>Before you start, one short message: what changed overnight, what's due today, what needs a reply — with the drafts already attached.</p><p class="ex"><b>Example:</b> “Two new inquiries, one invoice 3 days late, and your 2:00 moved to 4:00.”</p></div>
+<div class="job"><h3>Lead follow-up</h3><p>It spots a new inquiry the moment it lands and a quiet thread the moment it stalls, then drafts the reply in your voice — same day, a gentle nudge around day 3, a close around a week later.</p><p class="ex"><b>Example:</b> A Saturday question at 8:12 AM gets a reply drafted by 8:13 — you approve, it goes out.</p></div>
+<div class="job"><h3>Missed-call text-back</h3><p>A call you couldn't take gets a text back within seconds, from your own business number. It asks what the caller needs and offers a booking — so a missed call doesn't become a lost customer.</p><p class="ex"><b>Example:</b> “Sorry I missed your call — what can I help you with today?”</p></div>
+<div class="job"><h3>Payment reminders</h3><p>It reads what's owed in your books and drafts friendly reminders by stage — before it's due, on the due day, days late, and a final note. Each one is yours to approve first.</p><p class="ex"><b>Example:</b> $240, 3 days late — a short, polite nudge with the amount and a way to pay.</p></div>
+<div class="job"><h3>Proposal follow-up</h3><p>When a quote or proposal sits unanswered, it follows the same steady cadence — a check-in, then a close — so good quotes don't die in an inbox.</p><p class="ex"><b>Example:</b> “Still thinking it over? Happy to hold your date through Friday.”</p></div>
+<div class="job"><h3>Recurring jobs, said once</h3><p>Tell it once and it repeats every week: check the week ahead, chase what's unpaid, remind the team. No setup screens, no schedules to build — just say it in a text.</p><p class="ex"><b>Example:</b> “Every Monday at 8, check my week and chase unpaid invoices.”</p></div>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p class="sub">Three steps. No new software to learn, no dashboard to live in.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><h3>Connect what you already use</h3><p>Your email, your calendar, your books, your CRM. AnswerGate works inside the tools you already have — you choose what it can see, and you can disconnect any of them anytime.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3>Text it like a person on your team</h3><p>Ask it in plain words, by text — SMS, iMessage, or WhatsApp. “Who owes me money?” “Book the Saturday caller.” “Remind me what's due this week.” It answers in the same thread.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3>Approve before anything goes out</h3><p>Every reply, reminder, and follow-up arrives as a draft first. You read it, change it if you like, and approve it. Until you do, nothing reaches a client.</p></div></div>
+</div>
+<div class="tools"><span>Email</span><span>Calendar</span><span>Books &amp; invoices</span><span>CRM</span><span>SMS</span><span>iMessage</span><span>WhatsApp</span></div>
+<p class="note">AnswerGate connects to the tools small businesses already use. It never replaces them.</p>
+</section>
+<section id="pricing">
+<h2>Simple pricing, sized by how much work it does</h2>
+<p class="sub">Start free — no card. Move up when the work grows. Every plan does the same jobs; the bigger plans simply do more of them each month.</p>
+<div class="toggle">
+<button id="btnM" class="on" onclick="setBill('m')">Monthly</button>
+<button id="btnY" onclick="setBill('y')">Yearly</button>
+<span class="save">Yearly saves 20%</span>
+</div>
+<div class="plans">
+<div class="plan">
+<h3>Free</h3>
+<p class="price">$0<small> / month</small></p>
+<p class="per">Try it free — no credit card needed</p>
+<ul>
+<li>1,000 work credits a month</li>
+<li>Morning brief, every day</li>
+<li>Lead follow-up drafts</li>
+<li>Missed-call text-back drafts</li>
+<li>Payment reminder drafts</li>
+<li>1 connected tool</li>
+</ul>
+<a class="btn ghost" href="#top">Start free</a>
+</div>
+<div class="plan hot">
+<h3>Plus</h3>
+<p class="price" data-m="$19" data-y="$15">$19<small> / month</small></p>
+<p class="per">For owners with a steady flow of leads</p>
+<ul>
+<li>5,000 work credits a month</li>
+<li>Everything in Free</li>
+<li>Proposal follow-up</li>
+<li>Recurring jobs, said once</li>
+<li>Connect all your tools</li>
+<li>Text it from a group chat</li>
+</ul>
+<a class="btn" href="#top">Start Plus</a>
+</div>
+<div class="plan">
+<h3>Pro</h3>
+<p class="price" data-m="$49" data-y="$39">$49<small> / month</small></p>
+<p class="per">For busy weeks and bigger books</p>
+<ul>
+<li>15,000 work credits a month</li>
+<li>Everything in Plus</li>
+<li>Collect payment by link</li>
+<li>Your brand on what it sends</li>
+<li>First to try new features</li>
+</ul>
+<a class="btn" href="#top">Start Pro</a>
+</div>
+<div class="plan">
+<h3>Max</h3>
+<p class="price" data-m="$99" data-y="$79">$99<small> / month</small></p>
+<p class="per">For the most work, every month</p>
+<ul>
+<li>45,000 work credits a month</li>
+<li>Everything in Pro</li>
+<li>Research across the web and long documents</li>
+<li>Outreach lists</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="#top">Start Max</a>
+</div>
+</div>
+<p class="note">Credits are how the work is counted: a small job takes a few credits, a bigger job takes more. Monthly credits refill each month and don't roll over. Need more in a busy month? Add credits anytime — they stay good for 12 months.</p>
+</section>
+
+<section class="faq">
+<h2>Questions, answered straight</h2>
+<p class="sub">The approval promise first — then the rest.</p>
+<details open><summary>Will AnswerGate message my clients without asking me?</summary><p>No. Never. AnswerGate drafts every message and waits for your OK. Nothing — no text, no email, no reminder — reaches a client until you approve it. You can also pause any job or switch it off entirely.</p></details>
+<details><summary>Do I need to learn new software?</summary><p>No. There is no dashboard to live in. You text AnswerGate the way you'd text a person on your team, and it works inside the email, calendar, books, and CRM you already use.</p></details>
+<details><summary>What does it sound like when it writes for me?</summary><p>Like you. It learns how you write from your own messages and drafts in your voice — short and plain if that's you, warm if that's you. You can change any draft before it goes out.</p></details>
+<details><summary>Which tools does it work with?</summary><p>Your email, calendar, books and invoices, CRM, and your texting apps — SMS, iMessage, and WhatsApp. You choose what it can see, and you can disconnect any tool anytime.</p></details>
+<details><summary>How do the credits work?</summary><p>Credits count the work: small jobs take a few, bigger jobs take more. Your plan's credits refill every month. If you run low, AnswerGate tells you before anything stops — and credits you add stay good for 12 months.</p></details>
+<details><summary>What kinds of businesses is it for?</summary><p>Small businesses where the owner does the work and the phone never stops — cleaners, trades, salons, photographers, planners, repair shops, and anyone whose day is full of leads, calls, and invoices.</p></details>
+</section>
+
+<div class="final">
+<h2>Let it answer. You decide.</h2>
+<p>Start free today — 1,000 credits a month, no card, nothing to install. The demo above is the product: it drafts, you approve.</p>
+<a class="btn gold" href="#top">Start free — no card</a>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
+<p>© 2026 AnswerGate</p>
+</div></footer>
+<script>
+function setBill(b){
+  document.getElementById('btnM').classList.toggle('on',b==='m');
+  document.getElementById('btnY').classList.toggle('on',b==='y');
+  document.querySelectorAll('.price[data-m]').forEach(function(p){
+    p.innerHTML=(b==='m'?p.dataset.m:p.dataset.y)+'<small> / month</small>';
+  });
+}
+</script>
+</body>
+</html>
