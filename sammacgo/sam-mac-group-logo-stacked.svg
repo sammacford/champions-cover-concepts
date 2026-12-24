@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Sam Mac Group logo — stacked">
+  <title>Sam Mac Group</title>
+  <circle cx="300" cy="150" r="140" fill="#10263f" stroke="#c9a227" stroke-width="5"/>
+  <polygon points="300,55 330,120 395,150 330,180 300,245 270,180 205,150 270,120" fill="#c9a227"/>
+  <circle cx="300" cy="150" r="15" fill="#10263f"/>
+  <text x="300" y="400" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="bold" fill="#10263f">Sam Mac</text>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" letter-spacing="26" fill="#9c7c1a">GROUP</text>
+  <line x1="170" y1="505" x2="430" y2="505" stroke="#c9a227" stroke-width="3"/>
+  <text x="300" y="545" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="8" fill="#5b6b78">HOUSTON, TEXAS</text>
+</svg>
