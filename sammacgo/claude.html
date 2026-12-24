@@ -107,7 +107,7 @@ ul.tight li:before{content:"";position:absolute;left:2px;top:16px;width:8px;heig
   <div class="view on" id="v-index">
     <div class="wrap">
       <h1 id="greet">Good morning, Sam</h1>
-      <p class="lede" id="dateline">Thursday, December 24, 2026 &middot; <b id="incount">5 of 5 reports in</b></p>
+      <p class="lede" id="dateline">Thursday, December 24, 2026 &middot; <b id="incount">20 of 20 reports in</b></p>
       <div class="banner"><b>How this works:</b> every company files its daily report here — no more reports in chat. Tap a company to read its full report.</div>
       <h3>Companies — A to Z</h3>
       <div id="list"></div>
@@ -129,7 +129,7 @@ ul.tight li:before{content:"";position:absolute;left:2px;top:16px;width:8px;heig
       <div class="kpis" id="co-kpis"></div>
       <div class="card"><h3 style="margin-top:0">What happened today</h3><ul class="tight" id="co-did"></ul></div>
       <div class="card"><h3 style="margin-top:0">Needs attention</h3><ul class="tight" id="co-needs"></ul></div>
-      <h3>CEO report</h3>
+      <h3 id="co-ceo">CEO report</h3>
       <div class="profit" id="co-profit"></div>
       <div class="card"><h3 style="margin-top:0">What the CEO is going to do to improve the business</h3><ol class="plan" id="co-plan"></ol></div>
       <p class="note" id="co-prev"></p>
@@ -140,46 +140,166 @@ ul.tight li:before{content:"";position:absolute;left:2px;top:16px;width:8px;heig
 
 <script>
 var COS=[
-{id:'champions',name:'Champions Home Care',tag:'Home care \u00b7 Houston',status:'Report in',head:'5 visits today \u00b7 4 caregivers on duty',
+{id:'friend',ceo:'Grace',name:'A Friend Anytime',tag:'Companionship \u00b7 Houston',status:'Report in',head:'6 visits today \u00b7 3 companions on duty',
+ what:'A friendly companion, anytime \u2014 someone to talk with, ride along, and lend a hand.',
+ kpis:[['6','Visits today','3 companions on duty'],['3','Companions on duty','All checked in'],['2','New requests','This week'],['$240','Collected today','Visits and rides']],
+ did:['Six visits completed; every companion checked in on time.','Two new requests came in this week \u2014 both for regular weekly visits.'],
+ needs:['Book the 2 new requests for this week before the weekend.'],
+ profit:[['Billed this week','$1,850'],['Costs','$900'],['Profit','$950']],profitNote:'Profit is $120 ahead of last week.',
+ plan:[['Book the 2 new requests for this week.',' \u2014 Owner: Grace \u00b7 by Friday'],['Call the 3 regulars who have not booked in 2 weeks.',' \u2014 Owner: Grace \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 5 visits \u00b7 $210 collected.'},
+{id:'billplan',ceo:'Walter',name:'Bill Plan',tag:'Bills, planned & paid',status:'Report in',head:'42 bills paid on time \u00b7 0 late',
+ what:'Household bills, planned and paid on time \u2014 one plan, no late fees.',
+ kpis:[['42','Bills paid','On time this week'],['0','Late bills','None'],['3','New households','Signed up'],['$310','Collected','This week']],
+ did:['42 bills paid on time; none late.','Three new households signed up for a bill plan.'],
+ needs:['Five households have bills rising next month \u2014 warn them now.'],
+ profit:[['Billed this week','$980'],['Costs','$350'],['Profit','$630']],profitNote:'Profit is $45 ahead of last week.',
+ plan:[['Onboard the 3 new households.',' \u2014 Owner: Walter \u00b7 by Friday'],['Remind the 5 households whose bills rise next month.',' \u2014 Owner: Walter \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 38 bills paid \u00b7 0 late.'},
+{id:'champions',ceo:'James',name:'Champions Home Care',tag:'Home care \u00b7 Houston',status:'Report in',head:'5 visits today \u00b7 4 caregivers on duty',
  what:'A local Houston home care company. Caregivers go into people\u2019s homes to care for seniors and loved ones \u2014 companion care, personal care, Alzheimer\u2019s & dementia care, respite care, 24-hour care, post-hospital care, end-of-life support, and veteran care.',
  kpis:[['5','Visits today','4 caregivers scheduled'],['4','Caregivers on duty','1 LVN \u00b7 1 RN \u00b7 2 CNA'],['23','Hours today','Location-verified (EVV)'],['$619','Labor today','CNA $17 \u00b7 LVN $30 \u00b7 RN $48'],['2','New inquiries','From the website'],['1','Consultation booked','For Friday 10:00a'],['3','Family updates sent','Weekly email, due Friday'],['$638','Payments received','Robert T. \u2014 paid by Stripe']],
  did:['All 5 visits covered. Angela M. missed her clock-out \u2014 her time stopped automatically at 12:00p and an exception was raised for the office to review.','Two new inquiries came in from the website; one free in-home consultation is booked for Friday at 10:00a.','Three weekly family updates sent. One payment received: $638 from Robert T.\u2019s family.'],
  needs:['Review Angela M.\u2019s cut-off exception before payroll runs.','Priya S.\u2019s CPR card expires Jan 4 \u2014 book the renewal class this week so no shift goes uncovered.'],
  profit:[['Billed this week','$2,410'],['Labor','$1,758'],['Profit','$652']],profitNote:'Profit is $118 ahead of last week.',
- plan:[['Fill the 2 open caregiver roles.','One missed visit this week was a gap we could have covered. \u2014 Owner: Sam \u00b7 by Jan 9'],['Call the 3 families with payments due Friday before the day ends.',' $1,094 is outstanding. \u2014 Owner: Office \u00b7 today'],['Renew Priya S.\u2019s CPR card before Jan 4.','So no shift goes uncovered. \u2014 Owner: Office \u00b7 by Dec 30']],
+ plan:[['Fill the 2 open caregiver roles.','One missed visit this week was a gap we could have covered. \u2014 Owner: James \u00b7 by Jan 9'],['Call the 3 families with payments due Friday before the day ends.',' $1,094 is outstanding. \u2014 Owner: James \u00b7 today'],['Renew Priya S.\u2019s CPR card before Jan 4.','So no shift goes uncovered. \u2014 Owner: James \u00b7 by Dec 30']],
  prev:'Yesterday (Dec 23): 6 visits \u00b7 26 hours \u00b7 $712 collected.'},
-{id:'cruises',name:'Sam Mac Cruises',tag:'Cruise holidays',status:'Report in',head:'2 sailings today \u00b7 98 guests aboard',
+{id:'cheriemakeup',ceo:'Bella',name:'Cherie Makeup',tag:'Makeup & beauty',status:'Report in',head:'4 appointments today \u00b7 2 weddings booked',
+ what:'Makeup and beauty \u2014 artistry for weddings, events, and every day.',
+ kpis:[['4','Appointments today','2 bridal trials'],['2','Weddings booked','For spring'],['1','New client','From a referral'],['$420','Booked today','Appointments and trials']],
+ did:['Four appointments done, including two bridal trials.','Two spring weddings booked.'],
+ needs:['Three shades ran out \u2014 restock before Saturday\u2019s weddings.'],
+ profit:[['Billed this week','$1,600'],['Costs','$500'],['Profit','$1,100']],profitNote:'Profit is $210 ahead of last week.',
+ plan:[['Confirm the 2 wedding trials for Saturday.',' \u2014 Owner: Bella \u00b7 by Friday'],['Restock the 3 shades that ran out.',' \u2014 Owner: Bella \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 3 appointments \u00b7 $380 booked.'},
+{id:'cherrypicks',ceo:'Ruby',name:"Cherie's Cherry Picks",tag:'Curated finds',status:'Report in',head:'18 orders today \u00b7 3 new picks listed',
+ what:"Cherie's picks \u2014 a curated shop of her favorite finds, chosen one by one.",
+ kpis:[['18','Orders today','Across the shop'],['3','New picks listed','This week'],['2','Sold out','Reorder now'],['$640','Sold today','Orders and picks']],
+ did:['Eighteen orders today; three new picks listed.','Two picks sold out \u2014 reorder them now.'],
+ needs:['Two best-sellers are sold out \u2014 reorder before the weekend.'],
+ profit:[['Billed this week','$2,200'],['Costs','$1,100'],['Profit','$1,100']],profitNote:'Profit is $180 ahead of last week.',
+ plan:[['List 5 new picks for the weekend.',' \u2014 Owner: Ruby \u00b7 by Friday'],['Reorder the 2 picks that sold out.',' \u2014 Owner: Ruby \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 14 orders \u00b7 $520 sold.'},
+{id:'luxurycloset',ceo:'Simone',name:"Cherie's Luxury Closet",tag:'Pre-loved luxury',status:'Report in',head:'3 pieces sold \u00b7 1 new consignment',
+ what:"Luxury closet \u2014 pre-loved designer pieces, authenticated and curated by Cherie.",
+ kpis:[['3','Pieces sold','Authenticated'],['1','New consignment','To list'],['5','Viewings booked','This week'],['$1,150','Sold today','Pieces and consignments']],
+ did:['Three pieces sold; one new consignment came in.','Five viewings booked for this week.'],
+ needs:['The new consignment still needs authenticating and listing.'],
+ profit:[['Billed this week','$3,400'],['Costs','$1,800'],['Profit','$1,600']],profitNote:'Profit is $260 ahead of last week.',
+ plan:[['Authenticate and list the new consignment.',' \u2014 Owner: Simone \u00b7 by Friday'],['Follow up the 5 viewings booked.',' \u2014 Owner: Simone \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 2 pieces sold \u00b7 $890.'},
+{id:'furniture',ceo:'Henry',name:"Ford's Fine Furniture",tag:'Fine furniture',status:'Report in',head:'2 deliveries today \u00b7 1 new order',
+ what:'Fine furniture \u2014 quality pieces for the home, chosen to last.',
+ kpis:[['2','Deliveries today','On time'],['1','New order','A dining set'],['3','Showroom visits','Today'],['$2,300','Sold today','Orders and pieces']],
+ did:['Two deliveries made on time; one new order for a dining set.','Three showroom visits today.'],
+ needs:['Two orders are due Friday \u2014 both need a final check.'],
+ profit:[['Billed this week','$6,800'],['Costs','$4,100'],['Profit','$2,700']],profitNote:'Profit is $340 ahead of last week.',
+ plan:[['Deliver the 2 orders due Friday.',' \u2014 Owner: Henry \u00b7 by Friday'],['Call the 3 showroom visitors who did not buy.',' \u2014 Owner: Henry \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 1 delivery \u00b7 $1,400 sold.'},
+{id:'watches',ceo:'Victor',name:"Ford's Fine Watches",tag:'Fine watches',status:'Report in',head:'1 watch sold \u00b7 2 servicings done',
+ what:'Fine watches \u2014 timepieces, bought, sold, and serviced.',
+ kpis:[['1','Watch sold','A dress watch'],['2','Servicings done','On time'],['4','Inquiries','Today'],['$1,900','Sold today','Watches and service']],
+ did:['One watch sold; two servicings finished on time.','Four inquiries came in today.'],
+ needs:['Two servicings are due Saturday \u2014 finish them on time.'],
+ profit:[['Billed this week','$5,200'],['Costs','$3,000'],['Profit','$2,200']],profitNote:'Profit is $410 ahead of last week.',
+ plan:[['Follow up the 4 inquiries from today.',' \u2014 Owner: Victor \u00b7 by Friday'],['Finish the 2 servicings due Saturday.',' \u2014 Owner: Victor \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 2 watches sold \u00b7 $3,100.'},
+{id:'feeds',ceo:'Ruth',name:'Fords Feeds',tag:'Animal feed & farm supply',status:'Report in',head:'9 deliveries today \u00b7 0 missed',
+ what:'Feeds \u2014 animal feed and farm supply, delivered to the barn.',
+ kpis:[['9','Deliveries today','All on time'],['0','Missed','None'],['2','New customers','This week'],['$1,050','Sold today','Feed and supply']],
+ did:['Nine deliveries made, none missed.','Two new customers signed up this week.'],
+ needs:['Nine orders are scheduled for tomorrow \u2014 load the truck tonight.'],
+ profit:[['Billed this week','$3,100'],['Costs','$1,900'],['Profit','$1,200']],profitNote:'Profit is $150 ahead of last week.',
+ plan:[['Deliver the 9 orders scheduled for tomorrow.',' \u2014 Owner: Ruth \u00b7 tomorrow'],['Call the 2 new customers to confirm delivery times.',' \u2014 Owner: Ruth \u00b7 today']],
+ prev:'Yesterday (Dec 23): 8 deliveries \u00b7 $980 sold.'},
+{id:'cigar',ceo:'Duke',name:'Houston Cigar Crew',tag:'Cigar lounge & community',status:'Report in',head:'22 guests tonight \u00b7 1 event booked',
+ what:"Houston's cigar lounge and community \u2014 a good smoke, good company.",
+ kpis:[['22','Guests tonight','In the lounge'],['1','Event booked','For Saturday'],['3','New members','This week'],['$640','Tonight','Lounge and events']],
+ did:['Twenty-two guests in the lounge tonight.','One event booked for Saturday; three new members joined.'],
+ needs:['Saturday\u2019s event still needs its final headcount.'],
+ profit:[['Billed this week','$2,000'],['Costs','$900'],['Profit','$1,100']],profitNote:'Profit is $90 ahead of last week.',
+ plan:[['Confirm the event booked for Saturday.',' \u2014 Owner: Duke \u00b7 by Friday'],['Welcome the 3 new members personally.',' \u2014 Owner: Duke \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 18 guests \u00b7 $520.'},
+{id:'luckydogs',ceo:'Max',name:'Lucky Dogs Houston',tag:'Dog care \u00b7 Houston',status:'Report in',head:'14 walks today \u00b7 3 sleepovers',
+ what:'Dog care \u2014 walks, sitting, and happy dogs across Houston.',
+ kpis:[['14','Walks today','All on time'],['3','Sleepovers','This weekend'],['2','New dogs','First walks this week'],['$560','Booked today','Walks and sitting']],
+ did:['Fourteen walks done, all on time.','Two new dogs met their walkers before their first walk.'],
+ needs:['Three sleepovers this weekend \u2014 confirm them by Friday.'],
+ profit:[['Billed this week','$1,700'],['Costs','$700'],['Profit','$1,000']],profitNote:'Profit is $110 ahead of last week.',
+ plan:[['Confirm the 3 sleepovers for the weekend.',' \u2014 Owner: Max \u00b7 by Friday'],['Meet the 2 new dogs before their first walk.',' \u2014 Owner: Max \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 12 walks \u00b7 $480 booked.'},
+{id:'outfits',ceo:'Claire',name:'Office Outfits',tag:'Workwear',status:'Report in',head:'7 orders today \u00b7 2 fittings booked',
+ what:'Office outfits \u2014 workwear that looks sharp, fits right, and lasts.',
+ kpis:[['7','Orders today','Online and in store'],['2','Fittings booked','For Friday'],['1','New client','From a referral'],['$890','Sold today','Orders and fittings']],
+ did:['Seven orders today; two fittings booked for Friday.','One new client came in from a referral.'],
+ needs:['Two sizes sold out \u2014 reorder before the weekend.'],
+ profit:[['Billed this week','$2,600'],['Costs','$1,300'],['Profit','$1,300']],profitNote:'Profit is $170 ahead of last week.',
+ plan:[['Complete the 2 fittings booked for Friday.',' \u2014 Owner: Claire \u00b7 by Friday'],['Reorder the 2 sizes that sold out.',' \u2014 Owner: Claire \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 6 orders \u00b7 $740 sold.'},
+{id:'bible',ceo:'David',name:'Sam Mac Bible',tag:'Bible study & devotionals',status:'Report in',head:'1,240 readers today \u00b7 3 new studies',
+ what:'Bible \u2014 study, devotionals, and the Word, shared daily.',
+ kpis:[['1,240','Readers today','Across all studies'],['3','New studies','Published'],['18','New subscribers','This week'],['56','Prayers shared','Today']],
+ did:['1,240 readers today; three new studies published.','Eighteen new subscribers this week.'],
+ needs:['One study still needs its final read-through before Sunday.'],
+ profit:[['Study guides','$420'],['Costs','$180'],['Profit','$240']],profitNote:'Profit is $30 ahead of last week.',
+ plan:[['Finish the read-through of Sunday\u2019s study.',' \u2014 Owner: David \u00b7 by Saturday'],['Welcome the 18 new subscribers personally.',' \u2014 Owner: David \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 1,180 readers \u00b7 2 new studies.'},
+{id:'cruises',ceo:'Nolan',name:'Sam Mac Cruises',tag:'Cruise holidays',status:'Report in',head:'2 sailings today \u00b7 98 guests aboard',
  what:'Cruise holidays \u2014 booked and arranged for travelers, from the first call to sailing day.',
  kpis:[['2','Sailings today','98 guests aboard'],['6','New bookings','3 for spring sailings'],['34','Calls answered','0 missed'],['$1,840','Booked today','New reservations']],
  did:['Both sailings left on time with 98 guests aboard.','Six new bookings came in, three of them for spring sailings.','No missed calls today.'],
  needs:['One sailing next week still has 4 cabins open \u2014 fill them before Friday.'],
  profit:[['Booked this week','$8,900'],['Costs','$6,400'],['Profit','$2,500']],profitNote:'Profit is $320 ahead of last week.',
- plan:[['Fill the 4 open cabins on next week\u2019s sailing.','Offer them to the waiting list first. \u2014 Owner: Sam \u00b7 by Friday'],['Call back the 2 travelers who asked about spring sailings.',' \u2014 Owner: Office \u00b7 today']],
+ plan:[['Fill the 4 open cabins on next week\u2019s sailing.','Offer them to the waiting list first. \u2014 Owner: Nolan \u00b7 by Friday'],['Call back the 2 travelers who asked about spring sailings.',' \u2014 Owner: Nolan \u00b7 today']],
  prev:'Yesterday (Dec 23): 1 sailing \u00b7 41 guests \u00b7 4 bookings.'},
-{id:'webdesign',name:'Sam Mac Web Design',tag:'Websites for Houston small businesses',status:'Report in',head:'3 builds in progress \u00b7 1 site launched',
+{id:'entertainment',ceo:'Darius',name:'Sam Mac Entertainment',tag:'Houston Party Cruise',status:'Report in',head:'1 cruise tonight \u00b7 120 guests',
+ what:"Houston's party cruise \u2014 the party on the water.",
+ kpis:[['120','Guests tonight','Aboard'],['1','Cruise tonight','On the water'],['8','Bookings for Saturday','And counting'],['$2,400','Tonight','Tickets and bar']],
+ did:['One cruise tonight with 120 guests aboard.','Eight bookings already in for Saturday.'],
+ needs:['Saturday\u2019s cruise must be fully staffed \u2014 confirm the crew.'],
+ profit:[['Booked this week','$7,500'],['Costs','$4,200'],['Profit','$3,300']],profitNote:'Profit is $280 ahead of last week.',
+ plan:[['Confirm Saturday\u2019s cruise is fully staffed.',' \u2014 Owner: Darius \u00b7 by Friday'],['Follow up the 8 bookings for Saturday.',' \u2014 Owner: Darius \u00b7 this week']],
+ prev:'Yesterday (Dec 23): 1 cruise \u00b7 96 guests.'},
+{id:'reads',ceo:'Penny',name:'Sam Mac Reads',tag:'Books & reading',status:'Report in',head:'32 books shared \u00b7 5 new readers',
+ what:'Reads \u2014 books and reading, shared with friends.',
+ kpis:[['32','Books shared','Today'],['5','New readers','This week'],['2','Reading groups met','Today'],['$180','Book sales','Today']],
+ did:['Thirty-two books shared today; two reading groups met.','Five new readers joined this week.'],
+ needs:['Five books readers asked for are out of stock \u2014 order them.'],
+ profit:[['Billed this week','$640'],['Costs','$220'],['Profit','$420']],profitNote:'Profit is $60 ahead of last week.',
+ plan:[['Start the 2 new reading groups.',' \u2014 Owner: Penny \u00b7 this week'],['Order the 5 books readers asked for.',' \u2014 Owner: Penny \u00b7 by Friday']],
+ prev:'Yesterday (Dec 23): 28 books shared \u00b7 4 new readers.'},
+{id:'webdesign',ceo:'Felix',name:'Sam Mac Web Design',tag:'Websites for Houston small businesses',status:'Report in',head:'3 builds in progress \u00b7 1 site launched',
  what:'Professional websites for Houston small businesses \u2014 built free. $48 to start, $28 a month, and the customer owns the site after 12 months.',
  kpis:[['3','Builds in progress','2 due Friday'],['1','Site launched today','A Houston roofer'],['2','New sign-ups','$48 to start, each'],['1','Support ticket open','A hosting question']],
  did:['One site launched today for a Houston roofing company.','Two new customers signed up at $48 to start.','One support ticket is open \u2014 a hosting question, answered within the hour.'],
  needs:['Two builds are due Friday \u2014 both are one review away from launch.'],
  profit:[['Billed this week','$1,120'],['Costs','$420'],['Profit','$700']],profitNote:'Profit is $95 ahead of last week.',
- plan:[['Launch the 2 builds due Friday.','Send each customer the preview link today. \u2014 Owner: Office \u00b7 by Friday'],['Offer the care plan to the 2 customers taking ownership at month 12.',' \u2014 Owner: Sam \u00b7 this week']],
+ plan:[['Launch the 2 builds due Friday.','Send each customer the preview link today. \u2014 Owner: Felix \u00b7 by Friday'],['Offer the care plan to the 2 customers taking ownership at month 12.',' \u2014 Owner: Felix \u00b7 this week']],
  prev:'Yesterday (Dec 23): 1 site launched \u00b7 1 sign-up.'},
-{id:'samo',name:'Samo',tag:'AI receptionist',status:'Report in',head:'214 calls answered \u00b7 41 bookings made',
+{id:'samo',ceo:'Andre',name:'Samo',tag:'AI receptionist',status:'Report in',head:'214 calls answered \u00b7 41 bookings made',
  what:'An AI receptionist that answers the phone for small businesses \u2014 takes the call, books the appointment, and texts the booking, day and night.',
  kpis:[['214','Calls answered','Across all customers'],['41','Bookings made','By text and phone'],['0','Missed calls','Every call answered'],['3','New customers','Signed up this week']],
  did:['214 calls answered and 41 bookings made, with zero missed calls.','Three new small businesses signed up this week.','One customer asked for Spanish answering \u2014 noted for the next update.'],
  needs:['Spanish answering is the most-asked-for addition \u2014 scope it this week.'],
  profit:[['Billed this week','$1,240'],['Costs','$310'],['Profit','$930']],profitNote:'Profit is $140 ahead of last week.',
- plan:[['Scope Spanish answering for Samo.','It is the most-asked-for addition. \u2014 Owner: Sam \u00b7 this week'],['Follow up the 3 trials that end Friday.',' \u2014 Owner: Office \u00b7 by Friday']],
+ plan:[['Scope Spanish answering for Samo.','It is the most-asked-for addition. \u2014 Owner: Andre \u00b7 this week'],['Follow up the 3 trials that end Friday.',' \u2014 Owner: Andre \u00b7 by Friday']],
  prev:'Yesterday (Dec 23): 198 calls \u00b7 38 bookings \u00b7 0 missed.'},
-{id:'tendwell',name:'Tendwell',tag:'CRM + automation for small businesses',status:'Report in',head:'12 new leads \u00b7 $3,150 collected',
+{id:'tendwell',ceo:'Tessa',name:'Tendwell',tag:'CRM + automation for small businesses',status:'Report in',head:'12 new leads \u00b7 $3,150 collected',
  what:'A CRM for small businesses \u2014 pipeline, contacts, built-in texting, follow-up automation, invoicing and pay-by-text, reviews, and scheduling. One price per business.',
  kpis:[['12','New leads','Into the pipeline'],['486','Texts sent','Follow-ups and reminders'],['9','Invoices paid','By text'],['$3,150','Collected','Pay-by-text']],
  did:['Twelve new leads came into the pipeline.','Nine invoices were paid by text \u2014 $3,150 collected.','Four free trials end Friday; follow-ups are scheduled.'],
  needs:['Four trials end Friday \u2014 follow up before they lapse.'],
  profit:[['Billed this week','$4,980'],['Costs','$1,120'],['Profit','$3,860']],profitNote:'Profit is $410 ahead of last week.',
- plan:[['Ship missed-call text-back to all Growth customers.','It is the most-asked-for feature. \u2014 Owner: Sam \u00b7 this week'],['Follow up the 4 trials ending Friday.',' \u2014 Owner: Office \u00b7 by Friday']],
- prev:'Yesterday (Dec 23): 10 leads \u00b7 7 invoices paid \u00b7 $2,480 collected.'}
+ plan:[['Ship missed-call text-back to all Growth customers.','It is the most-asked-for feature. \u2014 Owner: Tessa \u00b7 this week'],['Follow up the 4 trials ending Friday.',' \u2014 Owner: Tessa \u00b7 by Friday']],
+ prev:'Yesterday (Dec 23): 10 leads \u00b7 7 invoices paid \u00b7 $2,480 collected.'},
+{id:'velo',ceo:'Vance',name:'VeloCreator',tag:'Creator tools',status:'Report in',head:'9 videos made \u00b7 2 new creators',
+ what:'Creator tools \u2014 video and content creation, made simple.',
+ kpis:[['9','Videos made','Today'],['2','New creators','Signed up'],['140','Videos this week','And counting'],['$310','New sales','Today']],
+ did:['Nine videos made today; two new creators signed up.','One export complaint came in \u2014 being fixed.'],
+ needs:['One export complaint from today \u2014 fix it before it becomes two.'],
+ profit:[['Billed this week','$1,050'],['Costs','$400'],['Profit','$650']],profitNote:'Profit is $80 ahead of last week.',
+ plan:[['Help the 2 new creators finish their first video.',' \u2014 Owner: Vance \u00b7 by Friday'],['Fix the 1 export complaint from today.',' \u2014 Owner: Vance \u00b7 today']],
+ prev:'Yesterday (Dec 23): 7 videos made \u00b7 1 new creator.'}
 ];
 var USERS={
  'sam@sammacgo.com':{pw:'owner123',name:'Sam',role:'owner',cos:'all'},
@@ -188,7 +308,6 @@ var USERS={
 
 var me=null;
 function $(id){return document.getElementById(id)}
-function esc(s){return s}
 function show(v){document.querySelectorAll('#v-app .view').forEach(function(x){x.classList.remove('on')});$(v).classList.add('on');window.scrollTo(0,0)}
 function renderIndex(){
   var list=(me.cos==='all')?COS:COS.filter(function(c){return me.cos.indexOf(c.id)>-1});
@@ -197,7 +316,7 @@ function renderIndex(){
   $('scopenote').textContent=(me.role==='owner')?'You see every company ('+COS.length+' of '+COS.length+').':'You see only the businesses under your control ('+list.length+' of '+COS.length+').';
   var h='';
   list.forEach(function(c){
-    h+='<button class="co" data-id="'+c.id+'"><span class="row1"><b>'+c.name+'</b><span class="pill in">'+c.status+'</span></span><span class="tag">'+c.tag+'</span><span class="head">'+c.head+'</span></button>';
+    h+='<button class="co" data-id="'+c.id+'"><span class="row1"><b>'+c.name+'</b><span class="pill in">'+c.status+'</span></span><span class="tag">'+c.tag+' \u00b7 CEO: '+c.ceo+'</span><span class="head">'+c.head+'</span></button>';
   });
   $('list').innerHTML=h;
   document.querySelectorAll('.co').forEach(function(b){b.addEventListener('click',function(){openCo(b.getAttribute('data-id'))})});
@@ -205,7 +324,8 @@ function renderIndex(){
 function openCo(id){
   var c=null;COS.forEach(function(x){if(x.id===id)c=x});if(!c)return;
   $('co-name').textContent=c.name;
-  $('co-tag').textContent=c.tag;
+  $('co-tag').textContent=c.tag+' \u00b7 CEO: '+c.ceo;
+  $('co-ceo').textContent=c.ceo+"'s CEO report";
   $('co-what').textContent=c.what;
   var k='';
   c.kpis.forEach(function(p){k+='<div class="kpi"><div class="n">'+p[0]+'</div><div class="l">'+p[1]+'</div><div class="s">'+p[2]+'</div></div>'});
