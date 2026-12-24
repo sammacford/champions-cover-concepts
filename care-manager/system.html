@@ -270,13 +270,107 @@ function checksUI(){
 }
 function hiring(){
  return stages.map(k=>chip(k+' '+D.applicants.filter(a=>a.stage===k).length)).join(' ')+details('Add applicant',field('an','Name')+field('ar','Role',roles)+field('ap','Phone','tel')+btn('Add applicant',async()=>{check('an ar ap');await save('applicants',{name:safeName(val('an')),role:val('ar'),phone:val('ap'),stage:'Applied'});await refresh('Applicant added')}))+
- grid(D.applicants,a=>{let stage=stages[stages.indexOf(a.stage)+1];return box(a.name+' · '+a.role,chip(a.stage)+'<br>'+(stage?btn('Move to '+stage,async()=>{
+ grid(D.applicants,a=>box(a.name+' · '+a.role,chip(a.stage)+'<br>'+moveApplication(a,'hiring')))
+}
+const docLabels={front:'ID front',back:'ID back',cert:'Certification',cpr:'CPR card'}
+const thanks='Thank you for applying to Champions Home Care. We received your application and will review it. If your experience fits what we need, we will call you to set up an interview. - Champions Home Care'
+function receipt(a){return a?.sms?box('Thank-you text sent',line('Simulated · Houston',a.sms.at)+'<p>'+esc(a.sms.text)+'</p>'):''}
+function incomplete(d={}){
+ let m=[]
+ for(let k of ['front','back','cert','cpr']){
+ if(!d[k]?.file){if(k!=='cpr')m.push(docLabels[k])}
+ else if(['cert','cpr'].includes(k)&&!d[k].expires)m.push(docLabels[k]+' expiry date')
+ }
+ return m.length?'Missing: '+m.join(', ')+'.':''
+}
+function sample(k,role){
+ const cert=k==='cert'||k==='cpr',name=cert?(k==='cert'?(role||'CNA').toLowerCase()+'-certificate':'cpr-card')+'-demo.pdf':'id-'+k+'-demo.jpg'
+ let title=k==='cert'?(role||'CNA')+' certificate':docLabels[k]
+ if(!cert){
+ let c=document.createElement('canvas');c.width=480;c.height=230;let g=c.getContext('2d')
+ g.fillStyle='#173f2c';g.fillRect(0,0,480,230);g.fillStyle='#f7f1e5';g.font='bold 34px sans-serif';g.fillText(title,30,100);g.font='22px sans-serif';g.fillText('EXAMPLE ONLY',30,153)
+ return new File([Uint8Array.from(atob(c.toDataURL('image/jpeg').split(',')[1]),x=>x.charCodeAt(0))],name,{type:'image/jpeg'})
+ }
+ let body='BT /F 20 Tf 24 86 Td (EXAMPLE - '+title+') Tj ET',pdf='%PDF-1.4\n',idx=''
+ let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 160] /Resources << /Font << /F 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+body.length+' >>\nstream\n'+body+'\nendstream']
+ objs.forEach((v,i)=>{idx+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+v+'\nendobj\n'})
+ pdf+='xref\n0 6\n0000000000 65535 f \n'+idx+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF'
+ return new File([pdf],name,{type:'application/pdf'})
+}
+function previewDoc(x){
+ let name=esc(x.file.name),u=x.url
+ return '<p><b>'+name+'</b></p>'+(x.file.type==='application/pdf'?(x.sample?box('PDF · EXAMPLE',esc(x.title)):'<object style="width:100%;height:210px" data="'+u+'" type="application/pdf">Open the PDF below to preview.</object>'):'<img alt="'+name+'" style="display:block;width:100%;max-height:220px;object-fit:contain" src="'+u+'">')+'<a href="'+u+'" target="_blank" rel="noopener">Open preview</a>'
+}
+function uploadSteps(d){
+ return Object.keys(docLabels).map((k,i)=>{
+ let dated=i>1
+ return box((i+1)+'. '+docLabels[k]+(i<2?' · ID or driver’s license':i===2?' · CNA / LVN / RN':' · optional'),
+ '<div id="flag'+k+'">'+chip(i===3?'Missing · optional':'Missing','warn')+'</div><label>Choose '+(dated?'photo or PDF':'photo')+'<input type="file" id="pick'+k+'" accept="image/jpeg,image/png,image/webp'+(dated?',application/pdf':'')+'"></label>'+
+ btn('Use a demo file',()=>attachDoc(d,k,sample(k,val('applyRole')),true),'soft')+'<div id="preview'+k+'"></div>'+
+ (dated?field('expires'+k,docLabels[k]+' expiry date','date','',i===2):''))
+ }).join('')
+}
+function attachDoc(d,k,file,sampleFile=false){
+ if(!file)return
+ if(!file.size||!(['image/jpeg','image/png','image/webp'].includes(file.type)||(['cert','cpr'].includes(k)&&file.type==='application/pdf'))){
+ $('pick'+k).value='';$('flag'+k).innerHTML=chip('Invalid file · choose a supported format','bad');return
+ }
+ if(d[k])URL.revokeObjectURL(d[k].url)
+ if(sampleFile)$('pick'+k).value=''
+ let x=d[k]={file,url:URL.createObjectURL(file),sample:sampleFile,title:k==='cert'?(val('applyRole')||'CNA')+' certificate':docLabels[k]}
+ $('flag'+k).innerHTML=chip('Attached')
+ $('preview'+k).innerHTML=previewDoc(x)+btn('Retake/Replace',()=>{$('pick'+k).value='';$('pick'+k).click()},'soft')+btn('Remove',()=>{
+ URL.revokeObjectURL(x.url);delete d[k];$('pick'+k).value='';$('preview'+k).innerHTML='';$('flag'+k).innerHTML=chip(k==='cpr'?'Missing · optional':'Missing','warn')
+ if($('expires'+k))$('expires'+k).value=''
+ docStatus(d)
+ },'soft')
+ docStatus(d)
+}
+function docStatus(d){
+ for(let k of ['cert','cpr'])if(d[k])d[k].expires=val('expires'+k)
+ let msg=incomplete(d);$('docError').textContent=msg;return msg
+}
+function reviewDocs(a){
+ return Object.entries(a.docs||{}).map(([k,x])=>details(docLabels[k]+' · '+esc(x.file.name)+(x.expires?' · Expires '+x.expires:''),previewDoc(x))).join('')
+}
+function caregiverBox(){
+ return grid(D.applicants,a=>box(a.name+' · '+a.role,chip(a.stage)+details('Open application',line('Phone',a.phone||'—')+line('Email',a.email||'—')+line('Experience',a.experience||'—')+line('Service area',a.area||'—')+line('Reference',a.ref||'Existing record')+reviewDocs(a)+receipt(a)+(a.stage==='Applied'&&incomplete(a.docs)?btn('Add missing attachments',()=>collectMissing(a),'soft'):'')+
+ (a.docs&&a.staff_id&&!D.staff_documents.some(d=>d.staff_id===a.staff_id&&d.kind==='Government ID')?field('idexp'+a.id,'Office review · ID expiry date','date')+btn('Verify ID for vault',async()=>{
+ check('idexp'+a.id);let id=await save('staff_documents',{kind:'Government ID',staff_id:a.staff_id,expires:val('idexp'+a.id)})
+ files[id]=a.docs.front.url;await refresh('ID recorded · both photos remain on the application','careApps')
+ }):'')+moveApplication(a,'careApps'))))
+}
+function moveApplication(a,anchor){
+ let stage=stages[stages.indexOf(a.stage)+1]
+ if(!stage)return ''
+ let reason=demo&&stage==='Interview'?incomplete(a.docs):''
+ return (reason?'<p role="alert">'+esc(reason)+'</p>':'')+btn('Move to '+stage,async()=>{
+ if(demo&&stage==='Interview'&&incomplete(a.docs))throw Error(incomplete(a.docs))
  let id=a.staff_id
- if(!id&&stage==='Background check')id=await newStaff(a.name,a.role,a.phone)
+ if(!id&&stage==='Background check'){
+ id=await newStaff(a.name,a.role,a.phone)
+ if(demo&&a.docs)for(let k of ['cert','cpr']){
+ let x=a.docs[k];if(!x)continue
+ let doc=await save('staff_documents',{staff_id:id,kind:kinds(a)[k==='cert'?1:2],expires:x.expires})
+ files[doc]=x.url
+ }
+ }
  if(['Documents','Hired'].includes(stage)&&!ready(id))throw Error('Complete all checks first.')
  if(stage==='Hired'){if(!hasDocs(id))throw Error('Complete the document file first');await save('staff',{active:true,hired:today()},id)}
- await save('applicants',{stage,staff_id:id||null},a.id);await refresh('Moved to '+stage,stage==='Background check'?'check'+id:'hiring')
- }):''))})
+ await save('applicants',{stage,staff_id:id||null},a.id);await refresh('Moved to '+stage,stage==='Background check'?'check'+id:anchor)
+ })
+}
+function collectMissing(a){
+ if(me?.role!=='office'||!demo||a.stage!=='Applied')return
+ let d={}
+ actions=[]
+ root.innerHTML='<main class="single"><h1>'+esc(a.name)+' · '+esc(a.role)+'</h1><p>EXAMPLE · complete a missing application file.</p><input type="hidden" id="applyRole" value="'+esc(a.role)+'">'+uploadSteps(d)+'<p id="docError" role="alert"></p>'+btn('Save attachments',async()=>{
+ if(docStatus(d)||me?.role!=='office')return
+ await save('applicants',{docs:d},a.id);await refresh('Attachments recorded','careApps')
+ })+btn('Cancel',()=>{render();$('careApps').scrollIntoView()},'soft')+'</main>'
+ for(let k of Object.keys(docLabels))$('pick'+k).onchange=e=>attachDoc(d,k,e.target.files[0])
+ for(let k of ['cert','cpr'])$('expires'+k).oninput=()=>docStatus(d)
+ docStatus(d);window.scrollTo(0,0)
 }
 const kinds=s=>['Government ID',s.role==='CNA'?'CNA certificate':s.role+' license','CPR card'],hasDocs=id=>kinds(find('staff',id)).every(k=>D.staff_documents.some(d=>d.staff_id===id&&d.kind===k&&d.expires>=today()))
 let files={}
@@ -347,7 +441,7 @@ function office(){
  ...D.exceptions.filter(x=>!x.resolution).map(x=>[x.id,x.body,who(visit(x.shift_id).staff_id)+' • '+stamp(x.at)]),
  ...D.staff_documents.filter(x=>x.expires<today()).map(x=>[x.id+x.expires,'Document expired',who(x.staff_id)+' • '+x.kind+' • '+x.expires]),
  ...soon.map(x=>[x.id+x.expires,'Compliance expiring soon',who(x.staff_id)+' • '+x.kind+' • '+x.expires])],unread=D.family_notes.filter(n=>!n.seen).length
- let links={...demo?{contracts:'Contracts'}:{},phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
+ let links={...demo?{contracts:'Contracts'}:{},phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',...demo?{careApps:'Caregiver applications'}:{},hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
  let stats=[['Active clients',D.clients.length,'clients'],['Caregivers on today',new Set(todayRows.map(x=>x.staff_id)).size,'visits'],['Hours today',sum(todayRows,x=>(Date.parse(x.ends)-Date.parse(x.starts))/36e5).toFixed(1),'hours'],['Open visits',open.length,'visits'],['Missed clock-ins',missed.length,'alerts'],['EVV errors',D.exceptions.filter(x=>!x.resolution&&x.body.includes('EVV')).length,'alerts'],['Compliance expiring',soon.length,'documents'],['Applicants in pipeline',D.applicants.filter(a=>a.stage!=='Hired').length,'hiring']]
  let sections=[...demo?[contracts()]:[],Phoebe(),
  '<div class=stats>'+stats.map(([k,v,a])=>`<a class=stat href="#${a}"><b>${v}</b>${k}</a>`).join('')+'</div>',
@@ -358,7 +452,7 @@ function office(){
  payroll(),ledger(),
  grid(D.family_contacts,f=>{let u=D.weekly_updates.filter(x=>x.contact_id===f.id).sort((a,b)=>b.week.localeCompare(a.week))[0];return box(f.name+' • '+person(f.client_id),esc(u?.summary||'No verified closed week yet')+'<br>'+(u?.sent?chip('Sent • '+day(u.sent)):btn('Send weekly update',async()=>{if(demo){if(!u)throw Error('No completed visits');u.sent=iso(now())}else await rpc('send_update',{cid:f.id});await refresh('Sent')})))}),
  chip(unread+' unread','warn')+grid(D.family_notes.sort(byDate),n=>{let f=contact(n.contact_id);return box(f.name+' • '+f.relationship+' for '+person(f.client_id),esc(stamp(n.at))+'<p>'+esc(n.body)+'</p>'+(n.seen?chip('Read'):chip('Needs review','warn')+btn('Mark as read',async()=>{await save('family_notes',{seen:true},n.id);await refresh('Read')})))}),
- staffUI(),hiring(),checksUI(),vault(soon)]
+ staffUI(),...demo?[caregiverBox()]:[],hiring(),checksUI(),vault(soon)]
  return '<div class=layout><nav>'+Object.entries(links).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('')+'</nav><div>'+Object.entries(links).map(([k,v],i)=>section(k,v,sections[i])).join('')+'</div></div>'
 }
 function render(){
@@ -606,11 +700,15 @@ function screen(k,title,body){
 function contractForm(){
  actions=[]
  screen('family','Client service agreement',field('ref','Already submitted? Enter your contract reference')+btn('Check contract status',()=>{let a=agreements.find(x=>x.ref&&x.ref===val('ref').toUpperCase());if(!a)throw Error('Check the contract reference.');contractStatus(a)},'soft')+
- '<hr>'+field('patient','Patient name')+field('party','Responsible party name')+field('rel','Relationship')+field('service','Services requested','area')+field('start','Requested start date','date')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
+ '<hr>'+field('patient','Patient name')+field('party','Responsible party name')+field('rel','Relationship')+field('service','Services requested','area')+field('start','Requested start date','date')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+box('Your care agreement at a glance','<b>Services requested</b><p id="sumservice" style="white-space:pre-wrap"></p><b>Requested start date</b><p id="sumstart"></p><p>There is no long-term contract. You pay only for the help you need.</p><p>You can change or stop care at any time by calling the office at (346) 207-2323.</p>')+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
  check('patient party rel service start sig signed')
  let a={ref:code(),patient:safeName(val('patient')),party:safeName(val('party')),rel:val('rel'),service:val('service'),start:val('start'),sig:safeName(val('sig')),signed:val('signed')}
  agreements.unshift(a);contractStatus(a)
  }))
+ for(let k of ['service','start']){
+ let update=()=>$('sum'+k).textContent=$(k).value||'—'
+ $(k).oninput=$(k).onchange=update;update()
+ }
 }
 function contractStatus(a){
  actions=[]
@@ -656,17 +754,23 @@ function contracts(){
  }))))
 }
 function applyForm(){
+ let docs={}
  actions=[]
  let list=seed.staff.map(s=>[s.id,s.name+' · '+s.role])
- screen('shift','Join Champions',field('hire','Check an application reference')+btn('Check application',()=>{let a=seed.applicants.find(x=>x.ref&&x.ref===val('hire').toUpperCase());if(!a)throw Error('Check the application reference.');staffPath(seed.staff.find(s=>s.id===a.staff_id),a)},'soft')+field('existing','Already on staff? Select your EXAMPLE record',list)+btn('Check sign-in eligibility',()=>{check('existing');staffPath(seed.staff.find(x=>x.id===val('existing')))},'soft')+'<hr><h3>New application</h3><p>Apply first. Hiring, all three Texas clearances and a welcome letter are required before sign-in.</p>'+field('applyName','Name')+field('applyRole','Role',roles)+field('applyPhone','Phone','tel')+btn('Submit application',async()=>{
- check('applyName applyRole applyPhone')
- let id=await save('applicants',{name:safeName(val('applyName')),role:val('applyRole'),phone:val('applyPhone'),stage:'Applied',ref:code()});staffPath(null,seed.applicants.find(a=>a.id===id))
+ screen('shift','Join Champions',field('hire','Check an application reference')+btn('Check application',()=>{let a=seed.applicants.find(x=>x.ref&&x.ref===val('hire').toUpperCase());if(!a)throw Error('Check the application reference.');staffPath(seed.staff.find(s=>s.id===a.staff_id),a)},'soft')+field('existing','Already on staff? Select your EXAMPLE record',list)+btn('Check sign-in eligibility',()=>{check('existing');staffPath(seed.staff.find(x=>x.id===val('existing')))},'soft')+'<hr><h3>New application</h3><p>Apply first. Hiring, all three Texas clearances and a welcome letter are required before sign-in.</p>'+field('applyName','Full name')+field('applyPhone','Phone','tel')+field('applyEmail','Email','email')+field('applyRole','Role',roles)+field('applyExperience','Experience','area')+field('applyArea','Service area')+'<p>Use example files only. Attach both sides of your ID and your professional certification. CPR is optional for application.</p>'+uploadSteps(docs)+'<p id="docError" role="alert" style="color:#942e21;font-weight:600"></p>'+btn('Submit application',async()=>{
+ if(docStatus(docs))return
+ check('applyName applyRole applyPhone applyEmail applyExperience applyArea')
+ let id=await save('applicants',{name:safeName(val('applyName')),role:val('applyRole'),phone:val('applyPhone'),email:val('applyEmail'),experience:val('applyExperience'),area:val('applyArea'),docs,stage:'Applied',ref:code(),sms:{at:new Date().toLocaleString('en-US',{timeZone:zone}),text:thanks}});staffPath(null,seed.applicants.find(a=>a.id===id))
  }))
+ for(let k of Object.keys(docLabels))$('pick'+k).onchange=e=>attachDoc(docs,k,e.target.files[0])
+ for(let k of ['cert','cpr'])$('expires'+k).oninput=()=>docStatus(docs)
+ $('applyRole').onchange=()=>{if(docs.cert?.sample)attachDoc(docs,'cert',sample('cert',val('applyRole')),true)}
+ docStatus(docs)
 }
 function staffPath(s,a){
  actions=[]
  let why=missing(s)
- screen('shift',s?.name||a.name,(a?line('Application',a.stage)+line('Keep this reference',a.ref):'')+(why?'<p>'+esc(why)+' A welcome letter must follow before sign-in.</p>':s.user_id?'<p>'+existsMsg+'</p>':letters.has(s.id)?chip('Welcome letter sent · simulated')+credentials(()=>createAccess(null,s)):'Welcome letter required.'))
+ screen('shift',s?.name||a.name,(a?receipt(a)+line('Application',a.stage)+line('Keep this reference',a.ref):'')+(why?'<p>'+esc(why)+' A welcome letter must follow before sign-in.</p>':s.user_id?'<p>Your sign-in already exists.</p><p>Sign in with your email and password.</p>':letters.has(s.id)?chip('Welcome letter sent · simulated')+credentials(()=>createAccess(null,s)):'Welcome letter required.'))
 }
 
 front()
