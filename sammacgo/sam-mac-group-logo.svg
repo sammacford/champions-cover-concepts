@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260" role="img" aria-label="Sam Mac Group logo">
+  <title>Sam Mac Group</title>
+  <circle cx="130" cy="130" r="118" fill="#10263f" stroke="#c9a227" stroke-width="4"/>
+  <polygon points="130,50 155,105 210,130 155,155 130,210 105,155 50,130 105,105" fill="#c9a227"/>
+  <circle cx="130" cy="130" r="13" fill="#10263f"/>
+  <text x="290" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="bold" fill="#10263f">Sam Mac</text>
+  <text x="294" y="208" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="22" fill="#9c7c1a">GROUP</text>
+</svg>
