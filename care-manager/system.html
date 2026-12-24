@@ -24,6 +24,7 @@ article+article:not(.grid article){margin-top:12px}
 .chip{display:inline-block;background:#e0f3e7;color:#125938;font-size:.83rem;font-weight:680;padding:5px 10px;border-radius:12px;margin:3px 0}.warn{background:#fff1ce;color:#805710}.bad,#error{background:#ffebe6;color:#992d1a}.soft,nav a{background:#e6eee8;color:var(--g)}
 .line{padding:10px 0;border-top:1px solid #e5ece7}.line b{font-weight:600}.hero{background:var(--g);color:white}.hero h1,.hero small{color:white}.hero b{color:#f1d182}
 #gate,.single{max-width:650px;margin:20px auto}#gate{max-width:445px;margin:8vh auto;width:93%;padding:26px}
+#gate>a+a{display:block;margin-top:16px}
 #gate aside{border-radius:10px;margin:15px 0}#gate button{width:100%;margin-bottom:15px}
 #error:not(:empty){padding:10px}#flash:not(:empty){position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,560px);padding:15px;border-radius:12px;background:#173f2c;color:white;box-shadow:0 6px 34px #0002}
 .layout{display:grid;grid-template-columns:188px 1fr;gap:24px}nav{position:sticky;top:105px;align-self:start;max-height:78vh;overflow:auto}nav a{display:block;padding:10px;margin-bottom:5px;text-decoration:none;border-radius:10px;font-size:.9rem}
@@ -99,7 +100,7 @@ async function load(){
  if(f){d.family_contacts=[f];for(let k of ['payments','family_notes','weekly_updates'])d[k]=seed[k].filter(x=>x.contact_id===f.id)}
  else d.staff=seed.staff.filter(x=>x.user_id===me.id)
  d.shifts=seed.shifts.filter(s=>f?s.client_id===f.client_id:s.staff_id===d.staff[0].id)
- d.clients=seed.clients.filter(c=>d.shifts.some(s=>s.client_id===c.id))
+ if(f)d.payments=seed.payments.filter(p=>seed.family_contacts.some(x=>x.client_id===f.client_id&&x.id===p.contact_id));d.clients=seed.clients.filter(c=>f?c.id===f.client_id:d.shifts.some(s=>s.client_id===c.id))
  for(let k of ['visit_notes','time_entries'])d[k]=seed[k].filter(n=>d.shifts.some(s=>s.id===n.shift_id))
  }
  }else await Promise.all(list.map(async t=>{
@@ -123,7 +124,7 @@ function front(){
 }
 function gate(k){
  actions=[]
- root.innerHTML=`<main id=gate><small>Champions Care Manager</small><h1>${names[k]} sign in</h1>${demo?`<aside>DEMO • EXAMPLE accounts<br><b>${({family:'family@example.com<br>ruth@example.com',shift:'jade@example.com',office:'office@example.com'})[k]}</b><br>Password: <b>demo1234</b></aside>`:''}${field('email','Email','email')+field('password','Password','password')}<p role=alert id=error></p>${btn('Sign in',login)}<a href="#" data-i="${actions.push(front)-1}">Back to the three doors</a></main>`
+ root.innerHTML=`<main id=gate><small>Champions Care Manager</small><h1>${names[k]} sign in</h1>${demo?`<aside>DEMO • EXAMPLE accounts<br><b>${({family:'family@example.com<br>ruth@example.com',shift:'jade@example.com',office:'office@example.com'})[k]}</b><br>Password: <b>demo1234</b></aside>`:''}${field('email','Email','email')+field('password','Password','password')}<p role=alert id=error></p>${btn('Sign in',login)}${newPath(k)}<a href="#" data-i="${actions.push(front)-1}">Back to the three doors</a></main>`
  $('gate').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run(login)}}
  $('email').focus()
  async function login(){
@@ -131,7 +132,8 @@ function gate(k){
  try{
  if(!email||!pass)throw Error(bad)
  let u
- if(demo){let id=email.split('@')[0],a=new Map([['family',['family','Lena P.']],['ruth',['family','Ben H.']],['jade',['shift','Jade W.']],['office',['office','Sam F.']]]).get(id)
+ if(demo&&accounts.has(email)){let acc=accounts.get(email);if(acc.password!==pass||acc.user.role!==k)throw Error(bad);u=acc.user}
+ else if(demo){let id=email.split('@')[0],a=new Map([['family',['family','Lena P.']],['ruth',['family','Ben H.']],['jade',['shift','Jade W.']],['office',['office','Sam F.']]]).get(id)
  if(!a||a[0]!==k||pass!=='demo1234'||email!==id+'@example.com')throw Error(bad)
  u={id,role:k,name:a[1]}}
  else{
@@ -223,7 +225,7 @@ function shiftView(){
  }))
 }
 async function pay(p){
- if(demo){p.paid=p.billed;p.paid_at=iso(now());await refresh('Paid for this week (Demo)');return}
+ if(demo){if(!D.family_contacts[0]?.payer)throw Error('Payer only');p.paid=p.billed;p.paid_at=iso(now());await refresh('Paid for this week (Demo)');return}
  if(!STRIPE_PUBLIC_KEY.startsWith('pk_test_')||STRIPE_PUBLIC_KEY.includes('YOUR'))throw Error('Stripe test setup required')
  if(card){card.destroy();card=null;render()}if(!window.Stripe)await script('https://js.stripe.com/v3/')
  let intentSecret=await rpc('checkout',{pid:p.id})
@@ -238,21 +240,22 @@ async function pay(p){
 }
 function family(){
  let f=D.family_contacts[0],c=find('clients',f.client_id),s=D.shifts.filter(x=>Date.parse(x.starts)>now()).sort((a,b)=>Date.parse(a.starts)-Date.parse(b.starts))[0],notes=D.visit_notes.filter(n=>day(n.at)===today()).sort(byDate),w=D.time_entries.filter(t=>inWeek(t)&&t.status!=='Pending'),up=D.weekly_updates.filter(u=>u.sent).sort((a,b)=>Date.parse(b.sent)-Date.parse(a.sent))[0]
- return box('Family view • '+me.name,'<h1>'+esc(c.name)+'</h1>You see only your loved one’s notes.'+line('Service',c.service)+line('Next visit',s?stamp(s.starts):'To be scheduled')+(demo?line('Caregiver',f.id==='f1'?'Jade W.':'Maya R.'):' '),'hero')+
+ return box('Family view • '+me.name,'<h1>'+esc(c.name)+'</h1>You see only your loved one’s notes.'+line('Service',c.service)+line('Next visit',s?stamp(s.starts):'To be scheduled')+(demo?line('Caregiver',f.client_id==='c1'?'Jade W.':f.client_id==='c0'?'Maya R.':'To be scheduled'):' '),'hero')+
  section('daily','Today’s notes',notes.map(n=>box(time(n.at)+' • '+n.task,esc(n.body))).join('')||'No entries yet.')+
  box('This week',line('Verified visits',w.length)+line('Hours',hrs(sum(w,t=>t.minutes)))+w.map(t=>line(day(visit(t.shift_id).starts),hrs(t.minutes)+' h')).join('')+line('Weekly update email',up?'Last sent '+day(up.sent):'Awaiting update'))+
- section('payment','Weekly payment',D.payments.sort((a,b)=>b.week.localeCompare(a.week)).map(p=>box('Week of '+p.week,line('Verified hours',hrs(p.minutes))+line('Amount due',money(p.billed-p.paid))+(p.paid===p.billed?chip(demo?'Paid for this week (Demo)':'Paid')+line(day(p.paid_at||now()),'Paid '+money(p.paid)):`<div id="stripe${p.id}"><small>${demo?'DEMO • No real charge':'Stripe test mode'}</small><br>${btn('Pay '+money(p.billed-p.paid)+' · Stripe',()=>pay(p))}</div>`))).join('')||'No outstanding invoices.')+
- box('Write a note to the office',field('letter','Message','area')+btn('Send note to the office',async()=>{check('letter');await save('family_notes',{contact_id:f.id,body:val('letter'),...demo?{at:iso(now())}:{}});await refresh('Sent to the office')})+D.family_notes.sort(byDate).map(n=>line('Sent to the office • '+stamp(n.at),n.body)).join(''))
+ section('payment','Weekly payment',D.payments.sort((a,b)=>b.week.localeCompare(a.week)).map(p=>box('Week of '+p.week,line('Verified hours',hrs(p.minutes))+line('Amount due',money(p.billed-p.paid))+(p.paid===p.billed?chip(demo?'Paid for this week (Demo)':'Paid')+line(day(p.paid_at||now()),'Paid '+money(p.paid)):demo&&!f.payer?chip('Payment by designated payer'):`<div id="stripe${p.id}"><small>${demo?'DEMO • No real charge':'Stripe test mode'}</small><br>${btn('Pay '+money(p.billed-p.paid)+' · Stripe',()=>pay(p))}</div>`))).join('')||'No outstanding invoices.')+
+ box('Write a note to the office',field('letter','Message','area')+btn('Send note to the office',async()=>{check('letter');await save('family_notes',{contact_id:f.id,body:val('letter'),...demo?{at:iso(now())}:{}});await refresh('Sent to the office')})+D.family_notes.sort(byDate).map(n=>line('Sent to the office • '+stamp(n.at),n.body)).join(''))+members(f)
 }
 
 const safeName=n=>demo?n.split(' ')[0]+(n.includes(' ')?' '+n.split(' ').at(-1)[0]+'.':''):n
 async function newStaff(name,role,phone,hired){return save('staff',{name:safeName(name),role,phone,hired:hired||null,active:false})}
 function staffUI(){
+ if(demo)D.staff.forEach(welcome)
  return box('Add staff',field('staffName','Name')+field('staffRole','Role',roles)+field('staffPhone','Phone','tel')+field('staffDate','Hire date','date')+btn('Create staff record',async()=>{
  check('staffName staffRole staffPhone staffDate');let name=val('staffName');await newStaff(name,val('staffRole'),val('staffPhone'),val('staffDate'));await refresh(safeName(name)+' added • Background check: Not started','staffList')
  }))+section('staffList','Staff list',grid([...D.staff].sort((a,b)=>Number(a.active)-Number(b.active)),s=>{
  let state=ready(s.id)?'Cleared':D.background_checks.some(x=>x.staff_id===s.id&&x.status!=='Not started')?'Review required':'Not started'
- return box(s.name+' · '+s.role,line('Phone',s.phone||'—')+line('Hire date',s.hired||'Pending')+chip('Background check: '+state,state==='Cleared'?'':'warn')+'<br><a href="#check'+s.id+'">View checks</a><br>'+(ready(s.id)&&!s.active?btn('Activate staff',async()=>{await save('staff',{active:true,hired:s.hired||today()},s.id);await refresh('Activated')}):s.active?chip('Active'):'')+(!demo?details('Link caregiver account',field('link'+s.id,'Auth user UUID','text',s.user_id)+btn('Link login',async()=>{check('link'+s.id);await save('staff',{user_id:val('link'+s.id)},s.id);await refresh('Linked')})):''))
+ return box(s.name+' · '+s.role,line('Phone',s.phone||'—')+line('Hire date',s.hired||'Pending')+staffAccess(s)+chip('Background check: '+state,state==='Cleared'?'':'warn')+'<br><a href="#check'+s.id+'">View checks</a><br>'+(ready(s.id)&&!s.active?btn('Activate staff',async()=>{await save('staff',{active:true,hired:s.hired||today()},s.id);await refresh('Activated')}):s.active?chip('Active'):'')+(!demo?details('Link caregiver account',field('link'+s.id,'Auth user UUID','text',s.user_id)+btn('Link login',async()=>{check('link'+s.id);await save('staff',{user_id:val('link'+s.id)},s.id);await refresh('Linked')})):''))
  }))
 }
 function checksUI(){
@@ -299,7 +302,7 @@ function clients(){
  return details('Add client',clientEditor())+field('search','Search clients','search','',false)+grid(D.clients,c=>{
  let s=D.shifts.filter(s=>s.client_id===c.id&&Date.parse(s.ends)>now()).sort((a,b)=>Date.parse(a.starts)-Date.parse(b.starts))[0]
  return box(c.name,Phoebe('history',c.name)+chip('Active')+line('Neighborhood',c.neighborhood)+line('Service',c.service)+line('Weekly hours',c.weekly)+line('Payer',c.payer)+line('Caregiver',who(s?.staff_id))+line('Next visit',s?stamp(s.starts):'Unscheduled')+details('Client record',clientEditor(c))+details('Family access',D.family_contacts.filter(f=>f.client_id===c.id).map(f=>line(f.name,f.email||f.relationship)).join('')+field('fn'+c.id,'Contact name')+field('fe'+c.id,'Email','email')+field('fr'+c.id,'Relationship')+(!demo?field('fu'+c.id,'Family Auth UUID'):'')+field('fp'+c.id,'Billing',['Payer','Contact'])+btn('Link family',async()=>{
- check(['fn','fe','fr','fp',...demo?[]:['fu']].map(k=>k+c.id).join(' '));let payer=val('fp'+c.id)==='Payer';if(payer&&D.family_contacts.some(f=>f.client_id===c.id&&f.payer))throw Error('Payer already linked')
+ if(demo&&agreements.some(a=>a.client===c.id))throw Error(D.family_contacts.filter(x=>x.client_id===c.id&&x.user_id).length>=4?fullMsg:'Use the payer’s Patient door to add sign-ins.');check(['fn','fe','fr','fp',...demo?[]:['fu']].map(k=>k+c.id).join(' '));let payer=val('fp'+c.id)==='Payer';if(payer&&D.family_contacts.some(f=>f.client_id===c.id&&f.payer))throw Error('Payer already linked')
  await save('family_contacts',{client_id:c.id,name:safeName(val('fn'+c.id)),email:val('fe'+c.id),relationship:val('fr'+c.id),payer,user_id:demo?uid():val('fu'+c.id)});await refresh('Linked')
  })))
  })
@@ -344,9 +347,9 @@ function office(){
  ...D.exceptions.filter(x=>!x.resolution).map(x=>[x.id,x.body,who(visit(x.shift_id).staff_id)+' • '+stamp(x.at)]),
  ...D.staff_documents.filter(x=>x.expires<today()).map(x=>[x.id+x.expires,'Document expired',who(x.staff_id)+' • '+x.kind+' • '+x.expires]),
  ...soon.map(x=>[x.id+x.expires,'Compliance expiring soon',who(x.staff_id)+' • '+x.kind+' • '+x.expires])],unread=D.family_notes.filter(n=>!n.seen).length
- let links={phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
+ let links={...demo?{contracts:'Contracts'}:{},phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
  let stats=[['Active clients',D.clients.length,'clients'],['Caregivers on today',new Set(todayRows.map(x=>x.staff_id)).size,'visits'],['Hours today',sum(todayRows,x=>(Date.parse(x.ends)-Date.parse(x.starts))/36e5).toFixed(1),'hours'],['Open visits',open.length,'visits'],['Missed clock-ins',missed.length,'alerts'],['EVV errors',D.exceptions.filter(x=>!x.resolution&&x.body.includes('EVV')).length,'alerts'],['Compliance expiring',soon.length,'documents'],['Applicants in pipeline',D.applicants.filter(a=>a.stage!=='Hired').length,'hiring']]
- let sections=[Phoebe(),
+ let sections=[...demo?[contracts()]:[],Phoebe(),
  '<div class=stats>'+stats.map(([k,v,a])=>`<a class=stat href="#${a}"><b>${v}</b>${k}</a>`).join('')+'</div>',
  grid(alerts,([id,h,b])=>box(h,esc(b)+'<br>'+(D.alert_reviews.some(x=>x.token===id)?chip('Reviewed'):btn('Review',async()=>{await save('alert_reviews',{token:id});await refresh('Reviewed • Time approvals are separate')})),h.includes('soon')?'warn':'bad')),
  schedule()+grid(open,s=>box(person(s.client_id),line(who(s.staff_id),time(s.starts)+' – '+time(s.ends))+chip(s.arrival?'Clocked in • Verified — at location':missed.includes(s)?'Missed':'Scheduled',s.arrival?'':'warn')+'<p>Auto cut-off at '+time(s.ends)+'</p>'))+details('Upcoming visits',D.shifts.filter(s=>day(s.starts)>today()).map(s=>line(person(s.client_id),stamp(s.starts)+' • '+who(s.staff_id))).join('')),
@@ -568,6 +571,103 @@ return function(view,key){if(view==='history')return active()&&writes.some(r=>r.
 return '<div id=pbody>'+chip('EXAMPLE · isolated cases · no live contact','warn')+wrap(map(screens,(_,i)=>nav(i)))+'<h3>'+screens[tab]+'</h3>'+(last?'<p role=status>'+esc(last)+'</p>':'')+(paused.has(tab)?para('Paused · resume in Settings'):[coverage,()=>board(true),()=>board(false),desk,timeUI,memory,bench,confirmations,blastUI,activity,settings][tab]())+'</div>'}
 })()
 
+
+const accounts=new Map(),agreements=[],letters=new Map(),fullMsg='This patient already has 4 sign-ins.',existsMsg='Your sign-in already exists — sign in with your email and password.'
+const code=()=>uid().slice(0,8).toUpperCase(),people=a=>seed.family_contacts.filter(f=>f.client_id===a.client&&f.user_id),countText=a=>'Sign-ins: '+people(a).length+' of 4'
+function missing(s){
+ if(!s)return 'Hiring and all three Texas checks are still required.'
+ let a=seed.applicants.find(x=>x.staff_id===s.id),m=checks.filter(k=>!seed.background_checks.some(x=>x.staff_id===s.id&&x.kind===k&&x.status==='Cleared'&&x.result&&x.checked&&x.checked<=today()))
+ return [!s.active||a&&a.stage!=='Hired'?'Hiring is not complete.':'',m.length?'Clearance required: '+m.join(', ')+'.':''].filter(Boolean).join(' ')
+}
+function welcome(s){
+ if(missing(s)||letters.has(s.id))return
+ letters.set(s.id,{date:today(),text:'Dear '+s.name+',\n\nWelcome to Champions Home Care in Houston. We’re glad you’re joining us as a '+s.role+'. Your pay is $'+rates[s.role]+'/hr.\n\nTo get started, please bring your government ID, professional license or certificate, and CPR card. You can now create your sign-in at the Caregiver door.\n\nIf you have questions, please call (346) 207-2323. Our office hours are 10 AM–6 PM.\n\nWarmly,\nChampions Home Care\nHouston'})
+}
+if(demo){
+ for(let f of seed.family_contacts.filter(f=>['family','ruth'].includes(f.user_id))){
+ f.email=f.user_id+'@example.com';let c=seed.clients.find(x=>x.id===f.client_id)
+ agreements.push({client:c.id,patient:c.name,party:f.name,rel:f.relationship,service:c.service,accepted:true})
+ }
+ seed.staff.forEach(welcome)
+}
+function staffAccess(s){
+ if(!demo)return ''
+ let why=missing(s),l=letters.get(s.id)
+ return line('Sign-in',s.user_id?'Created':'Not created')+(why?'<p>'+esc(why)+'</p>':l?line('Welcome letter sent',l.date+' · simulated')+details('View welcome letter','<p style="white-space:pre-line">'+esc(l.text)+'</p>'):'Welcome letter pending')
+}
+function newPath(k){
+ if(!demo||k==='office')return ''
+ let family=k==='family'
+ return '<a href="#" data-i="'+(actions.push(family?contractForm:applyForm)-1)+'">New here? '+(family?'Start a client contract':'Apply to join Champions')+'</a>'
+}
+function screen(k,title,body){
+ root.innerHTML='<main id=gate><small>EXAMPLE · DEMO ONLY</small><h1>'+esc(title)+'</h1><aside>Use fictional details and a demo password. Reloading clears changes.</aside>'+body+'<p id=error role=alert></p>'+btn('Back to sign in',()=>gate(k),'soft')+btn('Back to the three doors',front,'soft')+'</main>';window.scrollTo(0,0)
+}
+function contractForm(){
+ actions=[]
+ screen('family','Client service agreement',field('ref','Already submitted? Enter your contract reference')+btn('Check contract status',()=>{let a=agreements.find(x=>x.ref&&x.ref===val('ref').toUpperCase());if(!a)throw Error('Check the contract reference.');contractStatus(a)},'soft')+
+ '<hr>'+field('patient','Patient name')+field('party','Responsible party name')+field('rel','Relationship')+field('service','Services requested','area')+field('start','Requested start date','date')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
+ check('patient party rel service start sig signed')
+ let a={ref:code(),patient:safeName(val('patient')),party:safeName(val('party')),rel:val('rel'),service:val('service'),start:val('start'),sig:safeName(val('sig')),signed:val('signed')}
+ agreements.unshift(a);contractStatus(a)
+ }))
+}
+function contractStatus(a){
+ actions=[]
+ screen('family',a.patient,line('Contract reference',a.ref)+'<p>Keep this reference. Return through New here and check contract status after office review.</p>'+(a.accepted?chip('Accepted')+(people(a).length?'<p>'+existsMsg+'</p>':credentials(()=>createAccess(a))):chip('Pending — waiting for the office to accept','warn')))
+}
+function credentials(f){return field('newEmail','Email','email')+field('newPass','Password','password')+btn('Create your sign-in',f)}
+function createAccess(a,s,extra=false){
+ let family=!!a,role=family?'family':'shift',name,id=uid()
+ if(!demo||extra&&(!me||me.role!=='family'||D.family_contacts[0].client_id!==a.client||!D.family_contacts[0].payer))throw Error('Payer access required.')
+ if(family){
+ if(!a.accepted)throw Error('Pending — waiting for the office to accept')
+ if(people(a).length>=4)throw Error(fullMsg)
+ if(!extra&&people(a).length)throw Error(existsMsg)
+ if(extra)check('guest relation')
+ name=extra?safeName(val('guest')):a.party
+ }else{
+ if(!s||missing(s)||!letters.has(s.id))throw Error('Welcome letter required.')
+ if(s.user_id)throw Error(existsMsg)
+ name=s.name
+ }
+ check('newEmail newPass')
+ let email=val('newEmail').toLowerCase(),password=$('newPass').value
+ if(accounts.has(email)||['jade','office','family','ruth'].some(k=>email===k+'@example.com')||seed.family_contacts.some(x=>x.email?.toLowerCase()===email))throw Error('Email already in use.')
+ if(family)seed.family_contacts.push({id:uid(),user_id:id,client_id:a.client,name,email,relationship:extra?val('relation'):a.rel,payer:!extra})
+ else s.user_id=id
+ accounts.set(email,{password,user:{id,role,name}})
+ if(extra){render();$('members').scrollIntoView()}else{gate(role);$('email').value=email}
+ notify('Sign-in created · '+email)
+}
+function members(f){
+ let a=agreements.find(x=>x.client===f.client_id)
+ if(!demo||!a)return ''
+ return section('members','Family sign-ins',box(countText(a),chip(f.payer?'Payer':'Family member')+(f.payer?people(a).map(x=>line(x.name,x.payer?'Payer':'Family')).join('')+btn('Add family sign-in',()=>{
+ if(people(a).length>=4){$('limit').textContent=fullMsg;return}
+ $('guestPane').hidden=false;$('guest').focus()
+ })+'<p id=limit role=alert></p><div id=guestPane hidden>'+field('guest','Family member name')+field('relation','Relationship')+credentials(()=>createAccess(a,null,true))+'</div>':'')))
+}
+function contracts(){
+ return grid(agreements,a=>box(a.patient,chip(a.accepted?'Accepted':'Pending',a.accepted?'':'warn')+line('Responsible party',a.party)+line('Relationship',a.rel)+line('Services requested',a.service)+line('Requested start',a.start||'Existing demo agreement')+line('Signature',a.sig||'Not recorded')+line('Signed',a.signed||'Not recorded')+line('Reference',a.ref||'Existing')+
+ '<b>'+countText(a)+'</b>'+people(a).map(x=>line(x.email,x.payer?'Payer':'Family')).join('')+(people(a).length>=4?'<p>'+fullMsg+'</p>':'')+(a.accepted?'':btn('Accept',async()=>{
+ if(me?.role!=='office'||a.accepted)return
+ a.client=await save('clients',{name:a.patient,service:a.service,active:true});a.accepted=true;await refresh('Contract accepted','contracts')
+ }))))
+}
+function applyForm(){
+ actions=[]
+ let list=seed.staff.map(s=>[s.id,s.name+' · '+s.role])
+ screen('shift','Join Champions',field('hire','Check an application reference')+btn('Check application',()=>{let a=seed.applicants.find(x=>x.ref&&x.ref===val('hire').toUpperCase());if(!a)throw Error('Check the application reference.');staffPath(seed.staff.find(s=>s.id===a.staff_id),a)},'soft')+field('existing','Already on staff? Select your EXAMPLE record',list)+btn('Check sign-in eligibility',()=>{check('existing');staffPath(seed.staff.find(x=>x.id===val('existing')))},'soft')+'<hr><h3>New application</h3><p>Apply first. Hiring, all three Texas clearances and a welcome letter are required before sign-in.</p>'+field('applyName','Name')+field('applyRole','Role',roles)+field('applyPhone','Phone','tel')+btn('Submit application',async()=>{
+ check('applyName applyRole applyPhone')
+ let id=await save('applicants',{name:safeName(val('applyName')),role:val('applyRole'),phone:val('applyPhone'),stage:'Applied',ref:code()});staffPath(null,seed.applicants.find(a=>a.id===id))
+ }))
+}
+function staffPath(s,a){
+ actions=[]
+ let why=missing(s)
+ screen('shift',s?.name||a.name,(a?line('Application',a.stage)+line('Keep this reference',a.ref):'')+(why?'<p>'+esc(why)+' A welcome letter must follow before sign-in.</p>':s.user_id?'<p>'+existsMsg+'</p>':letters.has(s.id)?chip('Welcome letter sent · simulated')+credentials(()=>createAccess(null,s)):'Welcome letter required.'))
+}
 
 front()
 </script></body></html>
