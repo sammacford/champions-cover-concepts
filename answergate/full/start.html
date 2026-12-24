@@ -56,7 +56,7 @@ h2{font-size:27px;margin-bottom:10px}
 .step .n{flex:0 0 34px;height:34px;border-radius:50%;background:#182019;color:#F2C14E;font-family:Georgia,serif;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{font-size:15px;color:#4A534A}
-.done{display:none;background:#DDEEE3;border:1px solid #2E6B4F;border-radius:16px;padding:22px 18px;margin:18px 0}
+.done{display:none;background:#DDEEE3;border:1px solid #2E6B4F;border-radius:16px;padding:22px 18px;margin:18px 0;scroll-margin-top:150px}
 .done.show{display:block}
 .done h2{font-size:24px;margin-bottom:8px}
 .done p{font-size:15px;color:#24382E}
@@ -69,14 +69,14 @@ footer.site{border-top:1px solid #E7DFCE;padding:22px 0 40px;font-size:13px;colo
 footer.site b{color:#4A534A}
 footer.site nav{margin:10px 0}
 footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoration:none}
-@media(min-width:640px){h1{font-size:44px}}
+@media(min-width:640px){h1{font-size:44px}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.rise{animation:rise .55s ease both}@media(prefers-reduced-motion:reduce){.rise{animation:none}}
 </style>
 </head>
 <body>
 <header class="site"><div class="head-in">
 <a class="logo" href="index.html" aria-label="AnswerGate home">
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
-<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<span>AnswerGate<small>AI assistant for small businesses</small></span></a>
 <a class="cta-top" href="signin.html">Sign in</a>
 </div>
 <nav class="site"><div class="nav-in">
@@ -88,7 +88,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </div></nav>
 </header>
 <main class="wrap">
-<section class="hero">
+<section class="hero rise">
 <p class="eyebrow">Start free</p>
 <h1>Your first brief arrives tomorrow morning.</h1>
 <p class="lede">Tell us about your business. We'll text you to finish setting up — connect one tool, and AnswerGate starts watching for what needs a reply.</p>
@@ -119,10 +119,10 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 </select>
 <label>Which tools do you use? <span class="fine">(pick all that apply — AnswerGate works inside these)</span></label>
 <div class="checks">
-<label><input type="checkbox" name="tools" value="email"> Email — where your inquiries live</label>
-<label><input type="checkbox" name="tools" value="calendar"> Calendar — your jobs and openings</label>
-<label><input type="checkbox" name="tools" value="books"> Books &amp; invoices — what's owed and paid</label>
-<label><input type="checkbox" name="tools" value="crm"> CRM — your client list</label>
+<label><input type="checkbox" name="tools" value="gmail"> Gmail — where your inquiries live</label><label><input type="checkbox" name="tools" value="calendar"> Google Calendar — your jobs and openings</label>
+<label><input type="checkbox" name="tools" value="calendly"> Calendly — your bookings</label><label><input type="checkbox" name="tools" value="acuity"> Acuity Scheduling — your bookings</label>
+<label><input type="checkbox" name="tools" value="quickbooks"> QuickBooks — what's owed and paid</label><label><input type="checkbox" name="tools" value="freshbooks"> FreshBooks — what's owed and paid</label>
+<label><input type="checkbox" name="tools" value="hubspot"> HubSpot — your client list</label><label><input type="checkbox" name="tools" value="zoho"> Zoho CRM — your client list</label>
 </div>
 <button class="btn" type="submit">Start free — no card</button>
 <p class="fine" style="text-align:center;margin-top:10px">No credit card. No setup fee. Cancel anytime.</p>
@@ -130,7 +130,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <div class="done" id="doneBox">
 <h2>You're in, <span id="doneName">friend</span>. ✓</h2>
 <p class="big" id="doneBiz">Your free plan is ready.</p>
-<p>Here's what happens next: we'll text <b id="doneMobile">your mobile</b> with a link to finish setting up. Connect one tool — your email is a good first one — and your first morning brief arrives tomorrow.</p>
+<p><b>Demo — nothing was actually sent.</b> In the live product, this is where we'd text <b id="doneMobile">your mobile</b> a link to finish setting up. Connect one tool — Gmail is a good first one — and your first morning brief arrives tomorrow.</p>
 <p style="margin-top:10px">Your free plan: <b>1,000 credits a month</b>, no card, cancel anytime. And the iron rule holds from day one: AnswerGate drafts, you approve, nothing reaches a client without your OK.</p>
 <p style="margin-top:10px"><a href="index.html">Back to the home page →</a> · <a href="signin.html">Sign in →</a></p>
 </div>
@@ -139,7 +139,7 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <ul>
 <li><b>Free, for real:</b> 1,000 work credits a month, no credit card, no time limit.</li>
 <li><b>Everything that matters:</b> morning brief, lead follow-up drafts, missed-call text-back drafts, payment reminder drafts.</li>
-<li><b>1 connected tool</b> on the free plan — connect them all on Plus and up.</li>
+<li><b>Every plan connects all your tools</b> — Gmail, Google Calendar, QuickBooks, and the rest. No tool is locked to a paid plan.</li>
 <li><b>Cancel anytime</b> — no lock-in, no fee for leaving.</li>
 <li><b>The iron rule:</b> nothing reaches a client without your OK.</li>
 </ul>
@@ -155,17 +155,17 @@ footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoratio
 <p class="note">Questions before you start? <a href="faq.html">Read the FAQ</a> — it starts with the approval promise. Or <a href="pricing.html">see the plans</a> first.</p>
 </section>
 
-<div class="final">
+<div class="final rise">
 <h2>Let it answer. You decide.</h2>
 <p>1,000 credits a month, no card, nothing to install. The demo on the home page is the product: it drafts, you approve.</p>
 <a class="btn gold" href="pricing.html">See the plans</a>
 </div>
 </main>
 <footer class="site"><div class="wrap">
-<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<p><b>AnswerGate</b> — the AI assistant for small businesses. A Sam Mac Group product.</p>
 <nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
 <p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
-<p>© 2026 AnswerGate</p>
+<p>© 2026 AnswerGate · A Sam Mac Group product</p>
 </div></footer>
 <script>
 function startFree(e){
