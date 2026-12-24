@@ -52,10 +52,10 @@ nav a:hover,.stat:hover{background:#d8e9dc}details{margin:10px 0}summary{cursor:
 #pbody .pcover :is(small,h3){color:#fff4da}
 #pbody .pcover h3{font-size:1.7rem}
 @media print{body:has(#paper) *:not(:has(#paper),#paper,#paper *){display:none!important}body:has(#paper) :has(#paper){display:block!important}}
-</style><template id=front><main id="doors"><img src="Champions-Home-Care-Balanced-Transparent.svg" alt="Champions Home Care" class="chc-lockup"><button id="open-family" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M12 18l-3-3c-2-3 2-4 3-2 1-2 5-1 3 2Z"/></svg><span><strong>Patient</strong><span>Families — your person's notes and weekly pay</span></span></button><button id="open-shift" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span><strong>Caregiver</strong><span>Staff — sign in, clock in, your hours</span></span></button><button id="open-office" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V3h12v18M16 10h5v11H2M8 7h1m3 0h1M8 11h1m3 0h1M9 21v-5h3v5"/></svg><span><strong>Office</strong><span>Office — everything, staff setup, family notes</span></span></button></main></template>
+</style><template id=front><main id="doors"><img src="Champions-Home-Care-Balanced-Transparent.svg" alt="Champions Home Care" class="chc-lockup"><button id="open-family" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M12 18l-3-3c-2-3 2-4 3-2 1-2 5-1 3 2Z"/></svg><span><strong>Family</strong><span>Your loved one's daily notes, history, and weekly pay</span></span></button><button id="open-shift" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span><strong>Caregiver</strong><span>Sign in, clock in and out, and see your hours</span></span></button><button id="open-office" type="button" aria-controls="gate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V3h12v18M16 10h5v11H2M8 7h1m3 0h1M8 11h1m3 0h1M9 21v-5h3v5"/></svg><span><strong>Office</strong><span>Run the agency: staff, families, schedules, and payments</span></span></button></main></template>
 <script>
 'use strict';
-const demo=SUPABASE_URL.includes('YOUR-PROJECT')&&SUPABASE_ANON_KEY==='YOUR-ANON-KEY', $=id=>document.getElementById(id),root=$('root'),uid=()=>crypto.randomUUID(),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'), val=id=>$(id).value.trim(),money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),hrs=n=>+(n/60).toFixed(2),sum=(a,f)=>a.reduce((n,x)=>n+Number(f(x)),0),zone='America/Chicago',day=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:zone}),add=(d,n)=>new Date(Date.parse(d+'T12:00Z')+86400000*n).toISOString().slice(0,10),week=d=>add(d,-((new Date(d+'T12:00Z').getUTCDay()+6)%7)),time=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}),stamp=t=>day(t)+' · '+time(t),iso=n=>new Date(n).toISOString(),start=Date.now(),now=()=>demo?Date.parse('2026-12-23T15:15Z')+Date.now()-start:Date.now(),today=()=>day(now()),monday=()=>week(today()),rates={CNA:17,LVN:30,RN:48},checks=['Criminal history','Employee Misconduct Registry','Nurse Aide Registry'],stages=['Applied','Interview','Background check','Documents','Hired'],roles=Object.keys(rates),tables='clients staff shifts clock_events visit_notes time_entries exceptions family_contacts family_notes payments weekly_updates applicants background_checks staff_documents alert_reviews'.split(' '),empty=()=>Object.fromEntries(tables.map(k=>[k,[]])),names={office:'Office',shift:'Caregiver',family:'Patient'};
+const demo=SUPABASE_URL.includes('YOUR-PROJECT')&&SUPABASE_ANON_KEY==='YOUR-ANON-KEY', $=id=>document.getElementById(id),root=$('root'),uid=()=>crypto.randomUUID(),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'), val=id=>$(id).value.trim(),money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),hrs=n=>+(n/60).toFixed(2),sum=(a,f)=>a.reduce((n,x)=>n+Number(f(x)),0),zone='America/Chicago',day=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:zone}),add=(d,n)=>new Date(Date.parse(d+'T12:00Z')+86400000*n).toISOString().slice(0,10),week=d=>add(d,-((new Date(d+'T12:00Z').getUTCDay()+6)%7)),time=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}),stamp=t=>day(t)+' · '+time(t),iso=n=>new Date(n).toISOString(),start=Date.now(),now=()=>demo?Date.parse('2026-12-23T15:15Z')+Date.now()-start:Date.now(),today=()=>day(now()),monday=()=>week(today()),rates={CNA:17,LVN:30,RN:48},checks=['Criminal history','Employee Misconduct Registry','Nurse Aide Registry'],stages=['Applied','Interview','Background check','Documents','Hired'],roles=Object.keys(rates),tables='clients staff shifts clock_events visit_notes time_entries exceptions family_contacts family_notes payments weekly_updates applicants background_checks staff_documents alert_reviews'.split(' '),empty=()=>Object.fromEntries(tables.map(k=>[k,[]])),names={office:'Office',shift:'Caregiver',family:'Client'};
 let db,me,D=empty(),seed=empty(),epoch=0,secret,toast,busy=false,away=true,offline=false,selected='',queue=[],filterWeek='',actions=[],logged=[],stripe,card,token;
 function notify(t){clearTimeout(toast);$('flash').textContent=t;toast=setTimeout(()=>$('flash').textContent='',4800)}
 function script(src){return new Promise((yes,no)=>{let s=document.createElement('script');s.src=src;s.onload=yes;s.onerror=()=>no(Error('Connection unavailable'));document.head.append(s)})}
@@ -129,7 +129,7 @@ function front(){
 function gate(k){
  setDoor(k==='family'?'patient':'')
  actions=[]
- root.innerHTML=`<main id=gate><small>Champions Care Manager</small><h1>${names[k]} sign in</h1>${demo?`<aside>DEMO • EXAMPLE accounts<br><b>${({family:'family@example.com<br>ruth@example.com',shift:'jade@example.com',office:'office@example.com'})[k]}</b><br>Password: <b>demo1234</b></aside>`:''}${field('email','Email','email')+field('password','Password','password')}<p role=alert id=error></p>${btn('Sign in',login)}${newPath(k)}<a href="#" data-i="${actions.push(front)-1}">Back to the three doors</a></main>`
+ root.innerHTML=`<main id=gate><small>Champions Care Manager</small><h1>${k==='family'?'Family':names[k]} sign in</h1>${demo?`<aside>DEMO • EXAMPLE accounts<br><b>${({family:'family@example.com<br>ruth@example.com',shift:'jade@example.com',office:'office@example.com'})[k]}</b><br>Password: <b>demo1234</b></aside>`:''}${field('email','Email','email')+field('password','Password','password')}<p role=alert id=error></p>${btn('Sign in',login)}${newPath(k)}<a href="#" data-i="${actions.push(front)-1}">Back to the three doors</a></main>`
  $('gate').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run(login)}}
  $('email').focus()
  async function login(){
@@ -273,7 +273,7 @@ function staffUI(){
  check('staffName staffRole staffPhone staffDate');let name=val('staffName');await newStaff(name,val('staffRole'),val('staffPhone'),val('staffDate'));await refresh(safeName(name)+' added • Background check: Not started','staffList')
  }))+section('staffList','Staff list',grid([...D.staff].sort((a,b)=>Number(a.active)-Number(b.active)),s=>{
  let state=ready(s.id)?'Cleared':D.background_checks.some(x=>x.staff_id===s.id&&x.status!=='Not started')?'Review required':'Not started'
- return box(s.name+' · '+s.role,line('Phone',s.phone||'—')+line('Hire date',s.hired||'Pending')+staffAccess(s)+chip('Background check: '+state,state==='Cleared'?'':'warn')+'<br><a href="#check'+s.id+'">View checks</a><br>'+(ready(s.id)&&!s.active?btn('Activate staff',async()=>{await save('staff',{active:true,hired:s.hired||today()},s.id);await refresh('Activated')}):s.active?chip('Active'):'')+(!demo?details('Link caregiver account',field('link'+s.id,'Auth user UUID','text',s.user_id)+btn('Link login',async()=>{check('link'+s.id);await save('staff',{user_id:val('link'+s.id)},s.id);await refresh('Linked')})):''))
+ return box(s.name+' · '+s.role,line('Phone',s.phone||'—')+line('Hire date',s.hired||'Pending')+staffAccess(s)+chip('Background check: '+state,state==='Cleared'?'':'warn')+'<br><a href="#check'+s.id+'">View checks</a><br>'+(ready(s.id)&&!s.active&&!s.office?btn('Activate staff',async()=>{await save('staff',{active:true,hired:s.hired||today()},s.id);await refresh('Activated')}):s.active?chip('Active'):'')+(!demo?details('Link caregiver account',field('link'+s.id,'Auth user UUID','text',s.user_id)+btn('Link login',async()=>{check('link'+s.id);await save('staff',{user_id:val('link'+s.id)},s.id);await refresh('Linked')})):''))
  }))
 }
 function checksUI(){
@@ -319,8 +319,8 @@ function previewDoc(x){
  let name=esc(x.file.name),u=x.url
  return '<p><b>'+name+'</b></p>'+(x.file.type==='application/pdf'?(x.sample?box('PDF · EXAMPLE',esc(x.title)):'<object style="width:100%;height:210px" data="'+u+'" type="application/pdf">Open the PDF below to preview.</object>'):'<img alt="'+name+'" style="display:block;width:100%;max-height:220px;object-fit:contain" src="'+u+'">')+'<a href="'+u+'" target="_blank" rel="noopener">Open preview</a>'
 }
-function uploadSteps(d){
- return Object.keys(docLabels).map((k,i)=>{
+function uploadSteps(d,office=false){
+ return (office?['front','back']:Object.keys(docLabels)).map((k,i)=>{
  let dated=i>1
  return box((i+1)+'. '+docLabels[k]+(i<2?' · ID or driver’s license':i===2?' · CNA / LVN / RN':' · optional'),
  '<div id="flag'+k+'">'+chip(i===3?'Missing · optional':'Missing','warn')+'</div><label>Choose '+(dated?'photo or PDF':'photo')+'<input type="file" id="pick'+k+'" accept="image/jpeg,image/png,image/webp'+(dated?',application/pdf':'')+'"></label>'+
@@ -346,13 +346,76 @@ function attachDoc(d,k,file,sampleFile=false){
 }
 function docStatus(d){
  for(let k of ['cert','cpr'])if(d[k])d[k].expires=val('expires'+k)
- let msg=incomplete(d);$('docError').textContent=msg;return msg
+ let msg=$('idExpires')?(officeMissing(d)||(val('idExpires')?'':'Missing: ID expiry date.')):incomplete(d);$('docError').textContent=msg;return msg
 }
 function reviewDocs(a){
  return Object.entries(a.docs||{}).map(([k,x])=>details(docLabels[k]+' · '+esc(x.file.name)+(x.expires?' · Expires '+x.expires:''),previewDoc(x))).join('')
 }
+const officeRoles=['Scheduler','Office coordinator','Office manager','Care manager']
+function officeMissing(d){
+ const missing=['front','back'].filter(k=>!d?.[k]?.file).map(k=>docLabels[k])
+ return missing.length?'Missing: '+missing.join(', ')+'.':''
+}
+function officePath(){
+ if(!demo||me)return
+ actions=[]
+ const docs={},pool=seed.applicants.filter(a=>a.office)
+ screen('office','Apply for an office role',
+ field('hire','Check an application reference')+btn('Check application',()=>{
+ let a=pool.find(x=>x.ref===val('hire').toUpperCase())
+ if(!a)throw Error('Check your office application reference.')
+ officeStatus(a)
+ },'soft')+
+ field('existing','Already on staff? Select your EXAMPLE application',pool.map(a=>[a.id,a.name+' · '+a.role+' · '+a.stage]))+
+ btn('Check sign-in eligibility',()=>{check('existing');officeStatus(pool.find(a=>a.id===val('existing')))},'soft')+
+ '<hr><h3>Office application</h3>'+field('applyName','Name')+field('applyRole','Role applied for',officeRoles)+field('applyPhone','Phone','tel')+field('applyEmail','Email','email')+field('officeStart','Start date','date')+
+ '<p>Attach both sides of your ID or driver’s license. Use demo files or fictional images only.</p>'+
+ uploadSteps(docs,true)+field('idExpires','ID expiry date','date')+'<p id="docError" role="alert" style="font-weight:600;color:#942e21"></p>'+
+ btn('Submit application',async()=>{
+ if(docStatus(docs))return
+ check('applyName applyRole applyPhone applyEmail officeStart idExpires')
+ let id=await save('applicants',{office:true,name:safeName(val('applyName')),role:val('applyRole'),phone:val('applyPhone'),email:val('applyEmail'),requested:val('officeStart'),expiry:val('idExpires'),verified:{},issue:false,docs,stage:'Applied',ref:code(),sms:{at:new Date().toLocaleString('en-US',{timeZone:zone}),text:thanks}})
+ officeStatus(seed.applicants.find(a=>a.id===id))
+ }))
+ for(let k of ['front','back'])$('pick'+k).onchange=e=>attachDoc(docs,k,e.target.files[0])
+ $('idExpires').oninput=()=>docStatus(docs)
+ docStatus(docs)
+}
+function officeStatus(a){
+ if(!demo||me||!a?.office)return
+ actions=[]
+ const s=seed.staff.find(s=>s.office&&s.id===a.staff_id)
+ const allowed=a.stage==='Hired'&&s&&!missing(s)&&letters.has(s.id)
+ screen('office',a.name,receipt(a)+line('Keep this reference',a.ref)+line('Role',a.role)+line('Application',a.stage)+
+ (s?.user_id?'<p>Your sign-in already exists.</p><p>Sign in with your email and password.</p>':allowed?chip('Welcome letter sent · simulated')+credentials(()=>createAccess(null,s)):'<p>Sign-in is available after hiring, all three background checks have cleared and the welcome letter has been sent.</p>'))
+ if(allowed&&!s.user_id)$('newEmail').value=a.email
+}
+function expiryFlag(a){
+ let days=Math.round((Date.parse(a.expiry)-Date.parse(today()))/86400000)
+ return line('ID expiry',a.expiry)+chip(days<0?'Expired':days<=30?'Expiring soon · '+days+' days':'Current',days<0?'bad':days<=30?'warn':'')
+}
+function officeReason(a){
+ return a.issue?'ID issue · Clear the flag before moving to the next stage.':officeMissing(a.docs)
+}
+async function reviewOffice(a,changes){
+ if(me?.role!=='office'||!demo)return
+ await save('applicants',changes,a.id);await refresh()
+ let el=$('review'+a.id);el.open=true;el.scrollIntoView()
+}
+function officeApplications(){
+ return grid(D.applicants.filter(a=>a.office),a=>{
+ const sides=['front','back'].map(k=>{
+ let x=a.docs[k],v=a.verified[k]
+ return box(docLabels[k],chip(!x?'Missing':v?'Verified':'Received',v?'':'warn')+(x?previewDoc(x)+btn((v?'Undo verification · ':'Verify ')+docLabels[k],()=>reviewOffice(a,{verified:{...a.verified,[k]:!v}}),'soft'):''))
+ }).join('')
+ return box(a.name+' · '+a.role,chip(a.stage)+(a.issue?chip('ID issue','bad'):'')+expiryFlag(a)+
+ '<details id="review'+a.id+'"><summary>Open application</summary>'+line('Reference',a.ref)+line('Phone',a.phone)+line('Email',a.email)+line('Requested start',a.requested)+
+ sides+btn(a.issue?'Clear ID issue':'Flag ID issue',()=>reviewOffice(a,{issue:!a.issue}),'soft')+moveApplication(a,'staffApps')+receipt(a)+'</details>')
+ })
+}
+
 function caregiverBox(){
- return grid(D.applicants,a=>box(a.name+' · '+a.role,chip(a.stage)+details('Open application',line('Phone',a.phone||'—')+line('Email',a.email||'—')+line('Experience',a.experience||'—')+line('Service area',a.area||'—')+line('Reference',a.ref||'Existing record')+reviewDocs(a)+receipt(a)+(a.stage==='Applied'&&incomplete(a.docs)?btn('Add missing attachments',()=>collectMissing(a),'soft'):'')+
+ return grid(D.applicants.filter(a=>!a.office),a=>box(a.name+' · '+a.role,chip(a.stage)+details('Open application',line('Phone',a.phone||'—')+line('Email',a.email||'—')+line('Experience',a.experience||'—')+line('Service area',a.area||'—')+line('Reference',a.ref||'Existing record')+reviewDocs(a)+receipt(a)+(a.stage==='Applied'&&incomplete(a.docs)?btn('Add missing attachments',()=>collectMissing(a),'soft'):'')+
  (a.docs&&a.staff_id&&!D.staff_documents.some(d=>d.staff_id===a.staff_id&&d.kind==='Government ID')?field('idexp'+a.id,'Office review · ID expiry date','date')+btn('Verify ID for vault',async()=>{
  check('idexp'+a.id);let id=await save('staff_documents',{kind:'Government ID',staff_id:a.staff_id,expires:val('idexp'+a.id)})
  files[id]=a.docs.front.url;await refresh('ID recorded · both photos remain on the application','careApps')
@@ -361,20 +424,21 @@ function caregiverBox(){
 function moveApplication(a,anchor){
  let stage=stages[stages.indexOf(a.stage)+1]
  if(!stage)return ''
- let reason=demo&&stage==='Interview'?incomplete(a.docs):''
+ let reason=a.office?officeReason(a):demo&&stage==='Interview'?incomplete(a.docs):''
  return (reason?'<p role="alert">'+esc(reason)+'</p>':'')+btn('Move to '+stage,async()=>{
- if(demo&&stage==='Interview'&&incomplete(a.docs))throw Error(incomplete(a.docs))
+ if(a.office){if(officeReason(a))throw Error(officeReason(a))}else if(demo&&stage==='Interview'&&incomplete(a.docs))throw Error(incomplete(a.docs))
  let id=a.staff_id
  if(!id&&stage==='Background check'){
- id=await newStaff(a.name,a.role,a.phone)
- if(demo&&a.docs)for(let k of ['cert','cpr']){
+ id=a.office?await save('staff',{office:true,name:a.name,role:a.role,phone:a.phone,active:false}):await newStaff(a.name,a.role,a.phone)
+ if(a.office){let did=await save('staff_documents',{staff_id:id,kind:'Government ID',expires:a.expiry});files[did]=a.docs.front.url}
+ else if(demo&&a.docs)for(let k of ['cert','cpr']){
  let x=a.docs[k];if(!x)continue
  let doc=await save('staff_documents',{staff_id:id,kind:kinds(a)[k==='cert'?1:2],expires:x.expires})
  files[doc]=x.url
  }
  }
  if(['Documents','Hired'].includes(stage)&&!ready(id))throw Error('Complete all checks first.')
- if(stage==='Hired'){if(!hasDocs(id))throw Error('Complete the document file first');await save('staff',{active:true,hired:today()},id)}
+ if(stage==='Hired'){if(!a.office&&!hasDocs(id))throw Error('Complete the document file first');await save('staff',{active:true,hired:today()},id)}
  await save('applicants',{stage,staff_id:id||null},a.id);await refresh('Moved to '+stage,stage==='Background check'?'check'+id:anchor)
  })
 }
@@ -390,7 +454,7 @@ function collectMissing(a){
  for(let k of ['cert','cpr'])$('expires'+k).oninput=()=>docStatus(d)
  docStatus(d);window.scrollTo(0,0)
 }
-const kinds=s=>['Government ID',s.role==='CNA'?'CNA certificate':s.role+' license','CPR card'],hasDocs=id=>kinds(find('staff',id)).every(k=>D.staff_documents.some(d=>d.staff_id===id&&d.kind===k&&d.expires>=today()))
+const kinds=s=>s.office?['Government ID']:['Government ID',s.role==='CNA'?'CNA certificate':s.role+' license','CPR card'],hasDocs=id=>kinds(find('staff',id)).every(k=>D.staff_documents.some(d=>d.staff_id===id&&d.kind===k&&d.expires>=today()))
 let files={}
 function vault(soon){
  return chip('Expiring soon (30 days): '+soon.length,'warn')+grid(D.staff,s=>box(s.name,kinds(s).map((k,i)=>{
@@ -414,13 +478,13 @@ function clients(){
  return details('Add client',clientEditor())+field('search','Search clients','search','',false)+grid(D.clients,c=>{
  let s=D.shifts.filter(s=>s.client_id===c.id&&Date.parse(s.ends)>now()).sort((a,b)=>Date.parse(a.starts)-Date.parse(b.starts))[0]
  return box(c.name,Phoebe('history',c.name)+chip('Active')+line('Neighborhood',c.neighborhood)+line('Service',c.service)+line('Weekly hours',c.weekly)+line('Payer',c.payer)+line('Caregiver',who(s?.staff_id))+line('Next visit',s?stamp(s.starts):'Unscheduled')+details('Client record',clientEditor(c))+details('Family access',D.family_contacts.filter(f=>f.client_id===c.id).map(f=>line(f.name,f.email||f.relationship)).join('')+field('fn'+c.id,'Contact name')+field('fe'+c.id,'Email','email')+field('fr'+c.id,'Relationship')+(!demo?field('fu'+c.id,'Family Auth UUID'):'')+field('fp'+c.id,'Billing',['Payer','Contact'])+btn('Link family',async()=>{
- if(demo&&agreements.some(a=>a.client===c.id))throw Error(D.family_contacts.filter(x=>x.client_id===c.id&&x.user_id).length>=4?fullMsg:'Use the payer’s Patient door to add sign-ins.');check(['fn','fe','fr','fp',...demo?[]:['fu']].map(k=>k+c.id).join(' '));let payer=val('fp'+c.id)==='Payer';if(payer&&D.family_contacts.some(f=>f.client_id===c.id&&f.payer))throw Error('Payer already linked')
+ if(demo&&agreements.some(a=>a.client===c.id))throw Error(D.family_contacts.filter(x=>x.client_id===c.id&&x.user_id).length>=4?fullMsg:'Use the payer\'s Family door to add sign-ins.');check(['fn','fe','fr','fp',...demo?[]:['fu']].map(k=>k+c.id).join(' '));let payer=val('fp'+c.id)==='Payer';if(payer&&D.family_contacts.some(f=>f.client_id===c.id&&f.payer))throw Error('Payer already linked')
  await save('family_contacts',{client_id:c.id,name:safeName(val('fn'+c.id)),email:val('fe'+c.id),relationship:val('fr'+c.id),payer,user_id:demo?uid():val('fu'+c.id)});await refresh('Linked')
  })))
  })
 }
 function schedule(){
- return details('Schedule a visit',field('vc','Client',D.clients.map(x=>[x.id,x.name]))+field('vs','Caregiver',D.staff.filter(x=>x.active&&ready(x.id)).map(x=>[x.id,x.name]))+field('va','Start • device local time','datetime-local')+field('vb','End • device local time','datetime-local')+btn('Schedule visit',async()=>{
+ return details('Schedule a visit',field('vc','Client',D.clients.map(x=>[x.id,x.name]))+field('vs','Caregiver',D.staff.filter(x=>!x.office&&x.active&&ready(x.id)).map(x=>[x.id,x.name]))+field('va','Start • device local time','datetime-local')+field('vb','End • device local time','datetime-local')+btn('Schedule visit',async()=>{
  check('vc vs va vb');if(val('va')>=val('vb'))throw Error('Choose a later end time')
  await save('shifts',{client_id:val('vc'),staff_id:val('vs'),starts:iso(val('va')),ends:iso(val('vb'))});await refresh('Visit scheduled')
  }))
@@ -434,7 +498,7 @@ function review(t,s){
  }))
 }
 function payroll(){
- let weekRows=D.time_entries.filter(t=>inWeek(t,filterWeek||monday())),rows=D.staff.filter(s=>s.active).map(s=>{
+ let weekRows=D.time_entries.filter(t=>inWeek(t,filterWeek||monday())),rows=D.staff.filter(s=>!s.office&&s.active).map(s=>{
  let a=weekRows.filter(t=>visit(t.shift_id).staff_id===s.id),n=sum(a.filter(x=>x.status!=='Pending'),mins)
  return [s.name,s.role,hrs(n),rates[s.role],money(Math.round(n*rates[s.role]*100/60)),a.some(t=>t.status==='Pending')?'Pending':a.every(t=>t.status==='Approved')?'Approved':'Verified']
  })
@@ -459,7 +523,7 @@ function office(){
  ...D.exceptions.filter(x=>!x.resolution).map(x=>[x.id,x.body,who(visit(x.shift_id).staff_id)+' • '+stamp(x.at)]),
  ...D.staff_documents.filter(x=>x.expires<today()).map(x=>[x.id+x.expires,'Document expired',who(x.staff_id)+' • '+x.kind+' • '+x.expires]),
  ...soon.map(x=>[x.id+x.expires,'Compliance expiring soon',who(x.staff_id)+' • '+x.kind+' • '+x.expires])],unread=D.family_notes.filter(n=>!n.seen).length
- let links={...demo?{contracts:'Contracts'}:{},phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',...demo?{careApps:'Caregiver applications'}:{},hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
+ let links={...demo?{contracts:'Contracts'}:{},phoebe:'Phoebe · AI Teammate',dashboard:'Dashboard',alerts:'Alerts first',visits:'Open visits',clients:'Clients',notes:'Staff notes',hours:'Hours + payroll',payments:'Weekly payments',updates:'Family updates',inbox:'Notes from families',staff:'Build staff',...demo?{careApps:'Caregiver applications',staffApps:'Staff applications'}:{},hiring:'Hiring',checks:'Background checks',documents:'Licenses & IDs'}
  let stats=[['Active clients',D.clients.length,'clients'],['Caregivers on today',new Set(todayRows.map(x=>x.staff_id)).size,'visits'],['Hours today',sum(todayRows,x=>(Date.parse(x.ends)-Date.parse(x.starts))/36e5).toFixed(1),'hours'],['Open visits',open.length,'visits'],['Missed clock-ins',missed.length,'alerts'],['EVV errors',D.exceptions.filter(x=>!x.resolution&&x.body.includes('EVV')).length,'alerts'],['Compliance expiring',soon.length,'documents'],['Applicants in pipeline',D.applicants.filter(a=>a.stage!=='Hired').length,'hiring']]
  let sections=[...demo?[contracts()]:[],Phoebe(),
  '<div class=stats>'+stats.map(([k,v,a])=>`<a class=stat href="#${a}"><b>${v}</b>${k}</a>`).join('')+'</div>',
@@ -470,7 +534,7 @@ function office(){
  payroll(),ledger(),
  grid(D.family_contacts,f=>{let u=D.weekly_updates.filter(x=>x.contact_id===f.id).sort((a,b)=>b.week.localeCompare(a.week))[0];return box(f.name+' • '+person(f.client_id),esc(u?.summary||'No verified closed week yet')+'<br>'+(u?.sent?chip('Sent • '+day(u.sent)):btn('Send weekly update',async()=>{if(demo){if(!u)throw Error('No completed visits');u.sent=iso(now())}else await rpc('send_update',{cid:f.id});await refresh('Sent')})))}),
  chip(unread+' unread','warn')+grid(D.family_notes.sort(byDate),n=>{let f=contact(n.contact_id);return box(f.name+' • '+f.relationship+' for '+person(f.client_id),esc(stamp(n.at))+'<p>'+esc(n.body)+'</p>'+(n.seen?chip('Read'):chip('Needs review','warn')+btn('Mark as read',async()=>{await save('family_notes',{seen:true},n.id);await refresh('Read')})))}),
- staffUI(),...demo?[caregiverBox()]:[],hiring(),checksUI(),vault(soon)]
+ staffUI(),...demo?[caregiverBox(),officeApplications()]:[],hiring(),checksUI(),vault(soon)]
  return '<div class=layout><nav>'+Object.entries(links).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('')+'</nav><div>'+Object.entries(links).map(([k,v],i)=>section(k,v,sections[i])).join('')+'</div></div>'
 }
 function render(){
@@ -511,7 +575,7 @@ const jobs=[],audit=[],messages=[],writes=[],events=[],conf=[],blasts=[],rules=[
 let tab=0,seq=0,pick=0,draft,proposed,focus='',last='',template=0,ruleIndex=-1
 const workers=['Iris B.','Ana L.','Tessa C.','Omar N.','Angela M.','Luis F.','Grace K.','Nora D.','Hugo Y.','Bea Z.','Kim B.'].map((n,i)=>({n,i,role:['CNA','LVN','RN'][i%3],lang:i===1?'es':'en',channel:i===2?'Call':'Text',drive:[13,17,28,34,12,15,10,18,20,46,18][i],skills:i<3?['dementia','end-of-life']:[],hours:i*4,rate:98-i,accepted:20-i,fresh:true,available:true,dnc:i===8,blast:i===3,pairs:[],checks:i!==5,expiry:i===6?'2026-12-20':'2028-04-04',busy:i===7,dormant:i===10,history:[],best:'8 AM–8 PM',transport:'Car · reliable',area:'Houston',strength:i<4?'Personal care':'Companion care'}))
 const clients=['Margaret H.','Elena R.','Robert T.','Evelyn P.','Ruth H.'].map((n,i)=>({n,i,usual:i===1?1:0,liked:0,preferred:0,area:['Heights','Memorial','Montrose','Montrose','Heights'][i],auto:i!==1,risk:i===1,lang:'en',routine:'Morning tea, then a short walk.',family:'Family contact',channel:'Text',needs:'Walker nearby',hours:'9 AM–6 PM'}))
-const active=()=>demo&&me?.role==='office',sam=()=>active()&&me.name==='Sam F.',need=x=>{if(!x)throw Error('Complete the highlighted choice first.');return x},timeNow=()=>new Date().toLocaleString('en-US',{timeZone:zone}),log=(action,reason,target='Desk')=>audit.unshift({action,reason,target,at:timeNow(),actor:me.name}),link=(t,f,c='soft')=>btn(t,()=>{if(!active())return;f();redraw()},c),act=(t,f,why,c='')=>link(t,()=>{let from=screens[tab];if(paused.has(tab)&&tab!==10)throw Error('Paused in Settings');let r=f();last=typeof r==='string'?r:t+' · recorded';log(t,why||last,from)},c),go=i=>{tab=i;last=''},nav=i=>link(screens[i],()=>go(i),i===tab?'':'soft'),wrap=a=>'<div class="row">'+a+'</div>',para=t=>'<p>'+esc(t)+'</p>',map=(a,f)=>a.map(f).join(''),opts=a=>a.map((x,i)=>[String(i),x.n||x]),fold=(t,b)=>details(t,b),num=(id,min,max)=>{let v=Number(need(val(id)));if(!Number.isInteger(v)||v<min||v>max)throw Error('Choose '+min+' to '+max);return v}
+const active=()=>demo&&me?.role==='office',sam=()=>active()&&me.id==='office',need=x=>{if(!x)throw Error('Complete the highlighted choice first.');return x},timeNow=()=>new Date().toLocaleString('en-US',{timeZone:zone}),log=(action,reason,target='Desk')=>audit.unshift({action,reason,target,at:timeNow(),actor:me.name}),link=(t,f,c='soft')=>btn(t,()=>{if(!active())return;f();redraw()},c),act=(t,f,why,c='')=>link(t,()=>{let from=screens[tab];if(paused.has(tab)&&tab!==10)throw Error('Paused in Settings');let r=f();last=typeof r==='string'?r:t+' · recorded';log(t,why||last,from)},c),go=i=>{tab=i;last=''},nav=i=>link(screens[i],()=>go(i),i===tab?'':'soft'),wrap=a=>'<div class="row">'+a+'</div>',para=t=>'<p>'+esc(t)+'</p>',map=(a,f)=>a.map(f).join(''),opts=a=>a.map((x,i)=>[String(i),x.n||x]),fold=(t,b)=>details(t,b),num=(id,min,max)=>{let v=Number(need(val(id)));if(!Number.isInteger(v)||v<min||v>max)throw Error('Choose '+min+' to '+max);return v}
 function redraw(){
 let old=$('pbody')
 if(!old)return
@@ -678,13 +742,13 @@ function health(){return workers.filter(w=>w.available&&!w.dnc&&!w.dormant&&w.ch
 function coverage(){let open=jobs.filter(x=>!x.assigned&&x.state!=='Split'),urgent=messages.filter(x=>x.urgent&&!x.done)
 return '<article class="pcover"><small>HOUSTON · DISPATCH</small><h3>'+open.length+' open visits · '+urgent.length+' urgent</h3>'+para(cfg.storm?'Storm mode · travel adjusted':'Normal conditions')+wrap(nav(1)+nav(3)+nav(4)+storm())+'</article>'+map(urgent.slice(0,2),x=>box(x.title,para(x.text),'bad'))+
 '<div id=paper>'+box('Monday morning · week of '+monday(),line('Covered / total',jobs.filter(j=>j.assigned).length+' / '+jobs.length)+line('Callouts',jobs.filter(j=>j.call).length)+line('Confirmed',conf.filter(x=>x.ok).length+' / '+conf.length)+line('Time exceptions',events.filter(e=>!e.done).length)+line('Bench · available',health())+line('Balance outstanding',money(sum(D.payments,x=>x.billed-x.paid)))+map(open,j=>line(j.id,j.c.n+' · '+j.state)))+'</div>'+link('Print Monday report',()=>window.print())+
-fold('Friday · verified hours and family drafts',map(D.staff.filter(s=>s.active),s=>{let n=sum(staffHours(s.id).filter(t=>inWeek(t)&&['Approved','Verified'].includes(t.status)),mins);let body=s.name+' · '+hrs(n)+' hours · '+money(Math.round(n*rates[s.role]*100/60));return box('Payday',para(body)+act('Demo payday text',()=>{log('Friday SMS',body);return 'Demo text recorded · '+s.name}))})+map(D.family_contacts,f=>{let ids=D.time_entries.filter(t=>inWeek(t)&&t.status!=='Pending'&&visit(t.shift_id).client_id===f.client_id).map(t=>t.shift_id),body=person(f.client_id)+' · '+ids.length+' verified visits. '+D.visit_notes.filter(n=>ids.includes(n.shift_id)).map(n=>n.body).join(' ');return box(f.name,field('mail'+f.id,'Weekly draft','area',body)+act('Approve demo email',()=>{log('Approved email',need(val('mail'+f.id)),f.name);return 'Demo email recorded · '+f.name}))}))+fold('Capabilities',map(screens.slice(1,10),(s,i)=>line(s,paused.has(i+1)?'Paused':'L'+levels[i+1])))}
+fold('Friday · verified hours and family drafts',map(D.staff.filter(s=>!s.office&&s.active),s=>{let n=sum(staffHours(s.id).filter(t=>inWeek(t)&&['Approved','Verified'].includes(t.status)),mins);let body=s.name+' · '+hrs(n)+' hours · '+money(Math.round(n*rates[s.role]*100/60));return box('Payday',para(body)+act('Demo payday text',()=>{log('Friday SMS',body);return 'Demo text recorded · '+s.name}))})+map(D.family_contacts,f=>{let ids=D.time_entries.filter(t=>inWeek(t)&&t.status!=='Pending'&&visit(t.shift_id).client_id===f.client_id).map(t=>t.shift_id),body=person(f.client_id)+' · '+ids.length+' verified visits. '+D.visit_notes.filter(n=>ids.includes(n.shift_id)).map(n=>n.body).join(' ');return box(f.name,field('mail'+f.id,'Weekly draft','area',body)+act('Approve demo email',()=>{log('Approved email',need(val('mail'+f.id)),f.name);return 'Demo email recorded · '+f.name}))}))+fold('Capabilities',map(screens.slice(1,10),(s,i)=>line(s,paused.has(i+1)?'Paused':'L'+levels[i+1])))}
 return function(view,key){if(view==='history')return active()&&writes.some(r=>r.c===key||r.w===key)?fold('Office · Phoebe log',history(key)):'';if(me?.role!=='office')return '';if(!active())return para('Live outreach off. Use the example workspace to review workflows.')
 return '<div id=pbody>'+chip('EXAMPLE · isolated cases · no live contact','warn')+wrap(map(screens,(_,i)=>nav(i)))+'<h3>'+screens[tab]+'</h3>'+(last?'<p role=status>'+esc(last)+'</p>':'')+(paused.has(tab)?para('Paused · resume in Settings'):[coverage,()=>board(true),()=>board(false),desk,timeUI,memory,bench,confirmations,blastUI,activity,settings][tab]())+'</div>'}
 })()
 
 
-const accounts=new Map(),agreements=[],letters=new Map(),fullMsg='This patient already has 4 sign-ins.',existsMsg='Your sign-in already exists — sign in with your email and password.'
+const accounts=new Map(),agreements=[],letters=new Map(),fullMsg='This client already has 4 sign-ins.',existsMsg='Your sign-in already exists — sign in with your email and password.'
 const code=()=>uid().slice(0,8).toUpperCase(),people=a=>seed.family_contacts.filter(f=>f.client_id===a.client&&f.user_id),countText=a=>'Sign-ins: '+people(a).length+' of 4'
 function missing(s){
  if(!s)return 'Hiring and all three Texas checks are still required.'
@@ -693,6 +757,10 @@ function missing(s){
 }
 function welcome(s){
  if(missing(s)||letters.has(s.id))return
+ if(s.office){
+ letters.set(s.id,{date:today(),text:'Dear '+s.name+',\n\nWelcome to Champions Home Care in Houston. We’re glad you’re joining us in the role of '+s.role+'.\n\nPlease bring your ID and documents. You can now create your sign-in at the Office door. For questions, call (346) 207-2323 during office hours, 10 AM–6 PM.\n\nWarmly,\nChampions Home Care'})
+ return
+ }
  letters.set(s.id,{date:today(),text:'Dear '+s.name+',\n\nWelcome to Champions Home Care in Houston. We’re glad you’re joining us as a '+s.role+'. Your pay is $'+rates[s.role]+'/hr.\n\nTo get started, please bring your government ID, professional license or certificate, and CPR card. You can now create your sign-in at the Caregiver door.\n\nIf you have questions, please call (346) 207-2323. Our office hours are 10 AM–6 PM.\n\nWarmly,\nChampions Home Care\nHouston'})
 }
 if(demo){
@@ -705,10 +773,12 @@ if(demo){
 function staffAccess(s){
  if(!demo)return ''
  let why=missing(s),l=letters.get(s.id)
- return line('Sign-in',s.user_id?'Created':'Not created')+(why?'<p>'+esc(why)+'</p>':l?line('Welcome letter sent',l.date+' · simulated')+details('View welcome letter','<p style="white-space:pre-line">'+esc(l.text)+'</p>'):'Welcome letter pending')
+ let app=s.office&&D.applicants.find(a=>a.staff_id===s.id)
+ return (app?expiryFlag(app)+(app.issue?chip('ID issue','bad'):''):'')+line('Sign-in',s.user_id?'Created':'Not created')+(why?'<p>'+esc(why)+'</p>':l?line('Welcome letter sent',l.date+' · simulated')+details('View welcome letter','<p style="white-space:pre-line">'+esc(l.text)+'</p>'):'Welcome letter pending')
 }
 function newPath(k){
- if(!demo||k==='office')return ''
+ if(!demo)return ''
+ if(k==='office')return '<a href="#" data-i="'+(actions.push(officePath)-1)+'">New here? Apply for an office role</a>'
  let family=k==='family'
  return '<a href="#" data-i="'+(actions.push(family?contractForm:applyForm)-1)+'">New here? '+(family?'Start a client contract':'Apply to join Champions')+'</a>'
 }
@@ -716,7 +786,7 @@ function screen(k,title,body){
  root.innerHTML='<main id=gate><small>EXAMPLE · DEMO ONLY</small><h1>'+esc(title)+'</h1><aside>Use fictional details and a demo password. Reloading clears changes.</aside>'+body+'<p id=error role=alert></p>'+btn('Back to sign in',()=>gate(k),'soft')+btn('Back to the three doors',front,'soft')+'</main>';window.scrollTo(0,0)
 }
 const intakeFields=[
- ['patient','Patient full name'],['dob','Date of birth','date'],['address','Home address'],['phone','Patient phone','tel'],
+ ['patient','Client full name'],['dob','Date of birth','date'],['address','Home address'],['phone','Client phone','tel'],
  ['emName','Emergency contact name'],['emPhone','Emergency contact phone','tel'],['emRel','Emergency contact relationship'],
  ['doctor','Primary doctor name'],['doctorPhone','Primary doctor phone','tel'],
  ['conditions','Health conditions','area'],['meds','Current medications','area'],['allergies','Allergies','area'],['mobility','Mobility and exercise needs','area'],
@@ -729,7 +799,7 @@ function contractForm(){
  setDoor('patient-intake')
  actions=[]
  screen('family','Client service agreement',field('ref','Already submitted? Enter your contract reference')+btn('Check contract status',()=>{let a=agreements.find(x=>x.ref&&x.ref===val('ref').toUpperCase());if(!a)throw Error('Check the contract reference.');contractStatus(a)},'soft')+
- '<hr>'+intakeFields.map(([id,label,type])=>field(id,label,type)).join('')+'<p>By signing, I request the services listed above for this patient and agree to submit this agreement for office acceptance.</p>'+box('Your care agreement at a glance','<b>Services requested</b><p id="sumservice" style="white-space:pre-wrap"></p><b>Requested start date</b><p id="sumstart"></p><p>There is no long-term contract. You pay only for the help you need.</p><p>You can change or stop care at any time by calling the office at (346) 207-2323.</p>')+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
+ '<hr><h2>Client intake</h2>'+intakeFields.map(([id,label,type])=>field(id,label,type)).join('')+'<p>By signing, I request the services listed above for this client and agree to submit this agreement for office acceptance.</p>'+box('Your care agreement at a glance','<b>Services requested</b><p id="sumservice" style="white-space:pre-wrap"></p><b>Requested start date</b><p id="sumstart"></p><p>There is no long-term contract. You pay only for the help you need.</p><p>You can change or stop care at any time by calling the office at (346) 207-2323.</p>')+field('sig','Typed-name signature')+field('signed','Signature date','date',today())+btn('Submit contract',()=>{
  check(intakeFields.map(([id])=>id).join(' ')+' sig signed')
  let a={ref:code(),intake:{...Object.fromEntries(intakeFields.map(([k])=>[k,val(k)])),sig:val('sig')},patient:safeName(val('patient')),party:safeName(val('party')),rel:val('rel'),service:val('service'),start:val('start'),sig:safeName(val('sig')),signed:val('signed')}
  agreements.unshift(a);contractStatus(a)
@@ -745,7 +815,7 @@ function contractStatus(a){
 }
 function credentials(f){return field('newEmail','Email','email')+field('newPass','Password','password')+btn('Create your sign-in',f)}
 function createAccess(a,s,extra=false){
- let family=!!a,role=family?'family':'shift',name,id=uid()
+ let family=!!a,role=family?'family':s?.office?'office':'shift',name,id=uid()
  if(!demo||extra&&(!me||me.role!=='family'||D.family_contacts[0].client_id!==a.client||!D.family_contacts[0].payer))throw Error('Payer access required.')
  if(family){
  if(!a.accepted)throw Error('Pending — waiting for the office to accept')
@@ -785,8 +855,8 @@ function contracts(){
 function applyForm(){
  let docs={}
  actions=[]
- let list=seed.staff.map(s=>[s.id,s.name+' · '+s.role])
- screen('shift','Join Champions',field('hire','Check an application reference')+btn('Check application',()=>{let a=seed.applicants.find(x=>x.ref&&x.ref===val('hire').toUpperCase());if(!a)throw Error('Check the application reference.');staffPath(seed.staff.find(s=>s.id===a.staff_id),a)},'soft')+field('existing','Already on staff? Select your EXAMPLE record',list)+btn('Check sign-in eligibility',()=>{check('existing');staffPath(seed.staff.find(x=>x.id===val('existing')))},'soft')+'<hr><h3>New application</h3><p>Apply first. Hiring, all three Texas clearances and a welcome letter are required before sign-in.</p>'+field('applyName','Full name')+field('applyPhone','Phone','tel')+field('applyEmail','Email','email')+field('applyRole','Role',roles)+field('applyExperience','Experience','area')+field('applyArea','Service area')+'<p>Use example files only. Attach both sides of your ID and your professional certification. CPR is optional for application.</p>'+uploadSteps(docs)+'<p id="docError" role="alert" style="color:#942e21;font-weight:600"></p>'+btn('Submit application',async()=>{
+ let list=seed.staff.filter(s=>!s.office).map(s=>[s.id,s.name+' · '+s.role])
+ screen('shift','Join Champions',field('hire','Check an application reference')+btn('Check application',()=>{let a=seed.applicants.find(x=>!x.office&&x.ref&&x.ref===val('hire').toUpperCase());if(!a)throw Error('Check the application reference.');staffPath(seed.staff.find(s=>s.id===a.staff_id),a)},'soft')+field('existing','Already on staff? Select your EXAMPLE record',list)+btn('Check sign-in eligibility',()=>{check('existing');staffPath(seed.staff.find(x=>x.id===val('existing')))},'soft')+'<hr><h3>New application</h3><p>Apply first. Hiring, all three Texas clearances and a welcome letter are required before sign-in.</p>'+field('applyName','Full name')+field('applyPhone','Phone','tel')+field('applyEmail','Email','email')+field('applyRole','Role',roles)+field('applyExperience','Experience','area')+field('applyArea','Service area')+'<p>Use example files only. Attach both sides of your ID and your professional certification. CPR is optional for application.</p>'+uploadSteps(docs)+'<p id="docError" role="alert" style="color:#942e21;font-weight:600"></p>'+btn('Submit application',async()=>{
  if(docStatus(docs))return
  check('applyName applyRole applyPhone applyEmail applyExperience applyArea')
  let id=await save('applicants',{name:safeName(val('applyName')),role:val('applyRole'),phone:val('applyPhone'),email:val('applyEmail'),experience:val('applyExperience'),area:val('applyArea'),docs,stage:'Applied',ref:code(),sms:{at:new Date().toLocaleString('en-US',{timeZone:zone}),text:thanks}});staffPath(null,seed.applicants.find(a=>a.id===id))
