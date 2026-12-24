@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — AnswerGate</title>
+<meta name="description" content="Sign in to AnswerGate with your email and mobile number. We'll text you a sign-in link — no password to remember.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{overflow-x:clip;background:#FBF7EF;color:#20261F;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:#182019}
+a{color:#2E6B4F}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.wrap.narrow{max-width:480px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.97);border-bottom:1px solid #E7DFCE}
+.head-in{max-width:680px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#182019;font-family:Georgia,serif;font-weight:700;font-size:22px}
+.logo svg{flex:0 0 auto}
+.logo small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A7263;font-weight:600}
+.cta-top{margin-left:auto;background:#E39A1B;color:#182019;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:999px;font-size:14px;white-space:nowrap}
+nav.site{background:#fff;border-bottom:1px solid #E7DFCE}
+.nav-in{max-width:680px;margin:0 auto;padding:0 18px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in a{padding:11px 12px;font-size:14px;font-weight:600;color:#4A534A;text-decoration:none;white-space:nowrap}
+.nav-in a.on{color:#182019;border-bottom:2px solid #E39A1B}
+.hero{padding:38px 0 8px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2E6B4F;font-weight:700}
+h1{font-size:32px;margin:12px 0 14px}
+.lede{font-size:17px;color:#3D463D;max-width:440px;margin:0 auto}
+.btn{display:inline-block;background:#2E6B4F;color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.gold{background:#E39A1B;color:#182019}
+.fine{font-size:13px;color:#7A7263}
+.rule{margin:26px 0 0;background:#182019;color:#FBF7EF;border-radius:14px;padding:16px 18px;text-align:left}
+.rule b{color:#F2C14E}
+.rule p{font-size:15px}
+.rule .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2C14E;font-weight:700}
+section{padding:34px 0 6px}
+h2{font-size:27px;margin-bottom:10px}
+.sub{color:#4A534A;font-size:16px;margin-bottom:18px}
+.sign-card{background:#fff;border:1px solid #E7DFCE;border-radius:18px;padding:24px 20px;margin:24px 0 10px;box-shadow:0 14px 34px rgba(24,32,25,.10)}
+.sign-card label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.sign-card label:first-child{margin-top:0}
+.sign-card .req{color:#B97F0E}
+.sign-card input{width:100%;padding:12px 14px;border:1px solid #D8D2C0;border-radius:10px;font-size:16px;font-family:inherit;background:#FFFDF8;color:#20261F}
+.sign-card input:focus{outline:2px solid #E39A1B;border-color:#E39A1B}
+.sign-card .btn{width:100%;text-align:center;margin-top:20px}
+.sign-card .hint{font-size:13px;color:#7A7263;margin-top:8px}
+.done{display:none;background:#DDEEE3;border:1px solid #2E6B4F;border-radius:16px;padding:22px 18px;margin:24px 0 10px}
+.done.show{display:block}
+.done h2{font-size:24px;margin-bottom:8px}
+.done p{font-size:15px;color:#24382E}
+.links{text-align:center;font-size:15px;margin:14px 0}
+.links a{display:block;padding:8px 0}
+.note{font-size:13px;color:#7A7263;margin-top:14px;text-align:center}
+.final{background:#182019;color:#FBF7EF;border-radius:18px;padding:26px 22px;text-align:center;margin:34px 0 10px}
+.final h2{color:#FBF7EF;font-size:26px;margin-bottom:8px}
+.final p{color:#D8D2C0;margin-bottom:18px}
+footer.site{border-top:1px solid #E7DFCE;padding:22px 0 40px;font-size:13px;color:#7A7263}
+footer.site b{color:#4A534A}
+footer.site nav{margin:10px 0}
+footer.site nav a{margin-right:14px;color:#4A534A;font-weight:600;text-decoration:none}
+@media(min-width:640px){h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="head-in">
+<a class="logo" href="index.html" aria-label="AnswerGate home">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#182019"/><path d="M9 21V9h4.5v12M15.5 9H21v12" stroke="#F2C14E" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="21" cy="15" r="1.6" fill="#F2C14E"/></svg>
+<span>AnswerGate<small>AI assistant for small business</small></span></a>
+<a class="cta-top" href="start.html">Try free</a>
+</div>
+<nav class="site"><div class="nav-in">
+<a href="index.html">Home</a>
+<a href="how-it-works.html">How it works</a>
+<a href="pricing.html">Pricing</a>
+<a href="faq.html">FAQ</a>
+<a href="signin.html" class="on">Sign in</a>
+</div></nav>
+</header>
+<main class="wrap narrow">
+<section class="hero">
+<p class="eyebrow">Sign in</p>
+<h1>Welcome back.</h1>
+<p class="lede">Sign in with your email and mobile number. We'll text you a sign-in link — no password to remember.</p>
+</section>
+
+<form class="sign-card" id="signForm" onsubmit="return signIn(event)">
+<label for="email">Email <span class="req">*</span></label>
+<input type="email" id="email" name="email" required placeholder="you@yourbusiness.com">
+<label for="mobile">Mobile number <span class="req">*</span></label>
+<input type="tel" id="mobile" name="mobile" required placeholder="(___) ___-____">
+<p class="hint">We text your sign-in link to this number. It works for 10 minutes.</p>
+<button class="btn" type="submit">Text me a sign-in link</button>
+</form>
+<div class="done" id="doneBox">
+<h2>Check your phone. ✓</h2>
+<p>We just texted a sign-in link to <b id="doneMobile">your mobile</b>. Tap it and you're back in — your brief, your drafts, and everything waiting on your OK.</p>
+<p style="margin-top:10px">The link works for 10 minutes. Didn't get it? Check the number above and try again.</p>
+<p style="margin-top:10px"><a href="index.html">Back to the home page →</a></p>
+</div>
+<div class="links">
+<a href="start.html">New here? Start free — no card →</a>
+<a href="faq.html">Questions? Read the FAQ →</a>
+</div>
+<div class="rule">
+<p class="k">The iron rule — while you're signed in</p>
+<p><b>AnswerGate drafts. You approve.</b> Nothing reaches a client without your OK — signed in or not.</p>
+</div>
+<p class="note">No account yet? The free plan takes a minute to start — 1,000 credits a month, no card.</p>
+</main>
+<footer class="site"><div class="wrap">
+<p><b>AnswerGate</b> — the AI assistant for small businesses.</p>
+<nav><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="signin.html">Sign in</a><a href="start.html">Start free</a></nav>
+<p>Every example on this page is a sample from the product demo, not a real customer's business. The free plan and the demo are the proof — try them.</p>
+<p>© 2026 AnswerGate</p>
+</div></footer>
+<script>
+function signIn(e){
+  e.preventDefault();
+  var mob=document.getElementById('mobile').value.trim();
+  if(mob){document.getElementById('doneMobile').textContent=mob;}
+  document.getElementById('signForm').style.display='none';
+  var d=document.getElementById('doneBox');
+  d.classList.add('show');
+  d.scrollIntoView({behavior:'smooth'});
+  return false;
+}
+</script>
+</body>
+</html>
